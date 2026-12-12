@@ -1,0 +1,1326 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cuaderno de plantas medicinales</title>
+<meta name="claude:search" content="App de consulta de plantas medicinales silvestres de Cataluña y la península, con fichas para identificarlas, recolectarlas, prepararlas y cultivarlas, y remedios con dosis y qué hacer ante una sobredosis. Incluye búsqueda por problema con filtro de seguridad, clave de identificación, test para aprender, herbario personal con fotos, despensa con etiquetas, avisos de temporada, versión sin conexión y guía de campo A4 imprimible para pegar hojas y flores. Parecida a una guía de campo botánica o un herbario.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;700&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday reference, calm and botanical
+   IDEA a pocket field guide and herbarium notebook
+   PICTURE a row of 25 leaves that fill in as plants are met; the plant list itself is the main body
+   COLOUR white paper, deep leaf green band, lavender flower accent, amber and red only for warnings
+   TYPE Alegreya for names, Alegreya Sans for text
+   LAYOUT green header with meter and tabs; cards grid on laptop, single column on phone */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1710);--ink:light-dark(#18261b,#e4eee4);--mute:light-dark(#4f6152,#a9bcab);--leaf:light-dark(#2c6435,#1d3f23);--leafi:#f2f8ee;--sage:light-dark(#eef4ea,#16241a);--line:light-dark(#d5e2d0,#2a3d2e);--flor:light-dark(#6d47b0,#b79cf0);--h:light-dark(#4f8f3c,#6fb55a);--warn:light-dark(#9a5b00,#f0b45a);--dang:light-dark(#b0241a,#ff8a7f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Alegreya,Georgia,serif;line-height:1.05;letter-spacing:-.01em;margin:0}
+a{color:var(--flor)}
+button,input,select,textarea{font:inherit;font-size:16px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--leaf);color:var(--leafi);padding:22px 0 0}
+header h1{font-size:clamp(30px,5vw,46px);text-wrap:balance}
+.sub{margin:6px 0 14px;color:#cfe3c8;font-size:16px}
+.meter{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.meter svg{width:22px;height:22px}
+.meter .on{fill:#b9e07a;stroke:#b9e07a}
+.meter .off{fill:none;stroke:#7fa877}
+.mcount{margin-left:8px;font-weight:700;white-space:nowrap}
+nav{display:flex;gap:4px;margin-top:16px;overflow-x:auto}
+nav a{flex:none;color:var(--leafi);text-decoration:none;padding:12px 16px;border-radius:10px 10px 0 0;font-weight:500}
+nav a.cur{background:var(--bg);color:var(--ink)}
+</style>
+<header>
+  <div class="wrap">
+    <h1>Cuaderno de plantas medicinales</h1>
+    <p class="sub">Plantas de Cataluña y la península: identificar, recolectar, cultivar, conocer y preparar remedios.</p>
+    <div class="meter" id="meter" aria-label="Plantas conocidas"></div>
+    <nav id="nav">
+      <a href="#plantas" data-v="plantas">Plantas</a>
+      <a href="#problemas" data-v="problemas">Por problema</a>
+      <a href="#identificar" data-v="identificar">¿Qué planta es?</a>
+      <a href="#aprender" data-v="aprender">Aprender</a>
+      <a href="#remedios" data-v="remedios">Remedios</a>
+      <a href="#despensa" data-v="despensa">Despensa</a>
+      <a href="#calendario" data-v="calendario">Calendario</a>
+      <a href="#herbario" data-v="herbario">Mi herbario y guía de campo</a>
+      <a href="#guia" data-v="guia">Cómo recolectar</a>
+    </nav>
+  </div>
+</header>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="leaf" viewBox="0 0 24 24"><path d="M12 2.5C6.5 8 5 14.5 12 21.5C19 14.5 17.5 8 12 2.5Z" stroke-width="1.6"/><path d="M12 6v15" stroke-width="1.2" fill="none"/></symbol></svg>
+
+<style>
+main{padding:22px 0 60px}
+.view{display:none}.view.on{display:block}
+.month{background:var(--sage);border-radius:14px;padding:16px 18px;margin-bottom:18px}
+.month h2{font-size:24px;margin-bottom:8px}
+.month p{margin:0 0 10px;color:var(--mute)}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);text-decoration:none;cursor:pointer}
+.pill[aria-pressed=true]{background:var(--leaf);color:var(--leafi);border-color:var(--leaf)}
+.dot{width:12px;height:12px;border-radius:50%;flex:none;border:1px solid color-mix(in srgb,var(--ink) 25%,transparent)}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:10px}
+.tools input,.tools select{min-height:44px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--bg);color:var(--ink)}
+.tools input{flex:1 1 220px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin-top:14px}
+.card{display:block;border:1px solid var(--line);border-radius:14px;padding:14px 16px;text-decoration:none;color:var(--ink);background:var(--bg);position:relative}
+.card:hover,.card:focus-visible{border-color:var(--h)}
+.card h3{font-size:23px;display:flex;gap:8px;align-items:center}
+.card .es{color:var(--mute);margin:2px 0 0}
+.sci{font-style:italic;color:var(--mute);font-size:15px}
+.strip{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:2px;margin:10px 0 6px}
+.strip i{height:10px;border-radius:2px;background:var(--line);position:relative}
+.strip i.h{background:var(--h)}
+.strip i.f::after{content:"";position:absolute;left:50%;top:50%;width:5px;height:5px;margin:-2.5px;border-radius:50%;background:var(--flor)}
+.strip i.now{outline:2px solid var(--ink);outline-offset:1px}
+.meta{display:flex;flex-wrap:wrap;gap:6px;font-size:14px}
+.tag{padding:2px 8px;border-radius:6px;background:var(--sage);white-space:nowrap}
+.r2{color:var(--warn)}.r3{color:var(--dang);font-weight:700}
+.stamp{position:absolute;top:12px;right:12px;font-size:13px;font-weight:700;color:var(--h);border:1.5px solid var(--h);border-radius:6px;padding:1px 7px;transform:rotate(4deg)}
+.legend{font-size:14px;color:var(--mute);display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.legend b{display:inline-block;width:14px;height:10px;border-radius:2px;background:var(--h);vertical-align:middle;margin-right:4px}
+.legend em{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--flor);vertical-align:middle;margin-right:4px}
+.empty{padding:30px;text-align:center;color:var(--mute)}
+</style>
+<main class="wrap">
+<section class="view" id="v-plantas">
+  <div class="month" id="month"></div>
+  <div class="tools">
+    <input id="q" type="search" placeholder="Buscar por nombre catalán, castellano o científico" aria-label="Buscar">
+    <select id="mf" aria-label="Mes de recolección"></select>
+  </div>
+  <div class="pills" id="tags"></div>
+  <div class="legend" style="margin-top:12px"><span><b></b>recolección</span><span><em></em>floración</span><span>Mes actual recuadrado</span></div>
+  <div class="grid" id="list"></div>
+</section>
+
+<style>
+.pgrid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:22px;align-items:start}
+@media(max-width:820px){.pgrid{grid-template-columns:minmax(0,1fr)}.pgrid .side{order:-1}}
+.res{border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:10px 0;border-left-width:5px}
+.res.ok{border-left-color:var(--h)}.res.p{border-left-color:var(--warn)}.res.x{border-left-color:var(--dang)}
+.res h3{font-size:22px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.res h3 a{color:var(--ink);text-decoration:none}
+.flag{font-family:"Alegreya Sans",sans-serif;font-size:14px;font-weight:700;padding:2px 8px;border-radius:6px;white-space:nowrap}
+.flag.ok{background:color-mix(in srgb,var(--h) 18%,transparent);color:var(--ink)}
+.flag.p{background:color-mix(in srgb,var(--warn) 20%,transparent);color:var(--ink)}
+.flag.x{background:color-mix(in srgb,var(--dang) 18%,transparent);color:var(--ink)}
+.why{margin:6px 0 0;font-size:15px}
+.recl{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.side .prof label{display:flex;gap:10px;align-items:center;min-height:40px;font-size:16px;color:var(--ink);margin-top:0}
+.prof input{width:20px;height:20px;accent-color:var(--leaf);flex:none}
+.banner{border-radius:10px;padding:10px 14px;margin:0 0 14px;border-left:5px solid var(--dang);background:var(--sage)}
+.banner.p{border-left-color:var(--warn)}
+.cflag{position:absolute;bottom:12px;right:12px;width:12px;height:12px;border-radius:50%}
+.cflag.x{background:var(--dang)}.cflag.p{background:var(--warn)}
+</style>
+<section class="view" id="v-problemas">
+  <h2 style="font-size:34px">Buscar por problema</h2>
+  <p class="lead">Elige qué te pasa y te muestro qué plantas se usan tradicionalmente y con qué recetas. Si marcas tu situación, se avisa o se apartan las que no te convienen.</p>
+  <div class="pgrid">
+    <div>
+      <div class="pills" id="probs" role="group" aria-label="Problemas"></div>
+      <label class="opt" style="margin-top:8px"><input type="checkbox" id="showx"> Mostrar también las no recomendables para mi situación</label>
+      <div id="pres"></div>
+    </div>
+    <div class="side">
+      <div class="panel prof">
+        <h2>Mi situación</h2>
+        <p class="note">Marca lo que te afecte a ti o a la persona que lo va a tomar. Se guarda solo para ti.</p>
+        <div id="perfil"></div>
+        <p class="note" style="margin-top:10px">El filtro es orientativo y prudente, pero no puede saberlo todo. Si tomas medicación, pregunta al farmacéutico antes de usar cualquier planta.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.key{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start}
+@media(max-width:820px){.key{grid-template-columns:minmax(0,1fr)}}
+.qq{border-top:1px solid var(--line);padding:12px 0}
+.qq h3{font-size:19px;margin-bottom:8px}
+.qq .pills{gap:6px}
+.qq .pill{min-height:40px;padding:6px 12px;font-size:15px}
+.cand{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:8px 0}
+.cand h4{font-family:Alegreya,serif;font-size:21px;margin:0;display:flex;gap:8px;align-items:center}
+.cand h4 a{color:var(--ink);text-decoration:none}
+.cand p{margin:4px 0 0;font-size:15px}
+.kbar{display:none}
+@media(max-width:820px){.kbar.on{display:flex;position:sticky;bottom:12px;justify-content:center;margin-top:10px}}
+.stop{border-left:5px solid var(--dang);background:var(--sage);border-radius:0 10px 10px 0;padding:12px 16px;margin:10px 0;font-weight:500}
+</style>
+<section class="view" id="v-identificar">
+  <h2 style="font-size:34px">¿Qué planta es?</h2>
+  <p class="lead">Responde lo que veas; lo que no sepas, déjalo sin marcar. Las candidatas se van reduciendo.</p>
+  <div class="key">
+    <div><div id="qs"></div><p><button class="btn alt" type="button" id="kreset">Empezar de nuevo</button></p><div class="kbar" id="kbar"><button class="btn" type="button" id="kgo"></button></div></div>
+    <div>
+      <div class="stop">La clave solo conoce las plantas de este cuaderno. Lo que tienes delante puede ser otra especie, incluso tóxica. No la consumas nunca solo por la clave: comprueba en la ficha todos los rasgos clave y las confusiones.</div>
+      <div id="kalert"></div>
+      <div id="kres" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.dsum{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 14px}
+.dsum span{padding:8px 14px;border-radius:10px;background:var(--sage);font-weight:500}
+.dsum .x{background:color-mix(in srgb,var(--dang) 16%,var(--bg))}.dsum .p{background:color-mix(in srgb,var(--warn) 18%,var(--bg))}
+.ditem{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px 14px;align-items:start;border:1px solid var(--line);border-left-width:5px;border-radius:12px;padding:12px 14px;margin:8px 0}
+.ditem.ok{border-left-color:var(--h)}.ditem.p{border-left-color:var(--warn)}.ditem.x{border-left-color:var(--dang)}
+.ditem h4{font-family:Alegreya,serif;font-size:20px;margin:0}
+.ditem p{margin:2px 0;font-size:15px}
+.ditem .acts{display:flex;flex-direction:column;gap:4px;align-items:flex-end}
+.ditem .acts button{border:0;background:none;color:var(--mute);min-height:36px;cursor:pointer;font-size:14px}
+.ditem .acts button.del{color:var(--dang)}
+.ditem input[type=checkbox]{width:20px;height:20px;margin-top:4px;accent-color:var(--leaf)}
+.dform label{display:block;font-size:14px;color:var(--mute);margin-top:10px}
+.dform input,.dform select,.dform textarea{width:100%;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--bg);color:var(--ink)}
+.dform .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.tleft{font-weight:700;white-space:nowrap}
+.dalert{background:color-mix(in srgb,var(--dang) 12%,var(--sage));border-radius:10px;padding:10px 14px;margin-top:10px}
+.dalert a{color:var(--ink);font-weight:700}
+</style>
+<section class="view" id="v-despensa">
+  <h2 style="font-size:34px">Despensa</h2>
+  <p class="lead">Lo que tienes secado o preparado en casa, con su caducidad. Imprime etiquetas para los tarros.</p>
+  <div class="dsum" id="dsum"></div>
+  <div class="two">
+    <div>
+      <div id="dlist"></div>
+      <div class="panel" style="margin-top:14px">
+        <h2>Etiquetas para tarros</h2>
+        <p class="note">Marca en la lista los preparados (por defecto, todos los que no han caducado) y descarga una hoja A4 para imprimir y recortar.</p>
+        <label class="opt"><input type="radio" name="lsz" value="s" checked> Pequeñas (63 × 38 mm, 21 por hoja)</label>
+        <label class="opt"><input type="radio" name="lsz" value="l"> Grandes (99 × 57 mm, 10 por hoja)</label>
+        <p><button class="btn" type="button" id="lbtn">Descargar etiquetas</button></p>
+        <p class="msg" id="lmsg" aria-live="polite"></p>
+      </div>
+    </div>
+    <div class="panel dform">
+      <h2 id="dftitle">Añadir a la despensa</h2>
+      <form id="df">
+        <label for="d-plant">Planta</label><select id="d-plant"></select>
+        <label for="d-tipo">Qué es</label><select id="d-tipo"></select>
+        <div class="row"><div><label for="d-fecha">Hecho o recogido el</label><input type="date" id="d-fecha"></div><div><label for="d-cad">Caduca el (automático)</label><input type="date" id="d-cad"></div></div>
+        <label for="d-cant">Cantidad</label><input type="text" id="d-cant" placeholder="Ej.: tarro de 100 g, botella de 250 ml">
+        <label for="d-nota">Notas</label><textarea id="d-nota" rows="2" placeholder="Ej.: recogida en Montsant, secada 10 días"></textarea>
+        <p style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" type="submit" id="dsave">Guardar</button><button class="btn alt" type="button" id="dcancel" hidden>Cancelar</button></p>
+        <p class="msg" id="dmsg" aria-live="polite"></p>
+      </form>
+      <p class="note">La caducidad se calcula según el tipo de preparado; puedes cambiarla. Ante moho, olor raro, burbujas o cambio de color, tíralo aunque no haya caducado.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.qz{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:22px;align-items:start}
+@media(max-width:820px){.qz{grid-template-columns:minmax(0,1fr)}}
+.qcard{border:2px solid var(--leaf);border-radius:18px;padding:18px 20px;background:var(--bg)}
+.qcard .qimg{width:100%;max-height:300px;object-fit:cover;border-radius:12px;margin-bottom:10px;background:var(--sage)}
+.qcard ul{margin:6px 0 12px;padding-left:20px}
+.qcard h3{font-size:24px;margin-bottom:6px}
+.qopts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media(max-width:420px){.qopts{grid-template-columns:minmax(0,1fr)}}
+.qopts button{min-height:52px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font-size:16px;cursor:pointer;padding:8px 10px;text-align:left}
+.qopts button.ok{border-color:var(--h);background:color-mix(in srgb,var(--h) 18%,var(--bg))}
+.qopts button.ko{border-color:var(--dang);background:color-mix(in srgb,var(--dang) 14%,var(--bg))}
+.qfb{margin-top:12px;padding:12px 14px;border-radius:10px;background:var(--sage)}
+.qtabs{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
+.flip{min-height:260px;cursor:pointer}
+.boxes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:8px 0 12px}
+.boxes div{text-align:center;padding:8px 4px;border-radius:10px;background:var(--sage)}
+.boxes b{display:block;font-size:24px;font-family:Alegreya,serif}
+.boxes span{font-size:13px;color:var(--mute)}
+.prow{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:8px;align-items:center;font-size:14px;margin:3px 0}
+.prow i{display:block;height:8px;border-radius:4px;background:var(--line);position:relative;overflow:hidden}
+.prow i b{position:absolute;inset:0 auto 0 0;background:var(--h);border-radius:4px}
+</style>
+<section class="view" id="v-aprender">
+  <h2 style="font-size:34px">Aprender a reconocerlas</h2>
+  <p class="lead">Practica con los rasgos de cada planta y con tus propias fotos. Las que fallas salen más a menudo hasta que las dominas.</p>
+  <div class="qz">
+    <div>
+      <div class="qtabs" role="group" aria-label="Modo">
+        <button class="pill" type="button" data-qm="quiz" aria-pressed="true">Test</button>
+        <button class="pill" type="button" data-qm="flip" aria-pressed="false">Tarjetas</button>
+        <label class="opt" style="min-height:44px;margin-left:6px"><input type="checkbox" id="qknown"> Solo las que he conocido</label>
+      </div>
+      <div id="qbox"></div>
+    </div>
+    <div class="panel">
+      <h2>Tu progreso</h2>
+      <p class="note">Cada acierto sube la planta un nivel; cada fallo la devuelve al 1. Nivel 5: dominada.</p>
+      <div class="boxes" id="qboxes"></div>
+      <div id="qplist"></div>
+      <p><button class="btn alt" type="button" id="qreset">Borrar progreso</button></p>
+      <p class="msg" id="qmsg" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<style>
+.cal{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+.cal table{border-collapse:collapse;width:100%;min-width:560px;font-size:15px}
+.cal th,.cal td{padding:6px 4px;border-bottom:1px solid var(--line);text-align:center}
+.cal th:first-child,.cal td:first-child{text-align:left;padding-left:12px;white-space:nowrap}
+.cal td.c{width:6.5%}
+.cal td.c span{display:block;height:18px;border-radius:3px;position:relative}
+.cal td.c.h span{background:var(--h)}
+.cal td.c.f span::after{content:"";position:absolute;left:50%;top:50%;width:7px;height:7px;margin:-3.5px;border-radius:50%;background:var(--flor)}
+.cal .now{background:var(--sage)}
+.cal a{color:var(--ink);text-decoration:none;font-weight:500}
+.steps{padding-left:22px;margin:8px 0}.steps li{margin-bottom:10px}
+.lead{max-width:70ch;color:var(--mute);margin:6px 0 14px}
+</style>
+<section class="view" id="v-calendario">
+  <h2 style="font-size:34px">Calendario de recolección</h2>
+  <p class="lead">Cuándo recoger cada planta y cuándo está en flor, para salir al campo sabiendo qué buscar. Las fechas son orientativas: en montaña todo va unas semanas más tarde.</p>
+  <div class="legend" style="margin-bottom:10px"><span><b></b>recolección</span><span><em></em>floración</span></div>
+  <div class="cal" id="cal"></div>
+  <div class="two" style="margin-top:22px">
+    <div class="panel">
+      <h2>Avisos de temporada en Google Calendar</h2>
+      <p class="note">Descarga un archivo de calendario con avisos que se repiten cada año cuando empieza la época de cada planta. Luego lo importas una sola vez.</p>
+      <div role="radiogroup" aria-label="Qué plantas">
+        <label class="opt"><input type="radio" name="isc" value="all" checked> Todas las plantas</label>
+        <label class="opt"><input type="radio" name="isc" value="known"> Solo las que he conocido</label>
+        <label class="opt"><input type="radio" name="isc" value="pick"> Elegir una a una</label>
+      </div>
+      <div class="picks" id="ipicks" hidden></div>
+      <div role="radiogroup" aria-label="Cómo agrupar">
+        <label class="opt"><input type="radio" name="imode" value="month" checked> Un aviso al mes con todas las que empiezan</label>
+        <label class="opt"><input type="radio" name="imode" value="plant"> Un aviso por planta</label>
+      </div>
+      <label class="opt"><input type="checkbox" id="iflor"> Avisar también cuando empiezan a florecer (para reconocerlas y fotografiarlas)</label>
+      <p><button class="btn" type="button" id="ibtn">Descargar avisos (.ics)</button></p>
+      <p class="msg" id="imsg" aria-live="polite"></p>
+    </div>
+    <div class="panel">
+      <h2>Cómo meterlos en Google Calendar</h2>
+      <p class="note">Hay que hacerlo desde el ordenador: la app del móvil no importa archivos. Después los avisos aparecen también en el móvil.</p>
+      <ol class="steps">
+        <li><b>Pasa el archivo al ordenador.</b> Si lo descargaste en el móvil, envíatelo por correo o súbelo a Drive, o descárgalo directamente desde el ordenador abriendo el cuaderno allí.</li>
+        <li><b>Abre Google Calendar</b> en el navegador: escribe <b>calendar.google.com</b> e inicia sesión con tu cuenta personal.</li>
+        <li><b>Crea un calendario aparte</b> (así podrás borrarlo todo de golpe si un día quieres): a la izquierda, junto a «Otros calendarios», pulsa <b>+</b> → <b>Crear calendario</b>. Ponle de nombre «Plantas» y pulsa <b>Crear calendario</b>.</li>
+        <li><b>Ve a importar:</b> arriba a la derecha pulsa la rueda <b>⚙</b> → <b>Configuración</b>. En el menú de la izquierda, pulsa <b>Importar y exportar</b>.</li>
+        <li><b>Elige el archivo:</b> pulsa <b>Seleccionar archivo del ordenador</b> y busca «Avisos temporada plantas.ics» (normalmente en la carpeta Descargas).</li>
+        <li><b>Elige el calendario «Plantas»</b> en el desplegable «Añadir al calendario» y pulsa <b>Importar</b>. Te dirá cuántos eventos ha añadido.</li>
+        <li><b>Activa el aviso:</b> los archivos importados no traen notificación. En Configuración, en el menú de la izquierda, pulsa el calendario <b>Plantas</b> → baja a <b>Notificaciones de eventos de todo el día</b> → <b>Añadir notificación</b> → elige <b>Notificación</b>, <b>1 día antes</b> a las <b>9:00</b> (o lo que prefieras).</li>
+        <li><b>Comprueba en el móvil</b> que en la app de Google Calendar, en el menú ☰, está marcado el calendario «Plantas». Si no lo ves, espera unos minutos a que se sincronice.</li>
+      </ol>
+      <p class="note">Si importas el archivo dos veces, se duplican los avisos: para empezar de cero, borra el calendario «Plantas» (Configuración → Plantas → Eliminar) y repite.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:22px;align-items:start}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+.panel{border:1px solid var(--line);border-radius:14px;padding:18px;background:var(--bg)}
+.panel h2{font-size:26px;margin-bottom:6px}
+.known{list-style:none;padding:0;margin:10px 0 0}
+.known li{border-top:1px solid var(--line);padding:10px 0}
+.known a{font-family:Alegreya,serif;font-size:20px;color:var(--ink);text-decoration:none;font-weight:700}
+.known small{display:block;color:var(--mute);font-size:14px}
+.opt{display:flex;gap:10px;align-items:center;min-height:44px}
+.opt input{width:20px;height:20px;accent-color:var(--leaf)}
+.picks{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:0 10px;margin:4px 0 8px 30px}
+.btn{min-height:48px;padding:10px 18px;border-radius:12px;border:0;background:var(--leaf);color:var(--leafi);font-weight:700;cursor:pointer}
+.btn.alt{background:var(--sage);color:var(--ink);border:1px solid var(--line)}
+.btn:focus-visible,.pill:focus-visible,nav a:focus-visible{outline:3px solid var(--flor);outline-offset:2px}
+.num{width:80px;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:6px 10px;background:var(--bg);color:var(--ink)}
+.msg{margin-top:10px;font-size:15px;color:var(--mute)}
+.note{font-size:14px;color:var(--mute)}
+</style>
+<section class="view" id="v-herbario">
+  <div class="two">
+    <div class="panel">
+      <h2>Plantas que ya conozco</h2>
+      <p class="note" id="savemode">Tus registros se guardan en este navegador.</p>
+      <ul class="known" id="known"></ul>
+    </div>
+    <div class="panel">
+      <h2>Exportar guía de campo</h2>
+      <p class="note">Genera un documento A4 para imprimir: una página por planta con sus claves y un hueco para pegar la hoja y la flor prensadas, más tus datos de fecha y lugar.</p>
+      <div role="radiogroup" aria-label="Qué plantas incluir">
+        <label class="opt"><input type="radio" name="sc" value="known" checked> <span id="sc-known">Las que he conocido</span></label>
+        <label class="opt"><input type="radio" name="sc" value="all"> Todas las plantas</label>
+        <label class="opt"><input type="radio" name="sc" value="pick"> Elegir una a una</label>
+      </div>
+      <div class="picks" id="picks" hidden></div>
+      <label class="opt"><input type="checkbox" id="xg" checked> Incluir página de normas, secado y prensado</label>
+      <label class="opt"><input type="checkbox" id="xp" checked> Incluir mis fotos (hasta 2 por planta)</label>
+      <label class="opt"><input type="checkbox" id="xr" checked> Incluir recetario (recetas, cantidades y sobredosis) de las plantas que ya lo tienen</label>
+      <label class="opt"><input type="checkbox" id="xl" checked> Incluir láminas ilustradas (hoja, flor, tallo, raíz, fruto y qué evitar) de las plantas que ya las tienen</label>
+      <label class="opt"><input type="number" class="num" id="xb" min="0" max="20" value="2" aria-label="Fichas en blanco"> fichas en blanco para plantas nuevas</label>
+      <p><button class="btn" id="xbtn" type="button">Descargar guía de campo</button></p>
+      <p class="msg" id="xmsg" aria-live="polite"></p>
+      <p class="note">Abre el archivo en el navegador del ordenador y pulsa «Imprimir / Guardar PDF». Para pegar plantas, imprímelo en papel de 160–200 g.</p>
+    </div>
+  </div>
+  <div class="two" style="margin-top:22px">
+    <div class="panel">
+      <h2>Versión sin conexión para el campo</h2>
+      <p class="note" id="offnote">Un único archivo con todo el cuaderno y tus datos de hoy, que funciona sin cobertura. Lo que apuntes en él lo traes luego aquí con «Exportar mis datos» → «Importar».</p>
+      <p><button class="btn" type="button" id="offbtn">Descargar versión sin conexión</button></p>
+      <p class="msg" id="offmsg" aria-live="polite"></p>
+      <details><summary style="cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center">Cómo usarla en el móvil, paso a paso</summary>
+      <ol class="steps">
+        <li><b>Descárgala con cobertura</b>, desde el móvil: abre esta pantalla, pulsa «Descargar versión sin conexión» y acepta. Se guarda como «Cuaderno plantas sin conexion.html» en la carpeta Descargas.</li>
+        <li><b>Ábrela:</b> abre la app <b>Archivos</b> del móvil → <b>Descargas</b> → toca el archivo. Si pregunta con qué abrirlo, elige <b>Chrome</b> y marca «Siempre».</li>
+        <li><b>Compruébalo antes de salir:</b> activa el modo avión y vuelve a abrir el archivo. Si se ve el cuaderno, ya funciona sin cobertura.</li>
+        <li><b>En el campo:</b> marca plantas como conocidas, apunta lugar y notas o añade a la despensa como siempre. Se guarda en el propio navegador del móvil.</li>
+        <li><b>Al volver:</b> en el archivo sin conexión, ve a «Mi herbario» → <b>Exportar mis datos</b> → «Copiar». Después abre el cuaderno normal (este), ve a «Mi herbario» → <b>Importar</b>, pega y pulsa «Importar». Así se juntan los datos.</li>
+        <li><b>Actualízala de vez en cuando:</b> cuando lleguen packs nuevos, descarga otra vez la versión sin conexión y borra la vieja de Descargas.</li>
+      </ol>
+      <p class="note">Las fotos no van en la versión sin conexión: se ven en la app normal. Si en tu móvil el archivo no se abre o no guarda lo que apuntas, apunta en las notas del móvil y pásalo luego a la app.</p>
+      </details>
+    </div>
+    <div class="panel">
+      <h2>Exportar e importar mis datos</h2>
+      <p class="note">Plantas conocidas, notas, despensa, situación personal y progreso de aprendizaje. Sirve de copia de seguridad y para pasar datos entre la versión sin conexión y la app.</p>
+      <p style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" type="button" id="expcopy">Copiar mis datos</button><button class="btn alt" type="button" id="expdl">Descargar copia (.json)</button></p>
+      <label for="impta" style="display:block;font-size:14px;color:var(--mute);margin-top:10px">Pega aquí unos datos exportados</label>
+      <textarea id="impta" rows="4" style="width:100%;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--bg);color:var(--ink);font-size:14px" placeholder='{"tipo":"cuaderno-plantas", ...}'></textarea>
+      <p style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button class="btn" type="button" id="impbtn">Importar</button><span class="btn alt filebtn">O elegir archivo .json<input type="file" accept="application/json,.json" id="impfile" aria-label="Elegir archivo de datos"></span></p>
+      <p class="msg" id="impmsg" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<style>
+.prose{max-width:74ch}
+.prose h2{font-size:30px;margin:26px 0 8px}
+.prose h2:first-child{margin-top:0}
+.prose li{margin-bottom:6px}
+.alert{border-left:4px solid var(--dang);background:var(--sage);padding:12px 16px;border-radius:0 10px 10px 0}
+</style>
+<section class="view" id="v-guia">
+  <div class="prose">
+    <h2>Antes de recoger nada</h2>
+    <ul>
+      <li><b>Identifica con total seguridad.</b> Mira al menos tres rasgos de la ficha. Si dudas, no la recojas: varias plantas mortales se parecen a plantas medicinales, sobre todo en la familia del hinojo.</li>
+      <li><b>Corta, no arranques.</b> Usa tijeras o navaja y deja al menos dos tercios de cada mancha para que se regenere.</li>
+      <li><b>Respeta la normativa.</b> En parques naturales y espacios protegidos la recolección puede estar regulada o prohibida, y en fincas privadas hace falta permiso.</li>
+      <li><b>Elige bien el sitio.</b> Evita cunetas de carretera, campos tratados, zonas de paso de perros y aguas contaminadas.</li>
+      <li><b>Recoge en días secos,</b> a media mañana, en cesta o bolsa de tela o papel, nunca plástico. Una especie por bolsa, con su etiqueta.</li>
+    </ul>
+    <h2>Secar y guardar</h2>
+    <ul>
+      <li>Seca a la sombra, en un sitio ventilado: manojos boca abajo o en capa fina sobre papel o rejilla. Las raíces se cortan en rodajas antes.</li>
+      <li>Está lista cuando cruje al tocarla, normalmente en 1–2 semanas.</li>
+      <li>Guárdala en tarros de vidrio en un armario oscuro, con etiqueta de nombre, lugar y fecha. Úsala antes de un año.</li>
+    </ul>
+    <h2>Preparados básicos</h2>
+    <ul>
+      <li><b>Infusión</b> (hojas y flores): agua a punto de hervir sobre la planta, tapar y reposar 5–10 min.</li>
+      <li><b>Decocción</b> (raíces, cortezas, semillas, tallos duros): hervir 5–10 min y reposar.</li>
+      <li><b>Oleato</b> (solo uso externo): planta SECA cubierta de aceite de oliva 3–6 semanas; filtrar. Con planta fresca (como el pericó), déjala marchitar unas horas, tapa el frasco con una gasa los primeros días y retira el agua que se acumule en el fondo. Si aparece moho, burbujas u olor agrio, tíralo. Etiqueta «NO COMESTIBLE»: un aceite con planta fresca puede causar botulismo si se come.</li>
+      <li><b>Proporción orientativa:</b> 1 cucharadita de planta seca (1–2 g) por taza de 200–250 ml, no más de 2–3 tazas al día ni varias semanas seguidas sin consejo profesional.</li>
+    </ul>
+    <h2>Prensar y pegar en la guía</h2>
+    <ul>
+      <li>Recoge una ramita pequeña y sana con hoja y flor, y préñsala el mismo día.</li>
+      <li>Colócala entre papel de periódico o secante, con peso encima. Cambia el papel a los 2–3 días y después cada semana; en 2–3 semanas estará lista.</li>
+      <li>Las flores gruesas (caléndula, malva) se pueden abrir por la mitad antes de prensar.</li>
+      <li>Pégala con tiras finas de cinta de papel o puntitos de cola blanca; no la cubras entera con celo, que amarillea.</li>
+      <li>Anota fecha, lugar y altitud en el pie de la ficha. No prenses especies protegidas.</li>
+    </ul>
+    <h2>Seguridad</h2>
+    <p class="alert">Este cuaderno recoge usos tradicionales y no sustituye al médico. En embarazo, lactancia, niños, enfermedades crónicas o si tomas medicación, consulta antes con tu médico o farmacéutico. Ante una intoxicación: <b>112</b> o Servicio de Información Toxicológica <b style="white-space:nowrap">91 562 04 20</b>.</p>
+    <p class="note">¿Quieres más plantas? Pídele a Claude que añada las que quieras al cuaderno: se incorporan sin perder tus registros.</p>
+  </div>
+</section>
+
+<style>
+.back{display:inline-flex;align-items:center;min-height:44px;color:var(--mute);text-decoration:none}
+.fhead{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:end;border-bottom:2px solid var(--leaf);padding-bottom:14px}
+.fhead h2{font-size:clamp(34px,6vw,50px)}
+.fhead .es{font-size:20px;margin:6px 0 2px}
+.swatch{width:64px;height:64px;border-radius:50%;border:3px solid var(--bg);box-shadow:0 0 0 2px var(--line)}
+.fbody{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;margin-top:18px}
+@media(max-width:820px){.fbody{grid-template-columns:minmax(0,1fr)}}
+.prec{border-left:4px solid var(--warn);background:var(--sage);padding:12px 16px;border-radius:0 10px 10px 0;margin-bottom:16px}
+.prec.r3{border-color:var(--dang);color:var(--ink);font-weight:400}
+.prec b{display:block;margin-bottom:2px}
+.tabs{display:flex;gap:6px;overflow-x:auto;border-bottom:1px solid var(--line)}
+.lams{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-top:10px}
+.lam{margin:0;background:#fbf8ef;color:#2b3324;border:1px solid #d9ceb2;border-radius:12px;padding:8px}
+.lam figcaption b{color:#1f2a1a}
+.lam svg{width:100%;height:auto;display:block}
+.lam figcaption{font-size:15px;line-height:1.45;padding:8px 4px 2px}
+.lam figcaption p,.lam figcaption ul{margin:4px 0 0}
+.lam figcaption ul{padding-left:20px}
+.lam.ev{border-color:#c98a7a}
+.tabs button{flex:none;min-height:44px;padding:8px 14px;border:0;background:none;color:var(--mute);border-bottom:3px solid transparent;cursor:pointer;font-weight:500}
+.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--flor)}
+.pane{padding:14px 0}
+.pane h3{font-size:21px;margin:14px 0 4px}
+.pane h3:first-child{margin-top:0}
+.pane p{margin:0 0 8px;max-width:68ch}
+.pane ul{margin:0 0 8px;padding-left:20px}
+.side .panel{margin-bottom:14px}
+.side label{display:block;font-size:14px;color:var(--mute);margin-top:10px}
+.side input[type=text],.side input[type=date],.side textarea{width:100%;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--bg);color:var(--ink)}
+.links{display:flex;gap:8px;flex-wrap:wrap}
+.phgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;margin:8px 0}
+.phgrid figure{margin:0;position:relative}
+.phgrid img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;display:block;background:var(--sage);cursor:zoom-in}
+.phgrid figcaption{font-size:13px;color:var(--mute);display:flex;justify-content:space-between;gap:4px;align-items:center}
+.phgrid figcaption button{border:0;background:none;color:var(--dang);font-size:13px;min-height:32px;cursor:pointer;padding:0 2px}
+.phup{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.phup select{min-height:44px;border:1px solid var(--line);border-radius:10px;padding:6px 10px;background:var(--bg);color:var(--ink)}
+.filebtn{position:relative;overflow:hidden;display:inline-flex;align-items:center}
+.filebtn input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.lb{position:fixed;inset:0;background:rgba(0,0,0,.88);display:flex;align-items:center;justify-content:center;z-index:50;padding:16px}
+.lb[hidden]{display:none}
+.lb img{max-width:100%;max-height:100%;border-radius:8px}
+.lb button{position:absolute;top:12px;right:12px;min-height:44px;min-width:44px;border-radius:22px;border:0;background:#fff;color:#000;font-size:20px;cursor:pointer}
+.cth{width:52px;height:52px;border-radius:10px;object-fit:cover;flex:none;background:var(--sage)}
+.chead{display:flex;gap:10px;justify-content:space-between;align-items:flex-start}
+</style>
+<section class="view" id="v-ficha"></section>
+
+<style>
+.rem h4{font-family:Alegreya,serif;font-size:20px;margin:0 0 2px}
+.rcp{border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:10px 0}
+.rcp .para{color:var(--mute);margin:0 0 8px}
+.rcp ol,.rcp ul{margin:4px 0 8px;padding-left:22px}
+.rcp .tip{background:var(--sage);border-radius:8px;padding:8px 12px;margin:6px 0}
+.dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 16px;margin:4px 0 10px}
+.dl dt{font-weight:700}.dl dd{margin:0}
+@media(max-width:600px){.dl{grid-template-columns:minmax(0,1fr)}.dl dd{margin-bottom:6px}}
+.od{border-left:4px solid var(--dang);background:var(--sage);padding:12px 16px;border-radius:0 10px 10px 0;margin:10px 0}
+.od ol{margin:6px 0;padding-left:22px}
+.src{font-size:14px;color:var(--mute)}
+.pack{border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin:12px 0}
+.pack h3{font-size:24px}
+.pack .when{color:var(--mute);font-size:14px;margin:2px 0 8px}
+.proto{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:22px;align-items:start}
+@media(max-width:820px){.proto{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="view" id="v-remedios">
+  <h2 style="font-size:34px">Remedios</h2>
+  <p class="lead">Recetas caseras con cantidades, cuánto dura el tratamiento y el preparado, y qué hacer si alguien se pasa. Se añaden por packs de tres plantas, empezando por las más útiles.</p>
+  <div class="proto">
+    <div id="packs"></div>
+    <div class="od" style="margin-top:12px">
+      <h3 style="font-size:22px;margin-bottom:6px">Si sospechas una intoxicación</h3>
+      <ol>
+        <li>Si hay dificultad para respirar, convulsiones, desmayo o mucha somnolencia, hinchazón de cara o garganta, dolor en el pecho o palpitaciones fuertes: llama YA al <b>112</b>. Si está inconsciente y respira, ponla de lado y no le des nada por boca.</li>
+        <li>Para de tomar la planta y guarda el envase, el preparado o un trozo de la planta.</li>
+        <li>No provoques el vómito ni des leche, aceite ni remedios caseros.</li>
+        <li>Llama al Servicio de Información Toxicológica, <b style="white-space:nowrap">91 562 04 20</b> (24 h). Ten a mano qué planta era, cuánto se tomó, a qué hora, y la edad y el peso de la persona.</li>
+        <li>Si empeora en cualquier momento, llama al <b>112</b>.</li>
+        <li>Si cayó en la piel o en los ojos, lava con agua abundante durante 15 minutos.</li>
+      </ol>
+      <p class="src">Las cantidades son orientativas para adultos sanos y siguen, cuando existen, las monografías de la Agencia Europea del Medicamento (EMA). No sustituyen al médico ni al farmacéutico, sobre todo en embarazo, lactancia, niños o si tomas medicación.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<div class="lb" id="lb" hidden><img id="lbimg" alt="Foto ampliada"><button type="button" id="lbx" aria-label="Cerrar">✕</button></div>
+<script src="packs.js"></script>
+<script src="ilus/index.js"></script>
+<script>
+{
+/* versión sin conexión: siembra los datos incluidos la primera vez */
+try{const O=window.__OFFLINE;if(O&&O.stamp&&localStorage.getItem('cpm-offline-seed')!==O.stamp){if(O.recs)localStorage.setItem('cpm-recs-v1',JSON.stringify(O.recs));if(O.perfil)localStorage.setItem('cpm-perfil-v1',JSON.stringify(O.perfil));if(O.desp)localStorage.setItem('cpm-despensa-v1',JSON.stringify(O.desp));if(O.quiz)localStorage.setItem('cpm-quiz-v1',JSON.stringify(O.quiz));localStorage.setItem('cpm-offline-seed',O.stamp)}}catch(e){}
+const MES=['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
+const MESL=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const TAGS={dig:'Digestiva',resp:'Respiratoria',rel:'Relajante',piel:'Piel y heridas',diu:'Diurética',cor:'Corazón y circulación',coc:'Cocina'};
+const RISK={1:'Uso común',2:'Con precauciones',3:'Precaución alta'};
+const R=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i);
+const PL=[
+{id:'romani',ca:'Romaní',es:'Romero',sci:'Salvia rosmarinus (Rosmarinus officinalis)',fam:'Lamiáceas',col:'#8fa8d8',risk:1,tags:['dig','cor','piel','coc'],parts:'Sumidades floridas y hojas',harv:R(1,12),flor:[1,2,3,4,5,10,11,12],
+hab:'Matorrales soleados y secos, sobre todo en suelos calcáreos; muy común desde la costa hasta la montaña media.',
+keys:['Arbusto leñoso de 0,5–2 m, siempre verde','Hojas lineales y coriáceas, margen enrollado, verde oscuro arriba y blanquecinas debajo','Flores azul pálido o lila en las axilas de las hojas','Olor intenso y alcanforado al frotar'],
+conf:'Sin confusiones peligrosas. Algunos brezos tienen hojas parecidas, pero mucho más pequeñas y sin olor.',
+rec:'Corta con tijeras las puntas de 10–15 cm, mejor en flor y a media mañana, cuando se ha secado el rocío. Nunca arranques la mata.',
+prep:'Infusión: 1 cucharadita de hoja seca por taza (200 ml), 5–10 min tapada, después de comer. Alcohol de romero para fricciones: ramas en flor maceradas 2–3 semanas en alcohol de 70°, solo uso externo.',
+uses:'Digestiva tras las comidas; en fricciones para músculos y articulaciones cansados; condimento.',
+cult:'Sol pleno, suelo pobre y muy drenante, riego escaso (el exceso de agua lo mata). Esquejes semileñosos en primavera u otoño. Poda ligera tras la floración.',
+cul:'Una de las plantas más presentes en la cultura mediterránea: el alcohol de romero de las casas, las ramas en la cocina a la brasa y uno de los ingredientes habituales de la ratafía catalana.',
+prec:'En la cocina, sin problema. Como remedio, no en embarazo, lactancia ni menores de 12 años (tampoco en baños). Con cálculos u obstrucción biliar o enfermedad del hígado, consulta antes. No lo apliques sobre piel herida o irritada. El aceite esencial no se toma por vía interna y no conviene a personas con epilepsia.'},
+{id:'farigola',ca:'Farigola',es:'Tomillo',sci:'Thymus vulgaris',fam:'Lamiáceas',col:'#e7c6dd',risk:1,tags:['dig','resp','coc'],parts:'Sumidades floridas',harv:[3,4,5,6],flor:[3,4,5,6],
+hab:'Matorrales secos y soleados, claros de pinar y ribazos, en suelo calcáreo. Muy abundante en casi toda Cataluña.',
+keys:['Mata pequeña y leñosa de 10–40 cm','Hojas diminutas (4–10 mm), grisáceas, con el margen enrollado','Flores blancas o rosadas agrupadas en las puntas','Olor cálido y penetrante'],
+conf:'Otros tomillos, como el serpol (Thymus serpyllum, rastrero y de montaña), se usan igual. La sajolida tiene hojas más largas y puntiagudas y florece en otoño.',
+rec:'Corta el tercio superior de las ramitas en flor, dejando la base leñosa intacta. Recoge solo en manchas abundantes.',
+prep:'Infusión: 1 cucharadita por taza, 5–10 min tapada; con miel para la tos. Gargarismos con la infusión tibia. Sopa de farigola: caldo con pan, tomillo y huevo.',
+uses:'Tos y resfriados, digestiones pesadas, gargarismos; condimento imprescindible.',
+cult:'Sol pleno, suelo pobre, calcáreo y drenante; casi sin riego una vez arraigado. Semillas en primavera o esquejes. Renueva las matas cada 4–5 años porque envejecen.',
+cul:'La sopa de farigola es un plato humilde y tradicional de la cocina catalana, de días fríos. También es habitual en el aliño de las aceitunas y en la ratafía.',
+prec:'La infusión es segura en dosis normales en adultos. Como remedio, no en embarazo, lactancia ni menores de 12 años. Evítala si tienes alergia a las labiadas. El aceite esencial nunca por vía interna (es irritante y tóxico).'},
+{id:'sajolida',ca:'Sajolida',es:'Ajedrea',sci:'Satureja montana',fam:'Lamiáceas',col:'#e9dff0',risk:1,tags:['dig','resp','coc'],parts:'Sumidades floridas',harv:[8,9,10],flor:[8,9,10],
+hab:'Lugares pedregosos y secos, roquedos y matorrales calcáreos de montaña baja y media.',
+keys:['Mata leñosa de 20–40 cm','Hojas lineales, rígidas y puntiagudas, con puntitos glandulares','Flores blancas o rosadas a finales de verano y en otoño','Olor fuerte y picante, parecido al orégano'],
+conf:'Se puede confundir con la farigola (hojas más pequeñas y enrolladas, florece en primavera) o con el hisopo (flores azul intenso). Ninguna es peligrosa.',
+rec:'Corta las puntas floridas en septiembre, sin arrancar. Sécala en manojos colgados a la sombra.',
+prep:'Infusión digestiva: 1 cucharadita por taza, 5 min. En cocina: legumbres, aliño de aceitunas, guisos de conejo y de caza.',
+uses:'Digestiva y contra los gases; condimento de legumbres y aceitunas.',
+cult:'Sol, suelo pedregoso y seco; muy resistente al frío y la sequía. Esquejes en primavera o semillas superficiales. Ideal en rocalla.',
+cul:'Muy ligada a las aceitunas aliñadas caseras y a la cocina de legumbres del interior y del Pirineo.',
+prec:'En la cocina, sin problemas. Como remedio, solo adultos y nunca en embarazo ni lactancia. Su aceite esencial es muy irritante: nunca puro ni por vía interna.'},
+{id:'orenga',ca:'Orenga',es:'Orégano',sci:'Origanum vulgare',fam:'Lamiáceas',col:'#d99bc0',risk:1,tags:['dig','resp','coc'],parts:'Sumidades floridas',harv:[7,8,9],flor:[7,8,9],
+hab:'Márgenes de bosque, prados y ribazos algo frescos de la montaña media, el Prepirineo y el Pirineo.',
+keys:['Herbácea perenne de 30–80 cm','Tallos cuadrados, a menudo rojizos','Hojas opuestas, ovadas, de borde casi entero','Flores rosadas en ramilletes, con brácteas púrpura'],
+conf:'Puede parecerse a otras labiadas (mentas, calamintas), pero el olor la delata. No hay confusiones tóxicas relevantes.',
+rec:'Corta los tallos floridos por la mitad en pleno verano y sécalos en manojos boca abajo; luego desmenuza flores y hojas.',
+prep:'Infusión: 1 cucharadita por taza, 5–10 min, para digestiones pesadas o catarros. En la cocina, seco conserva mejor el aroma que fresco.',
+uses:'Digestiva y catarros leves; condimento.',
+cult:'Sol o semisombra ligera, suelo drenante. Semillas en primavera o división de mata. Rebrota cada año.',
+cul:'Planta de huerto y de margen de camino en toda la montaña catalana; se seca en casa para todo el año.',
+prec:'En la cocina, sin problemas. Como remedio, solo adultos y nunca en embarazo ni lactancia. Evítala si tienes alergia a otras labiadas. El aceite esencial, nunca por boca.'},
+{id:'salvia',ca:'Sàlvia',es:'Salvia',sci:'Salvia lavandulifolia (S. officinalis subsp. lavandulifolia) y S. officinalis',fam:'Lamiáceas',col:'#9c8fd6',risk:2,tags:['dig','piel'],parts:'Hojas y sumidades floridas',harv:[5,6,7],flor:[5,6,7],
+hab:'La sàlvia silvestre crece en matorrales y pastos secos calcáreos de la Cataluña interior y prepirenaica. La salvia común se cultiva en huertos.',
+keys:['Mata de 20–60 cm, leñosa en la base','Hojas oblongas, grisáceas, rugosas y aterciopeladas','Flores bilabiadas azul violeta en espigas','Olor alcanforado intenso'],
+conf:'No hay confusiones tóxicas; otras salvias silvestres tienen las hojas más verdes y anchas y mucho menos olor.',
+rec:'Recoge hojas y puntas antes o al inicio de la floración. Corta, no arranques.',
+prep:'Infusión: ½–1 cucharadita por taza, 5–10 min, después de comer. Gargarismos y enjuagues con la infusión tibia para boca y garganta.',
+uses:'Digestiva; enjuagues para encías y garganta.',
+cult:'Sol, suelo drenante y calizo, poco riego. Esquejes o semillas en primavera. Poda tras florecer para que no se abra.',
+cul:'Su nombre viene del latín salvus, «sano»: en la tradición medieval era casi una planta de botiquín. Aparece en muchas recetas de licores de hierbas.',
+prec:'La salvia común contiene tuyona y la silvestre, alcanfor; las dos son tóxicas para el sistema nervioso en exceso: no la tomes en dosis altas ni más de 2 semanas seguidas. No en menores de 18 años, embarazo, lactancia (reduce la leche) ni epilepsia. El aceite esencial nunca por vía interna.'},
+{id:'espigol',ca:'Espígol',es:'Espliego / lavanda',sci:'Lavandula angustifolia, L. latifolia',fam:'Lamiáceas',col:'#8a6cc4',risk:1,tags:['rel','piel'],parts:'Espigas florales',harv:[6,7,8,9],flor:[6,7,8,9],
+hab:'L. angustifolia en pastos secos de montaña (Prepirineo y Pirineo); L. latifolia (barballó) en matorrales calcáreos más bajos y cálidos, y florece más tarde.',
+keys:['Mata de 30–80 cm de hojas lineales grisáceas','Espigas de flores violeta en largos tallos sin hojas','L. latifolia: hojas más anchas, tallos ramificados y olor más alcanforado','Olor inconfundible'],
+conf:'El tomaní (Lavandula stoechas), de suelos ácidos y floración primaveral, lleva un penacho de brácteas violeta en la punta; se usa poco en infusión.',
+rec:'Corta las espigas cuando empiezan a abrirse las primeras flores, con un palmo de tallo. Seca en manojos a la sombra.',
+prep:'Infusión suave: ½ cucharadita de flor por taza, 5 min, por la noche. Saquitos de flor seca en los armarios. Alcohol de espliego para fricciones y picaduras, solo externo.',
+uses:'Relajante suave; uso externo en picaduras y pequeñas quemaduras; antipolillas.',
+cult:'Sol pleno, suelo pobre y muy drenante, poco riego. Esquejes en otoño o primavera. Tras florecer, poda las espigas y un poco de verde, sin llegar a la madera vieja.',
+cul:'En muchas zonas de montaña se recogía para venderla a las destilerías de esencias, y en las casas se guardaba en saquitos con la ropa.',
+prec:'La infusión es segura en dosis moderadas en adultos; no en menores de 12 años, embarazo ni lactancia. Puede sumar efecto a sedantes. El aceite esencial no se toma por vía interna ni se aplica puro en niños pequeños.'},
+{id:'te-roca',ca:'Te de roca',es:'Té de roca',sci:'Chiliadenus glutinosus (Jasonia glutinosa)',fam:'Asteráceas',col:'#e3c23d',risk:1,tags:['dig'],parts:'Tallos floridos',harv:[7,8,9],flor:[7,8,9],
+hab:'Grietas y repisas de roquedos calcáreos, de la montaña baja al Prepirineo. Crece despacio y en poca cantidad.',
+keys:['Mata pequeña de 10–30 cm que sale de las grietas de las rocas','Hojas pequeñas, estrechas y pegajosas al tacto','Cabezuelas amarillas sin pétalos, solo el botón central','Olor aromático y resinoso'],
+conf:'Otras compuestas amarillas de roquedo no son pegajosas ni tan aromáticas. Si no se pega a los dedos, no es.',
+rec:'Corta solo algunos tallos de cada mata: arrancarla de la grieta la mata y tarda años en volver. Respeta las zonas protegidas.',
+prep:'Infusión: 3–4 tallos por taza, 5 min. Se toma después de comer.',
+uses:'Digestiva de sobremesa, sobre todo tras comidas pesadas.',
+cult:'Difícil: necesita rocalla calcárea, sol y drenaje total. Se puede probar con semillas en primavera en sustrato con mucha piedra.',
+cul:'Muy apreciado en el Pirineo y el Prepirineo: en muchas casas era el té de sobremesa y se regalaba en manojos.',
+prec:'Poco estudiado científicamente: solo adultos y de forma ocasional; no en embarazo ni lactancia. Evítalo si tienes alergia a las compuestas (margaritas, manzanilla, árnica).'},
+{id:'poliol',ca:'Poliol',es:'Poleo',sci:'Mentha pulegium',fam:'Lamiáceas',col:'#b79ad9',risk:3,tags:['dig'],parts:'Sumidades floridas',harv:[6,7,8,9],flor:[6,7,8,9],
+hab:'Lugares húmedos o que se encharcan en invierno: prados bajos, orillas de balsas, cunetas húmedas.',
+keys:['Planta baja, a menudo rastrera, de 10–40 cm','Hojas pequeñas, ovaladas, poco dentadas','Flores lila en anillos escalonados a lo largo del tallo','Olor mentolado muy intenso'],
+conf:'Se distingue de otras mentas por las flores en pisos separados a lo largo del tallo, no en una espiga terminal.',
+rec:'Corta los tallos floridos en verano, lejos de aguas contaminadas y de campos tratados.',
+prep:'Mejor no usarlo por vía interna; hay alternativas más seguras (herba sana, farigola). Si se usa: solo adultos sanos, ½ cucharadita por taza, 5 min, máximo 1 taza al día y no más de 2–3 días.',
+uses:'Digestiva tradicional, sobre todo para los gases.',
+cult:'Fácil en maceta con riego abundante, al sol o en semisombra. Por esquejes o división.',
+cul:'Fue uno de los digestivos más comunes de las casas de campo, y se usaba para ahuyentar pulgas: de ahí su nombre latino, pulegium.',
+prec:'Contiene pulegona, tóxica para el hígado. Nunca en embarazo (es abortiva), lactancia, bebés ni niños (se han descrito fallos hepáticos mortales en lactantes por infusiones de poleo), ni con enfermedad hepática, alcohol o medicamentos que cargan el hígado. El aceite esencial es muy tóxico incluso en poca cantidad: jamás por vía interna.'},
+{id:'herba-sana',ca:'Herba sana / menta',es:'Hierbabuena / menta',sci:'Mentha spicata, M. suaveolens',fam:'Lamiáceas',col:'#c6b2e0',risk:1,tags:['dig','coc'],parts:'Hojas',harv:[5,6,7,8,9],flor:[7,8,9],
+hab:'La herba sana se cultiva y se asilvestra en huertos y acequias. La menta borda (M. suaveolens) es muy común en márgenes húmedos, cunetas y orillas de ríos.',
+keys:['Tallos cuadrados, hojas opuestas y dentadas','Herba sana: hojas lanceoladas, lisas y brillantes','Menta borda: hojas redondeadas, arrugadas y aterciopeladas, olor a menta y manzana','Flores pequeñas lila o blancas en espigas terminales'],
+conf:'El poliol (flores en pisos a lo largo del tallo) tiene usos y riesgos distintos: no los mezcles.',
+rec:'Corta las puntas tiernas antes de la floración, cuando el aroma es más fresco.',
+prep:'Infusión: unas hojas frescas o 1 cucharadita seca por taza, 5 min. En cocina: ensaladas, té moruno, salsas y caracoles.',
+uses:'Digestiva y refrescante; muy culinaria.',
+cult:'Muy fácil e invasiva: mejor en maceta. Semisombra y riego abundante. Por división o esquejes en agua.',
+cul:'En Cataluña la herba sana es la menta de cocina por excelencia; su propio nombre dice la fama que tenía.',
+prec:'Puede empeorar el reflujo y la acidez. No apliques mentol ni aceite de menta en la cara de bebés y niños pequeños.'},
+{id:'tarongina',ca:'Tarongina',es:'Melisa / toronjil',sci:'Melissa officinalis',fam:'Lamiáceas',col:'#f3efd8',risk:1,tags:['rel','dig'],parts:'Hojas',harv:[5,6,7,8],flor:[6,7,8],
+hab:'Cultivada y asilvestrada en lugares frescos y algo sombríos, cerca de huertos, masías y acequias.',
+keys:['Planta de 30–80 cm, tallos cuadrados','Hojas ovadas, dentadas y rugosas, verde claro','Al frotarla huele claramente a limón','Flores pequeñas blanquecinas en las axilas'],
+conf:'Muchas labiadas se le parecen (como la nébeda), pero ninguna tiene ese olor a limón tan limpio.',
+rec:'Recoge las hojas antes de la floración, en días secos; pierde aroma enseguida, así que sécala rápido a la sombra.',
+prep:'Infusión: 1–2 cucharaditas de hoja seca o un puñado fresco por taza, 5–10 min, por la tarde o la noche.',
+uses:'Nervios, ansiedad leve y dificultad para dormir; digestiones nerviosas.',
+cult:'Semisombra, suelo fresco y riego regular. Semillas en primavera o división de mata. Córtala a ras tras florecer para que rebrote.',
+cul:'Es la base del agua del Carmen, el alcohol de melisa que preparaban los carmelitas y que durante siglos estuvo en los botiquines.',
+prec:'Puede sumar efecto a sedantes. No en menores de 12 años, embarazo ni lactancia. Si tomas medicación para el tiroides, consulta antes de usarla de forma continuada.'},
+{id:'camamilla',ca:'Camamilla',es:'Manzanilla',sci:'Matricaria chamomilla (M. recutita)',fam:'Asteráceas',col:'#f4f1e6',risk:1,tags:['dig','rel','piel'],parts:'Cabezuelas florales',harv:[4,5,6,7],flor:[4,5,6,7],
+hab:'Campos de cereal, cunetas y solares de zonas bajas y medias.',
+keys:['Planta anual de 15–50 cm, muy ramificada','Hojas divididas en segmentos finísimos, como hilos','Pétalos blancos que se doblan hacia abajo al madurar','Clave: el botón amarillo es cónico y HUECO por dentro (córtalo a lo largo)'],
+conf:'Las camamilles bordes (Anthemis, Tripleurospermum) tienen el botón macizo, y Anthemis cotula además huele mal. En catalán «camamilla» también se aplica a otras plantas: comprueba siempre el botón hueco.',
+rec:'Recoge las cabezuelas recién abiertas, en días secos, pellizcándolas sin tallo. Sécalas extendidas en capa fina.',
+prep:'Infusión: 1 cucharada de flores por taza, 5–10 min tapada. Compresas tibias con la infusión para la piel irritada.',
+uses:'Digestiones, gases y espasmos; relajante suave; piel irritada.',
+cult:'Muy fácil: siembra a voleo en otoño o primavera, a pleno sol; se resiembra sola.',
+cul:'La infusión más popular de todas; en muchas casas se recogía en primavera para todo el año.',
+prec:'Evítala si tienes alergia a las compuestas. En el embarazo, solo en dosis normales de infusión.'},
+{id:'milfulles',ca:'Milfulles',es:'Milenrama',sci:'Achillea millefolium',fam:'Asteráceas',col:'#f0e6ec',risk:2,tags:['dig','piel'],parts:'Sumidades floridas',harv:[6,7,8,9],flor:[6,7,8,9],
+hab:'Prados, márgenes de caminos y claros de bosque, sobre todo en la montaña media y el Pirineo.',
+keys:['Perenne de 20–60 cm, tallo algo peludo','Hojas muy divididas, como una pluma fina','Ramilletes planos de muchas florecillas blancas o rosadas','Cada florecilla es una margarita diminuta con 5 pétalos cortos'],
+conf:'PELIGRO: de lejos se parece a umbelíferas de flor blanca mortales (cicuta, enantes). La milfulles no forma umbelas sino cabezuelas tipo margarita, y sus hojas plumosas, estrechas y alargadas, tienen olor aromático agradable (la cicuta huele a ratón y tiene hojas anchas, triangulares, de folíolos planos). Si dudas, no la recojas.',
+rec:'Corta las sumidades en plena floración, unos 20 cm desde la punta.',
+prep:'Infusión: 1 cucharadita por taza, 5–10 min; es amarga. En compresas sobre pequeñas heridas y rozaduras.',
+uses:'Amarga digestiva; uso externo en pequeñas heridas.',
+cult:'Sol, cualquier suelo no encharcado, muy resistente. Por división o semillas. Puede invadir.',
+cul:'Su nombre científico recuerda a Aquiles, que según la leyenda la usaba para curar las heridas de sus soldados.',
+prec:'Evítala en embarazo, lactancia, menores de 12 años y si eres alérgico a las compuestas. Puede dar fotosensibilidad en pieles sensibles.'},
+{id:'calendula',ca:'Calèndula / boixac',es:'Caléndula',sci:'Calendula officinalis, C. arvensis',fam:'Asteráceas',col:'#f29a1d',risk:1,tags:['piel'],parts:'Flores',harv:R(2,10),flor:R(2,11),
+hab:'La caléndula se cultiva en huertos y jardines. El boixac de camp (C. arvensis), silvestre y de flor pequeña, abunda en campos, viñas y cunetas de invierno a primavera.',
+keys:['Planta de 20–50 cm, hojas alargadas algo pegajosas','Cabezuelas naranjas o amarillas que se cierran de noche','Frutos curvados en forma de gancho o de anillo','Olor algo resinoso'],
+conf:'Fácil de reconocer por los frutos curvados. No hay confusiones tóxicas habituales.',
+rec:'Recoge las cabezuelas recién abiertas, a media mañana. Cuantas más cortes, más florece.',
+prep:'Aceite de caléndula: flores secas cubiertas de aceite de oliva, 3–4 semanas en frasco cerrado y al sol, y filtrar. Base de pomadas con cera de abeja. Infusión de 1–2 cucharaditas por taza para compresas y enjuagues (no para beber).',
+uses:'Piel: irritaciones, rozaduras, piel seca y pequeñas heridas.',
+cult:'De las más fáciles: siembra directa en otoño o primavera, al sol, en cualquier suelo. Se resiembra sola.',
+cul:'El nombre viene de calendae, el primer día de cada mes romano, porque florece casi todo el año.',
+prec:'Evítala si tienes alergia a las compuestas. Uso interno no recomendado en el embarazo. Como remedio, no en menores de 12 años sin consejo médico.'},
+{id:'malva',ca:'Malva',es:'Malva',sci:'Malva sylvestris',fam:'Malváceas',col:'#b56bbf',risk:1,tags:['resp','piel','dig'],parts:'Flores y hojas',harv:R(4,9),flor:R(4,9),
+hab:'Cunetas, solares, márgenes de campos y alrededores de las casas, en suelos ricos.',
+keys:['Planta de 30–100 cm, a veces tumbada','Hojas redondeadas con 5–7 lóbulos dentados y pecíolo largo','Flores rosa violeta de 5 pétalos escotados, con rayas oscuras','Frutos en forma de quesito plano'],
+conf:'Otras malvas silvestres, como Malva neglecta (flor pálida), se usan igual. No hay confusiones peligrosas.',
+rec:'Flores recién abiertas y hojas jóvenes, en días secos. Evita cunetas de carretera y solares sucios: acumula contaminantes.',
+prep:'Infusión de flores: 1 cucharada por taza, 10 min (sale de color azul violeta). Hojas en cataplasma o en lavados para la piel irritada.',
+uses:'Tos seca e irritación de garganta; estreñimiento leve; piel irritada.',
+cult:'Fácil por semillas en primavera; al sol, en cualquier suelo. Bianual o perenne de vida corta.',
+cul:'Una de las plantas más usadas en la medicina popular; los niños de campo comían sus frutos tiernos, con forma de quesito.',
+prec:'Sus mucílagos pueden frenar la absorción de medicamentos: tómala al menos 1 hora separada de ellos. Como remedio, no en menores de 12 años sin consejo médico, ni en embarazo o lactancia.'},
+{id:'ortiga',ca:'Ortiga',es:'Ortiga',sci:'Urtica dioica, U. urens',fam:'Urticáceas',col:'#7aa35a',risk:1,tags:['diu','coc'],parts:'Hojas y puntas tiernas',harv:[3,4,5,9,10],flor:R(6,9),
+hab:'Suelos ricos en nitrógeno: alrededor de corrales, masías, huertos abandonados y márgenes húmedos.',
+keys:['Pelos urticantes en tallos y hojas','Hojas opuestas, acorazonadas y muy dentadas','Flores verdosas diminutas en racimos colgantes','U. dioica: perenne y alta; U. urens: anual y baja'],
+conf:'La ortiga muerta (Lamium) se le parece, pero no pica y tiene flores vistosas blancas o rosadas; es inocua. Si no pica, no es ortiga: la mercurial (Mercurialis annua), tóxica y frecuente en los mismos huertos, tiene hojas opuestas dentadas pero sin pelos urticantes.',
+rec:'Con guantes, corta las 4–6 hojas de la punta antes de la floración, lejos de campos tratados y de zonas de paso de perros.',
+prep:'Infusión: 1–2 cucharaditas de hoja seca por taza, 10 min. En la cocina, escaldada pierde el picor: tortillas, cremas, rellenos. Purín de ortiga para el huerto.',
+uses:'Diurética suave y remineralizante; verdura silvestre muy nutritiva.',
+cult:'No hace falta cultivarla: en un rincón húmedo y fértil aparece sola. Si quieres, por división de rizoma.',
+cul:'Verdura de primavera en el campo; sus fibras se usaron para tejer, y el purín de ortiga sigue siendo un clásico del huerto ecológico.',
+prec:'Si tomas diuréticos o tienes edemas por problemas de corazón o riñón, consulta antes. Comida en cantidad aporta vitamina K, a tener en cuenta con anticoagulantes. Como remedio (diurético), no en menores de 12 años, embarazo ni lactancia, ni si te han indicado beber poco líquido.'},
+{id:'plantatge',ca:'Plantatge',es:'Llantén',sci:'Plantago lanceolata, P. major',fam:'Plantagináceas',col:'#9aa36d',risk:1,tags:['resp','piel'],parts:'Hojas',harv:R(3,9),flor:R(4,8),
+hab:'Caminos pisados, prados y márgenes; P. major en lugares muy pisados y húmedos.',
+keys:['Roseta de hojas a ras de suelo','Hojas con 3–7 nervios paralelos muy marcados','Al romper la hoja salen los nervios como hilos elásticos','Espigas florales al final de tallos sin hojas'],
+conf:'La roseta de la dedalera (Digitalis), muy tóxica, tiene hojas peludas con nervios en red, no paralelos. Pero los nervios paralelos no bastan: el cólquico y el vedegambre (Veratrum), mortales, también los tienen. Exige las tres claves juntas: roseta plana a ras de suelo, hilos elásticos al romper la hoja y espigas en tallos sin hojas.',
+rec:'Hojas sanas y jóvenes de primavera a verano, cortadas por la base. Sécalas rápido o ennegrecen.',
+prep:'Infusión: 1–2 cucharaditas de hoja seca por taza, 10 min; jarabe con miel para la tos. Hoja fresca machacada sobre picaduras.',
+uses:'Tos e irritación de garganta; picaduras y pequeñas heridas.',
+cult:'Crece solo en cualquier rincón soleado; semillas en primavera.',
+cul:'El botiquín del caminante: la hoja machacada se ponía sobre picaduras de insectos y rozaduras.',
+prec:'Muy segura. Como todas las plantas con mucílagos, tómala separada de otros medicamentos. Como remedio, no en menores de 12 años sin consejo médico, ni en embarazo o lactancia.'},
+{id:'dent-lleo',ca:'Dent de lleó / pixallits',es:'Diente de león',sci:'Taraxacum officinale',fam:'Asteráceas',col:'#f2c41a',risk:1,tags:['diu','dig','coc'],parts:'Hojas y raíz',harv:[2,3,4,9,10,11],flor:[2,3,4,5,6,9,10],
+hab:'Prados, céspedes, cunetas y campos, casi en cualquier lugar.',
+keys:['Roseta de hojas con lóbulos como dientes dirigidos hacia la base','Un solo capítulo amarillo por tallo','Tallo floral hueco y sin hojas','Látex blanco al cortarla; frutos en bola de vilano'],
+conf:'Otras compuestas amarillas (Crepis, Hypochaeris, Sonchus) tienen tallos ramificados, con hojas o con varias flores. En general no son peligrosas, pero no las mezcles.',
+rec:'Hojas jóvenes a finales de invierno y en primavera, más tiernas y menos amargas. Raíz en otoño: lávala y córtala en rodajas para secar.',
+prep:'Hojas tiernas en ensalada. Decocción de raíz: 1 cucharadita por taza, hervir 5–10 min. Raíz tostada como sucedáneo de café.',
+uses:'Diurética y amarga digestiva; verdura de primavera.',
+cult:'No hace falta: aparece sola. Para hojas más tiernas, tápala unos días para blanquearla.',
+cul:'Su nombre catalán, pixallits, ya avisa de su efecto diurético; sus hojas se han comido en ensalada desde siempre.',
+prec:'Evítala si tienes cálculos u obstrucción de las vías biliares, enfermedad del hígado, alergia a las compuestas, si te han indicado beber poco líquido o si tomas diuréticos o litio. Como remedio, no en embarazo, lactancia ni menores de 12 años.'},
+{id:'fonoll',ca:'Fonoll',es:'Hinojo',sci:'Foeniculum vulgare',fam:'Apiáceas (umbelíferas)',col:'#d6c33a',risk:3,tags:['dig','coc'],parts:'Semillas y brotes tiernos',harv:[3,4,8,9,10],flor:R(6,9),
+hab:'Cunetas, márgenes, solares y campos abandonados, sobre todo en zonas bajas y cálidas.',
+keys:['Planta alta de 1–2 m, tallos lisos verde azulado','Hojas divididas en filamentos finísimos, como pelos','Flores AMARILLAS en umbelas','Toda la planta huele intensamente a anís'],
+conf:'PELIGRO: es de la familia de la cicuta y otras umbelíferas mortales. La cicuta tiene flores BLANCAS, hojas de folíolos planos como de perejil, tallo con manchas púrpura y huele a ratón o a orina. La cañaheja (Ferula communis), tóxica, también tiene flores amarillas y hojas finas, pero es más grande, de hojas verde oscuro con segmentos más gruesos, y no huele a anís. Regla: hojas en filamentos finísimos como pelos más olor claro a anís al frotar cada planta. Sin olor a anís, no es hinojo. Si dudas, no la recojas.',
+rec:'Corta las umbelas cuando las semillas están formadas y empiezan a secarse; acaba de secarlas en una bolsa de papel boca abajo. Comprueba que cada umbela sea de hinojo (olor a anís): no mezcles plantas. Brotes tiernos (marzo–abril, sin flor): cógelos solo de matas que hayas visto florecer en amarillo el año anterior, y frota y huele cada brote; las hojas jóvenes de la cicuta son planas, como de perejil, y huelen mal.',
+prep:'Infusión: 1 cucharadita de semillas ligeramente machacadas por taza, 10 min, tras las comidas. Brotes tiernos en la cocina; ramas y semillas en el aliño de aceitunas.',
+uses:'Gases e hinchazón; digestiones pesadas; condimento.',
+cult:'Sol y suelo drenante; semillas en primavera. Se resiembra sola con facilidad.',
+cul:'Las aceitunas aliñadas con fonoll son un clásico de la despensa catalana.',
+prec:'Por su estragol, no lo uses como remedio en embarazo, lactancia ni menores de 4 años, ni más de 2 semanas seguidas (en niños de 4 a 12 años, menos de 1 semana). Evítalo si tienes alergia al apio, al anís, al eneldo o al polen de artemisa. Nunca el aceite esencial por vía interna.'},
+{id:'sauc',ca:'Saüc',es:'Saúco',sci:'Sambucus nigra',fam:'Adoxáceas',col:'#f5ecd0',risk:2,tags:['resp','diu'],parts:'Flores; bayas maduras siempre cocidas',harv:[5,6,8,9],flor:[5,6],
+hab:'Riberas, setos, márgenes húmedos y alrededores de masías.',
+keys:['Arbusto o arbolito de 3–8 m, con médula blanca en las ramas','Hojas compuestas de 5–7 folíolos dentados','Grandes ramilletes planos de flores blanco crema con olor dulce','Bayas negras y brillantes al final del verano'],
+conf:'El èvol o yezgo (Sambucus ebulus), más tóxico, es una hierba de 1–2 m que se seca cada invierno, con flores de anteras púrpura, mal olor y bayas en ramilletes erguidos (las del saúco cuelgan). No lo uses. En el Pirineo, el saüquer de muntanya (S. racemosa) da bayas ROJAS: no las uses. Otros arbustos de bayas negras en ramillete (morrionera, Viburnum lantana; sanguino, Cornus sanguinea) tienen hojas simples, no compuestas: si la hoja no tiene 5–7 folíolos, no es saúco.',
+rec:'Corta los ramilletes recién abiertos en un día seco y sécalos boca abajo; luego separa las florecillas de los rabillos. Bayas, solo bien negras y maduras.',
+prep:'Infusión de flor: 1–2 cucharaditas por taza, 10 min, bien caliente en resfriados. Jarabe o mermelada de bayas, siempre cocidas.',
+uses:'Resfriados y catarros; diurética suave.',
+cult:'Fácil: esquejes de madera en invierno o semillas. Sol o semisombra, suelo fresco. Crece rápido.',
+cul:'En toda Europa se preparan buñuelos y refrescos con sus flores; en el campo catalán se plantaba junto a las casas.',
+prec:'Hojas, tallos, corteza, raíces, semillas y bayas verdes o crudas son tóxicos (náuseas, vómitos). Las bayas, solo maduras, cocidas y sin rabillos. La infusión de flor, no en menores de 12 años ni, como remedio, en embarazo o lactancia.'},
+{id:'tiller',ca:'Til·ler',es:'Tilo (tila)',sci:'Tilia platyphyllos, T. cordata',fam:'Malváceas',col:'#e8e0a3',risk:1,tags:['rel','resp'],parts:'Ramilletes de flor con su bráctea',harv:[6,7],flor:[6,7],
+hab:'Bosques frescos de montaña y barrancos; muy plantado en plazas, paseos y masías.',
+keys:['Árbol grande de copa ancha','Hojas acorazonadas, asimétricas en la base y dentadas','Flores amarillentas muy perfumadas en grupos colgantes','Cada grupo cuelga de una bráctea alargada y membranosa, como un ala'],
+conf:'Inconfundible en flor por la bráctea en forma de ala. Los árboles de calle junto al tráfico o tratados con insecticidas no son buena fuente.',
+rec:'Corta los ramilletes con su bráctea cuando la mayoría de flores están abiertas; seca a la sombra en capa fina.',
+prep:'Infusión: 1 cucharada por taza, 10 min, por la noche o en momentos de nervios. También en resfriados, bien caliente.',
+uses:'Nervios y dificultad para dormir; resfriados.',
+cult:'Árbol para jardín grande: suelo fresco y profundo, sol o semisombra. Por semilla (lenta) o plantón.',
+cul:'La til·la es la infusión de los nervios por excelencia, y muchos pueblos tienen su til·ler en la plaza.',
+prec:'Segura en dosis normales. Puede sumar efecto a sedantes y somníferos. No en menores de 4 años; de 4 a 12, dosis infantil. Como remedio, no en embarazo ni lactancia.'},
+{id:'arc-blanc',ca:'Arç blanc',es:'Espino albar',sci:'Crataegus monogyna',fam:'Rosáceas',col:'#f6f0ef',risk:3,tags:['cor','rel'],parts:'Flores con hojas; frutos',harv:[4,5,9,10],flor:[4,5],
+hab:'Setos y márgenes de bosques y campos, desde zonas bajas hasta la montaña media.',
+keys:['Arbusto o arbolito espinoso de 2–6 m','Hojas con 3–7 lóbulos profundos','Ramilletes de flores blancas de 5 pétalos, con estambres rosados','Frutos rojos pequeños con una sola semilla'],
+conf:'El aranyoner o endrino (Prunus spinosa) también tiene espinas y flor blanca, pero florece antes de sacar las hojas, que son enteras, y da frutos azul oscuro.',
+rec:'Ramitas con flores recién abiertas y hojas en primavera; frutos maduros en otoño.',
+prep:'Infusión de flor y hoja: 1 cucharadita por taza, 10 min. Solo con el visto bueno del médico si tienes cualquier problema de corazón.',
+uses:'Tradicionalmente para palpitaciones de origen nervioso y como tónico del corazón.',
+cult:'Muy rústico; ideal para seto vivo. Sol o semisombra. Por semilla (lenta) o plantón.',
+cul:'El arbusto de los setos de siempre: florece en primavera y sus frutos alimentan a los pájaros en invierno.',
+prec:'Solo adultos, y nunca en embarazo ni lactancia. Interacciona con medicamentos para el corazón y la tensión (digoxina, betabloqueantes, antihipertensivos, nitratos): si los tomas, no lo uses sin consultar al médico. Cualquier síntoma del corazón necesita médico, no infusiones.'},
+{id:'perico',ca:'Herba de Sant Joan / pericó',es:'Hipérico',sci:'Hypericum perforatum',fam:'Hipericáceas',col:'#f2c21a',risk:3,tags:['piel','rel'],parts:'Sumidades floridas',harv:[6,7],flor:[6,7],
+hab:'Prados secos, márgenes de caminos, claros de bosque y terrenos removidos.',
+keys:['Planta de 30–80 cm, tallo con dos líneas en relieve','Hojas opuestas: a contraluz se ven puntitos translúcidos, como agujeros','Flores amarillas de 5 pétalos con puntitos negros en el borde','Al frotar las flores, los dedos se tiñen de rojo'],
+conf:'Hay otros Hypericum que también tienen puntos translúcidos o glándulas negras; la clave más fiable del pericó es el tallo con dos líneas en relieve y sin alas, más los puntos translúcidos abundantes en la hoja.',
+rec:'Corta las puntas floridas alrededor de Sant Joan (24 de junio), en día soleado.',
+prep:'Oli de pericó: flores frescas, oreadas unas horas, en aceite de oliva, al sol 4–6 semanas hasta que el aceite se vuelve rojo; tapa con gasa los primeros días y retira el agua del fondo al filtrar. Si enmohece o fermenta, tíralo. Solo uso externo; etiquétalo como no comestible.',
+uses:'Uso externo del aceite rojo en pequeñas quemaduras, golpes y piel irritada.',
+cult:'Sol, suelo pobre y seco. Semillas en primavera o división. Se extiende con facilidad.',
+cul:'Planta estrella de la revetlla de Sant Joan: se recogía con otras herbes de Sant Joan, y con sus flores se prepara el oli de pericó de las casas.',
+prec:'Por vía interna interacciona con muchísimos medicamentos (anticonceptivos, anticoagulantes, antidepresivos, inmunosupresores y otros): solo con consejo médico. Da fotosensibilidad: no tomes el sol con el aceite en la piel.'},
+{id:'cua-cavall',ca:'Cua de cavall',es:'Cola de caballo',sci:'Equisetum arvense',fam:'Equisetáceas',col:'#8fbf5a',risk:2,tags:['diu'],parts:'Tallos estériles verdes',harv:[5,6,7],flor:[],
+hab:'Lugares húmedos: márgenes de acequias y ríos, taludes y campos con agua cerca.',
+keys:['No tiene flores: es pariente de los helechos','En primavera salen tallos marrones con un cono de esporas','Después, tallos verdes huecos y articulados con verticilos de ramitas finas','Áspera al tacto por la sílice','Si un tallo VERDE y ramificado lleva un cono en la punta, no es E. arvense (lo hace E. palustre, tóxica)'],
+conf:'La cola de caballo de pantano (E. palustre) es tóxica. En E. arvense el primer segmento de cada ramita es más largo que la vaina del tallo de la que sale; en E. palustre, más corto.',
+rec:'Corta los tallos verdes en primavera y a principios de verano, por encima del suelo.',
+prep:'Decocción: 1 cucharadita por taza, hervir 5–10 min y reposar. Siempre en curas cortas.',
+uses:'Diurética; tradicionalmente, remineralizante.',
+cult:'Invasiva y difícil de eliminar: si la cultivas, en maceta grande y con humedad constante.',
+cul:'Por su contenido en sílice se usaba para fregar y pulir cazos de estaño y la madera.',
+prec:'No la tomes más de 1 semana seguida sin consejo (puede hacer perder potasio y vitamina B1), ni en embarazo, lactancia, menores de 12 años o si te han indicado beber poco líquido por problemas de corazón o riñón.'},
+{id:'gavarrer',ca:'Gavarrer (tapaculs)',es:'Rosal silvestre / escaramujo',sci:'Rosa canina',fam:'Rosáceas',col:'#e8a9b8',risk:1,tags:['coc','resp'],parts:'Frutos (escaramujos)',harv:[10,11,12],flor:[5,6],
+hab:'Setos y márgenes de bosques y caminos, desde la costa hasta la montaña.',
+keys:['Arbusto de 1–3 m con ramas arqueadas','Aguijones fuertes y curvados','Hojas compuestas de 5–7 folíolos dentados','Flores rosa pálido de 5 pétalos; frutos rojos ovalados en otoño'],
+conf:'Hay muchas rosas silvestres, y todos sus escaramujos se pueden usar igual.',
+rec:'Recoge los frutos bien rojos, mejor después de las primeras heladas, cuando se ablandan.',
+prep:'Ábrelos, quita semillas y pelos, y sécalos o haz mermelada. Infusión: 1 cucharada de cáscara seca por taza, hervir 5 min y colar con filtro fino.',
+uses:'Rico en vitamina C: catarros y temporada de frío; mermeladas.',
+cult:'Muy rústico; ideal en seto. Sol y cualquier suelo. Por esquejes o semilla.',
+cul:'Su nombre catalán, tapaculs, viene de su fama de astringente. Con los pelos del interior los niños hacían picapica.',
+prec:'Los pelos del interior irritan la piel y la garganta: retíralos y cuela bien las infusiones.'},
+{id:'marrubi',ca:'Malrubí',es:'Marrubio',sci:'Marrubium vulgare',fam:'Lamiáceas',col:'#f1f0ea',risk:2,tags:['resp','dig'],parts:'Sumidades floridas',harv:[5,6,7,8],flor:[5,6,7,8],
+hab:'Lugares secos y ruderales: caminos, corrales, eras y márgenes de pueblos.',
+keys:['Planta de 30–60 cm, toda blanquecina y lanuda','Tallos cuadrados; hojas redondeadas, arrugadas y grisáceas','Anillos de florecillas blancas en las axilas','Cálices con dientecillos en gancho que se enganchan a la ropa'],
+conf:'El malrubí negre (Ballota nigra) tiene flores rosadas, es más verde y huele mal.',
+rec:'Corta las puntas floridas al principio de la floración.',
+prep:'Infusión: 1 cucharadita por taza, 10 min; muy amarga, mejor con miel. Jarabes caseros para la tos.',
+uses:'Tos con mucosidad; amargo digestivo.',
+cult:'Sol, suelo pobre y seco. Semillas en primavera; muy resistente.',
+cul:'Con él se elaboraban caramelos y jarabes para la tos en las boticas antiguas.',
+prec:'Evítalo en embarazo, lactancia y menores de 12 años. Puede bajar el azúcar en sangre: precaución si tomas medicación para la diabetes.'}
+];
+const NEWPL=Array.isArray(window.NEWPL)?window.NEWPL:[];
+NEWPL.forEach(p=>{if(p&&p.id&&!PL.some(x=>x.id===p.id))PL.push(p)});
+const REM=(window.REM&&typeof window.REM==='object')?window.REM:{};
+const PACKS=Array.isArray(window.PACKS)?window.PACKS:[];
+/* Problemas y contraindicaciones (x = no recomendable, p = con precaución). Criterio prudente. */
+const PROBS=[
+{id:'tos',t:'Tos',kw:/tos|jarabe/i},{id:'garganta',t:'Dolor de garganta',kw:/gargan|garg/i},{id:'resfriado',t:'Resfriado y catarro',kw:/resfr|catarr|vaho|nariz/i},
+{id:'digestion',t:'Digestiones pesadas',kw:/digest/i},{id:'gases',t:'Gases e hinchazón',kw:/gases|hincha/i},{id:'nervios',t:'Nervios y ansiedad leve',kw:/nervio|ansied|relaj/i},
+{id:'sueno',t:'Dormir mal',kw:/dorm|noche|sueñ/i},{id:'piel',t:'Piel irritada',kw:/piel|rojec|irrit/i},{id:'heridas',t:'Pequeñas heridas y rozaduras',kw:/herid|rozad/i},
+{id:'picaduras',t:'Picaduras',kw:/picad/i},{id:'quemaduras',t:'Quemaduras leves',kw:/quemad/i},{id:'musculos',t:'Músculos y articulaciones cansados',kw:/múscul|articul|masaje|fricci/i},
+{id:'golpes',t:'Golpes',kw:/golpe/i},{id:'boca',t:'Boca, encías y aftas',kw:/boca|encía|afta/i},{id:'liquidos',t:'Retención de líquidos',kw:/diurét|líquid/i},
+{id:'estrenimiento',t:'Estreñimiento leve',kw:/estreñ/i},{id:'diarrea',t:'Diarrea leve',kw:/diarr/i},{id:'frio',t:'Pies y manos fríos',kw:/fríos|pies/i}];
+const CI={emb:'Embarazo',lact:'Lactancia',nin:'Es para un niño (menor de 12 años)',ado:'Es para un adolescente (12 a 17 años)',antic:'Anticoagulantes o antiagregantes',cor:'Tensión alta, enfermedad del corazón o su medicación',antid:'Antidepresivos u otros psicofármacos',sed:'Sedantes o pastillas para dormir',contr:'Anticonceptivos hormonales',diab:'Medicación para la diabetes',tir:'Medicación para el tiroides',diur:'Diuréticos o litio',med:'Otra medicación de forma habitual',hig:'Enfermedad del hígado, vesícula o cálculos biliares',ren:'Enfermedad del riñón o edemas',epi:'Epilepsia',comp:'Alergia a las compuestas (margarita, manzanilla, árnica)',lab:'Alergia a las labiadas (menta, romero, tomillo)',refl:'Reflujo, acidez o úlcera de estómago',asma:'Asma'};
+const EXTRA={
+romani:{prob:['digestion','gases','musculos','frio'],ci:{emb:'x',lact:'x',nin:'x',epi:'p',hig:'p',lab:'x',cor:'p'}},
+farigola:{prob:['tos','garganta','resfriado','digestion','boca'],ci:{emb:'x',lact:'x',nin:'x',lab:'x',asma:'p'}},
+sajolida:{prob:['digestion','gases'],ci:{emb:'x',lact:'x',nin:'x',lab:'x'}},
+orenga:{prob:['digestion','resfriado','tos'],ci:{emb:'x',lact:'x',nin:'x',lab:'x'}},
+salvia:{prob:['digestion','garganta','boca'],ci:{emb:'x',lact:'x',nin:'x',epi:'x',diab:'p',lab:'x',ado:'x'}},
+espigol:{prob:['nervios','sueno','picaduras','quemaduras'],ci:{emb:'x',lact:'x',nin:'x',sed:'p',lab:'x'}},
+'te-roca':{prob:['digestion'],ci:{emb:'x',lact:'x',nin:'x',comp:'x'}},
+poliol:{prob:['digestion','gases'],ci:{emb:'x',lact:'x',nin:'x',hig:'x',ren:'p',lab:'x',med:'x'}},
+'herba-sana':{prob:['digestion','gases'],ci:{nin:'p',refl:'p',hig:'p',lab:'x',emb:'p',lact:'p'}},
+tarongina:{prob:['nervios','sueno','digestion'],ci:{emb:'x',lact:'x',nin:'x',sed:'p',tir:'p',lab:'x'}},
+camamilla:{prob:['digestion','gases','nervios','resfriado','boca','piel','heridas'],ci:{nin:'p',antic:'p',comp:'x'}},
+milfulles:{prob:['digestion','heridas'],ci:{emb:'x',lact:'x',nin:'x',comp:'x'}},
+calendula:{prob:['piel','heridas','quemaduras'],ci:{emb:'p',nin:'p',comp:'x'}},
+malva:{prob:['tos','garganta','estrenimiento','piel'],ci:{med:'p',nin:'p',emb:'x',lact:'x'}},
+ortiga:{prob:['liquidos'],ci:{diur:'p',ren:'x',cor:'p',antic:'p',nin:'x',emb:'x',lact:'x'}},
+plantatge:{prob:['tos','garganta','picaduras','heridas'],ci:{med:'p',nin:'x',emb:'x',lact:'x'}},
+'dent-lleo':{prob:['digestion','liquidos'],ci:{hig:'x',comp:'x',diur:'x',ren:'p',emb:'x',lact:'x',nin:'x'}},
+fonoll:{prob:['gases','digestion'],ci:{emb:'x',lact:'x',nin:'p',comp:'p'}},
+sauc:{prob:['resfriado','liquidos'],ci:{emb:'x',lact:'x',nin:'x',diur:'p'}},
+tiller:{prob:['nervios','sueno','resfriado'],ci:{sed:'p',nin:'p',emb:'x',lact:'x'}},
+'arc-blanc':{prob:['nervios'],ci:{cor:'x',emb:'x',lact:'x',nin:'x',sed:'p',med:'p'}},
+perico:{prob:['quemaduras','golpes','piel'],ci:{antic:'x',antid:'x',contr:'x',cor:'x',med:'x',emb:'x',lact:'x',nin:'x',sed:'p'}},
+'cua-cavall':{prob:['liquidos'],ci:{emb:'x',lact:'x',nin:'x',cor:'x',ren:'x',diur:'p'}},
+gavarrer:{prob:['resfriado'],ci:{ren:'p'}},
+marrubi:{prob:['tos','digestion'],ci:{emb:'x',lact:'x',nin:'x',diab:'p',hig:'p',refl:'p'}}};
+/* Rasgos para la clave «¿Qué planta es?»: cada planta acepta varios valores por pregunta. */
+const TR={
+romani:{porte:['arbusto'],flor:['lila','blanca'],hoja:['lineal'],olor:['si'],umb:['no'],def:['no'],hab:['seco','cultivada'],cuad:['si','no']},
+farigola:{porte:['arbusto'],flor:['blanca','rosa','lila'],hoja:['lineal','entera'],olor:['si'],umb:['no'],def:['no'],hab:['seco'],cuad:['si','no']},
+sajolida:{porte:['arbusto'],flor:['blanca','rosa'],hoja:['lineal'],olor:['si'],umb:['no'],def:['no'],hab:['seco'],cuad:['si','no']},
+orenga:{porte:['hierba'],flor:['rosa','lila'],hoja:['entera'],olor:['si'],umb:['no'],def:['no'],hab:['bosque','ruderal'],cuad:['si']},
+salvia:{porte:['arbusto'],flor:['lila'],hoja:['entera'],olor:['si'],umb:['no'],def:['no'],hab:['seco','cultivada'],cuad:['si','no']},
+espigol:{porte:['arbusto'],flor:['lila'],hoja:['lineal'],olor:['si'],umb:['no'],def:['no'],hab:['seco','cultivada'],cuad:['si','no']},
+'te-roca':{porte:['arbusto'],flor:['amarilla'],hoja:['lineal'],olor:['si'],umb:['no'],def:['no'],hab:['seco'],cuad:['no']},
+poliol:{porte:['hierba'],flor:['lila','rosa'],hoja:['entera'],olor:['si'],umb:['no'],def:['no'],hab:['humedo'],cuad:['si']},
+'herba-sana':{porte:['hierba'],flor:['lila','rosa','blanca'],hoja:['entera'],olor:['si'],umb:['no'],def:['no'],hab:['humedo','cultivada','ruderal'],cuad:['si']},
+tarongina:{porte:['hierba'],flor:['blanca'],hoja:['entera'],olor:['si'],umb:['no'],def:['no'],hab:['bosque','cultivada','humedo'],cuad:['si']},
+camamilla:{porte:['hierba'],flor:['blanca'],hoja:['dividida'],olor:['si'],umb:['no'],def:['no'],hab:['ruderal'],cuad:['no']},
+milfulles:{porte:['hierba'],flor:['blanca','rosa'],hoja:['dividida'],olor:['si'],umb:['si','no'],def:['no'],hab:['bosque','ruderal'],cuad:['no']},
+calendula:{porte:['hierba'],flor:['naranja','amarilla'],hoja:['entera'],olor:['si','no'],umb:['no'],def:['no'],hab:['ruderal','cultivada'],cuad:['no']},
+malva:{porte:['hierba'],flor:['rosa','lila'],hoja:['lobulada'],olor:['no'],umb:['no'],def:['no'],hab:['ruderal'],cuad:['no']},
+ortiga:{porte:['hierba'],flor:['verde'],hoja:['entera'],olor:['no'],umb:['no'],def:['pica'],hab:['ruderal','humedo'],cuad:['si','no']},
+plantatge:{porte:['roseta'],flor:['verde','blanca'],hoja:['entera'],olor:['no'],umb:['no'],def:['no'],hab:['ruderal'],cuad:['no']},
+'dent-lleo':{porte:['roseta'],flor:['amarilla'],hoja:['lobulada'],olor:['no'],umb:['no'],def:['no'],hab:['ruderal'],cuad:['no']},
+fonoll:{porte:['hierba'],flor:['amarilla'],hoja:['dividida'],olor:['si'],umb:['si'],def:['no'],hab:['ruderal'],cuad:['no']},
+sauc:{porte:['arbol'],flor:['blanca'],hoja:['compuesta'],olor:['si','no'],umb:['si','no'],def:['no'],hab:['humedo','bosque'],cuad:['no']},
+tiller:{porte:['arbol'],flor:['amarilla','blanca'],hoja:['entera'],olor:['si'],umb:['no'],def:['no'],hab:['bosque','ruderal','cultivada'],cuad:['no']},
+'arc-blanc':{porte:['arbol','arbusto'],flor:['blanca'],hoja:['lobulada'],olor:['no','si'],umb:['no'],def:['espinas'],hab:['bosque'],cuad:['no']},
+perico:{porte:['hierba'],flor:['amarilla'],hoja:['entera'],olor:['no'],umb:['no'],def:['no'],hab:['seco','ruderal'],cuad:['no']},
+'cua-cavall':{porte:['sinflor'],flor:['ninguna'],hoja:['lineal'],olor:['no'],umb:['no'],def:['no'],hab:['humedo'],cuad:['no']},
+gavarrer:{porte:['arbusto'],flor:['rosa','blanca'],hoja:['compuesta'],olor:['no','si'],umb:['no'],def:['espinas'],hab:['bosque','ruderal'],cuad:['no']},
+marrubi:{porte:['hierba'],flor:['blanca'],hoja:['entera'],olor:['si','no'],umb:['no'],def:['no'],hab:['seco','ruderal'],cuad:['si']}};
+const QS=[
+{k:'porte',q:'¿Qué forma tiene?',o:[['arbol','Árbol o arbusto grande'],['arbusto','Mata leñosa baja'],['hierba','Hierba'],['roseta','Roseta pegada al suelo'],['sinflor','Sin flores, tallos verdes articulados']]},
+{k:'flor',q:'¿De qué color es la flor?',o:[['blanca','Blanca'],['amarilla','Amarilla'],['naranja','Naranja'],['roja','Roja'],['rosa','Rosa'],['lila','Lila, violeta o azul'],['verde','Verdosa o casi invisible'],['ninguna','No tiene flores']]},
+{k:'umb',q:'¿Las flores forman sombrillas, con radios que salen de un mismo punto?',o:[['si','Sí'],['no','No']]},
+{k:'hoja',q:'¿Cómo son las hojas?',o:[['lineal','Estrechas, como agujas'],['dividida','Divididas en hilos o como una pluma'],['compuesta','Varias hojitas en un mismo rabillo'],['lobulada','Con lóbulos o dientes profundos'],['entera','Simples, de borde liso o dentado']]},
+{k:'olor',q:'Al frotar una hoja, ¿huele fuerte?',o:[['si','Sí, muy aromática'],['no','Poco o nada']]},
+{k:'cuad',q:'¿El tallo es cuadrado (cuatro aristas)?',o:[['si','Sí'],['no','No, redondo']]},
+{k:'def',q:'¿Pincha o pica?',o:[['espinas','Tiene espinas'],['pica','Pica al tocarla'],['no','Ni una cosa ni otra']]},
+{k:'hab',q:'¿Dónde está?',o:[['seco','Matorral seco o rocas'],['humedo','Cerca del agua o en suelo húmedo'],['ruderal','Caminos, cunetas o cerca de casas'],['bosque','Bosque, setos o prados'],['cultivada','Huerto o jardín']]}];
+PL.forEach(p=>{const e=EXTRA[p.id];if(e){if(!p.prob)p.prob=e.prob;if(!p.ci)p.ci=e.ci}if(!p.prob)p.prob=[];if(!p.ci)p.ci={};if(!p.tr)p.tr=TR[p.id]||null});
+PL.sort((a,b)=>a.ca.localeCompare(b.ca,'ca'));
+const P=Object.fromEntries(PL.map(p=>[p.id,p]));
+const NOW=new Date().getMonth()+1;
+const pad=n=>String(n).padStart(2,'0');
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+const fdate=s=>{if(!s)return'';const [y,m,d]=s.split('-').map(Number);return d+' '+MESL[m-1]+' '+y};
+const $=id=>document.getElementById(id);
+
+/* --- registros personales --- */
+const LS='cpm-recs-v1';
+let recs={};
+try{recs=JSON.parse(localStorage.getItem(LS)||'{}')||{}}catch(e){recs={}}
+const saveLocal=()=>{try{localStorage.setItem(LS,JSON.stringify(recs))}catch(e){}};
+let col=null,fcol=null,assets=null,fotos=[],phMsg='',phDel='';
+const ph=id=>fotos.filter(f=>f.plant===id).sort((a,b)=>String(a.date).localeCompare(String(b.date)));
+const KIND={hoja:'Hoja',flor:'Flor',planta:'Planta entera',fruto:'Fruto o semilla',otro:'Otro'};
+const known=()=>PL.filter(p=>recs[p.id]&&recs[p.id].known);
+const LSP='cpm-perfil-v1';
+let perfil={};
+try{perfil=JSON.parse(localStorage.getItem(LSP)||'{}')||{}}catch(e){perfil={}}
+const myKeys=()=>Object.keys(CI).filter(k=>perfil[k]);
+function verdict(p){const ks=myKeys();const x=ks.filter(k=>p.ci[k]==='x'),pp=ks.filter(k=>p.ci[k]==='p');return {lv:x.length?'x':pp.length?'p':'ok',x,p:pp}}
+const VTXT={ok:'Sin avisos para tu situación',p:'Con precaución',x:'No recomendable'};
+async function savePerfil(){
+  try{localStorage.setItem(LSP,JSON.stringify(perfil))}catch(e){}
+  renderAll();
+  if(col){try{await col.doc('_perfil').set(Object.assign({},perfil))}catch(e){}}
+}
+
+async function saveRec(id,data){
+  if(data)recs[id]=data;else delete recs[id];
+  saveLocal();renderAll();
+  if(!col)return;
+  try{data?await col.doc(id).set(data):await col.doc(id).delete()}
+  catch(e){$('savemode').textContent='No se pudo guardar en tu cuenta; queda guardado en este navegador.'}
+}
+
+/* --- vistas --- */
+let tagSel='',q='',mSel=0,tab='id';
+function strip(p){return '<div class="strip" aria-hidden="true">'+MES.map((m,i)=>{const n=i+1;return '<i class="'+(p.harv.includes(n)?'h ':'')+(p.flor.includes(n)?'f ':'')+(n===NOW?'now':'')+'"></i>'}).join('')+'</div>'}
+function card(p){const r=recs[p.id];const v=verdict(p);return '<a class="card" href="#p-'+p.id+'">'+(v.lv!=='ok'?'<span class="cflag '+v.lv+'" title="'+VTXT[v.lv]+' para tu situación"></span>':'')+'<div class="chead"><div><h3><span class="dot" style="background:'+p.col+'"></span>'+esc(p.ca)+'</h3><p class="es">'+esc(p.es)+' · <span class="sci">'+esc(p.sci.split(' (')[0])+'</span></p></div>'+(ph(p.id).length?'<img class="cth" alt="" loading="lazy" src="/_blob/'+encodeURIComponent(ph(p.id)[0].id)+'">':'')+'</div>'+strip(p)+'<div class="meta">'+(r&&r.known?'<span class="tag" style="color:var(--h);font-weight:700">Conocida</span>':'')+(REM[p.id]?'<span class="tag" style="color:var(--flor);font-weight:700">Remedios</span>':'')+p.tags.map(t=>'<span class="tag">'+TAGS[t]+'</span>').join('')+(p.risk>1?'<span class="tag r'+p.risk+'">'+RISK[p.risk]+'</span>':'')+'</div></a>'}
+function renderMeter(){const k=known().length;$('meter').innerHTML=PL.map(p=>'<svg viewBox="0 0 24 24" class="'+(recs[p.id]&&recs[p.id].known?'on':'off')+'"><title>'+esc(p.ca)+'</title><use href="#leaf"/></svg>').join('')+'<span class="mcount">'+k+' de '+PL.length+' conocidas</span>'}
+function renderMonth(){const l=PL.filter(p=>p.harv.includes(NOW));$('month').innerHTML='<h2>Para recoger en '+MESL[NOW-1]+'</h2><p>'+(l.length?l.length+' plantas están en su momento este mes.':'Este mes no hay recolección prevista; buen momento para preparar el herbario.')+'</p><div class="pills">'+l.map(p=>'<a class="pill" href="#p-'+p.id+'"><span class="dot" style="background:'+p.col+'"></span>'+esc(p.ca)+'</a>').join('')+'</div>'}
+function renderList(){
+  const nq=norm(q);
+  const l=PL.filter(p=>(!tagSel||p.tags.includes(tagSel))&&(!mSel||p.harv.includes(mSel))&&(!nq||norm(p.ca+' '+p.es+' '+p.sci).includes(nq)));
+  $('list').innerHTML=l.length?l.map(card).join(''):'<p class="empty">Ninguna planta coincide con la búsqueda.</p>';
+  $('tags').innerHTML='<button class="pill" type="button" data-t="" aria-pressed="'+(!tagSel)+'">Todas</button>'+Object.entries(TAGS).map(([k,v])=>'<button class="pill" type="button" data-t="'+k+'" aria-pressed="'+(tagSel===k)+'">'+v+'</button>').join('');
+}
+function renderCal(){$('cal').innerHTML='<table><thead><tr><th>Planta</th>'+MES.map((m,i)=>'<th class="'+(i+1===NOW?'now':'')+'">'+m+'</th>').join('')+'</tr></thead><tbody>'+PL.map(p=>'<tr><td><a href="#p-'+p.id+'"><span class="dot" style="background:'+p.col+';display:inline-block;margin-right:6px"></span>'+esc(p.ca)+'</a></td>'+MES.map((m,i)=>{const n=i+1;return '<td class="c '+(p.harv.includes(n)?'h ':'')+(p.flor.includes(n)?'f ':'')+(n===NOW?'now':'')+'"><span></span></td>'}).join('')+'</tr>').join('')+'</tbody></table>'}
+function renderHerb(){
+  const k=known();
+  $('known').innerHTML=k.length?k.map(p=>{const r=recs[p.id];return '<li><a href="#p-'+p.id+'">'+esc(p.ca)+'</a><small>'+[fdate(r.date),r.place].filter(Boolean).map(esc).join(' · ')+'</small>'+(r.notes?'<small>'+esc(r.notes)+'</small>':'')+'</li>'}).join(''):'<li class="note">Aún no has marcado ninguna. Abre una ficha y pulsa «La he conocido» cuando la encuentres en el campo.</li>';
+  $('sc-known').textContent='Las que he conocido ('+k.length+')';
+  const pk=$('picks');const sel=new Set([...pk.querySelectorAll('input:checked')].map(i=>i.value));
+  pk.innerHTML=PL.map(p=>'<label class="opt"><input type="checkbox" value="'+p.id+'"'+(sel.has(p.id)?' checked':'')+'> '+esc(p.ca)+'</label>').join('');
+}
+function sec(t,b){return '<h3>'+t+'</h3>'+b}
+function renderFicha(p){
+  const r=recs[p.id]||{};
+  const panes={
+    id:sec('Rasgos clave','<ul>'+p.keys.map(k=>'<li>'+esc(k)+'</li>').join('')+'</ul>')+sec('Dónde vive','<p>'+esc(p.hab)+'</p>')+sec('Con qué se puede confundir','<p>'+esc(p.conf)+'</p>')+sec('Floración','<p>'+(p.flor.length?p.flor.map(n=>MESL[n-1]).join(', '):((p.tr&&p.tr.porte||[]).includes('sinflor')?'No florece: se reproduce por esporas':'En nuestro clima casi nunca florece'))+'.</p>'),
+    rec:sec('Parte que se usa','<p>'+esc(p.parts)+'. Época de recolección: '+p.harv.map(n=>MESL[n-1]).join(', ')+'.</p>')+sec('Cómo recolectar','<p>'+esc(p.rec)+'</p>')+sec('Cómo preparar','<p>'+esc(p.prep)+'</p>')+sec('Usos tradicionales','<p>'+esc(p.uses)+'</p>'),
+    cult:sec('En casa','<p>'+esc(p.cult)+'</p>'),
+    cul:sec('Conocimiento y cultura','<p>'+esc(p.cul)+'</p>')+sec('Familia','<p>'+esc(p.fam)+'</p>'),
+    rem:REM[p.id]?remHTML(REM[p.id]):'',
+    lam:hasLam(p.id)?lamHTML(p):''
+  };
+  const T=[['id','Identificar'],['rec','Recolectar y preparar'],['cult','Cultivar'],['cul','Cultura']];
+  if(REM[p.id])T.splice(2,0,['rem','Remedios']);
+  if(hasLam(p.id))T.splice(1,0,['lam','Láminas']);
+  if(!panes[tab])tab='id';
+  const sq=encodeURIComponent(p.sci.split(/[,(]/)[0].trim());
+  $('v-ficha').innerHTML='<a class="back" href="#plantas">← Todas las plantas</a><div class="fhead"><div><h2>'+esc(p.ca)+'</h2><p class="es">'+esc(p.es)+'</p><p class="sci">'+esc(p.sci)+' · '+esc(p.fam)+'</p></div><span class="swatch" style="background:'+p.col+'" title="Color de la flor"></span></div>'+
+  '<div class="fbody"><div>'+strip(p)+banner(p)+'<div class="prec'+(p.risk===3?' r3':'')+'"><b>'+RISK[p.risk]+'</b>'+esc(p.prec)+'</div><div class="tabs" role="tablist">'+T.map(([k,v])=>'<button type="button" role="tab" data-tab="'+k+'" aria-selected="'+(tab===k)+'">'+v+'</button>').join('')+'</div><div class="pane" role="tabpanel">'+panes[tab]+'</div></div>'+
+  '<div class="side"><div class="panel"><h2 style="font-size:22px">Mi herbario</h2><form id="rf"><label class="opt" style="margin:0;color:var(--ink);font-size:16px"><input type="checkbox" id="f-known"'+(r.known?' checked':'')+'> La he conocido</label><label for="f-date">Fecha</label><input type="date" id="f-date" value="'+esc(r.date||'')+'"><label for="f-place">Lugar</label><input type="text" id="f-place" placeholder="Ej.: Montsant, camino de la ermita" value="'+esc(r.place||'')+'"><label for="f-notes">Notas</label><textarea id="f-notes" rows="3">'+esc(r.notes||'')+'</textarea><p><button class="btn" type="submit">Guardar</button></p><p class="msg" id="fmsg" aria-live="polite"></p></form></div>'+
+  photoPanel(p)+'<div class="panel"><h2 style="font-size:22px">Ver más</h2><p><a class="pill" href="#despensa" data-dpre="'+p.id+'">Añadir a mi despensa</a></p><div class="links"><a class="pill" href="https://www.google.com/search?tbm=isch&q='+sq+'" target="_blank" rel="noopener">Fotos para identificarla</a><a class="pill" href="https://es.wikipedia.org/w/index.php?search='+sq+'" target="_blank" rel="noopener">Wikipedia</a></div></div></div></div>';
+}
+const L=a=>Array.isArray(a)?a:[];
+/* --- láminas ilustradas (ilus/<id>.js, se cargan al abrirlas) --- */
+const LAMP=[['hoja','Hoja'],['flor','Flor'],['tallo','Tallo'],['raiz','Raíz'],['fruto','Fruto'],['evitar','Qué evitar']];
+const hasLam=id=>Array.isArray(window.LAM_IDS)&&window.LAM_IDS.includes(id);
+const lamLoading={};
+function loadLam(id){
+  if(window.ILUS&&window.ILUS[id])return Promise.resolve(true);
+  if(lamLoading[id])return lamLoading[id];
+  lamLoading[id]=new Promise(ok=>{const s=document.createElement('script');s.src='ilus/'+encodeURIComponent(id)+'.js';s.onload=()=>ok(!!(window.ILUS&&window.ILUS[id]));s.onerror=()=>{delete lamLoading[id];ok(false)};document.head.appendChild(s)});
+  return lamLoading[id];
+}
+function lamCap(k,t){return Array.isArray(t)?'<ul>'+t.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'<p>'+esc(t)+'</p>'}
+function lamHTML(p){
+  const d=window.ILUS&&window.ILUS[p.id];
+  if(!d){loadLam(p.id).then(ok=>{if(curFicha===p.id&&tab==='lam')renderFicha(P[p.id]);if(!ok){const e=document.getElementById('lamwait');if(e)e.textContent='No se han podido cargar las láminas. Comprueba la conexión y vuelve a abrir la pestaña.'}});
+    return '<p class="note" id="lamwait">Cargando láminas…</p>'}
+  return '<p class="note">Dibujos esquemáticos para fijarte en los rasgos clave de cada parte. No sustituyen a comparar con la planta real y con fotos: si dudas, no la recojas.</p><div class="lams">'+
+    LAMP.map(([k,v])=>d[k]?'<figure class="lam'+(k==='evitar'?' ev':'')+'">'+d[k].svg+'<figcaption><b>'+v+'.</b> '+lamCap(k,d[k].txt)+'</figcaption></figure>':'').join('')+'</div>';
+}
+function lamPage(p){
+  const d=window.ILUS&&window.ILUS[p.id];if(!d)return '';
+  return '<section class="sheet lm"><div class="hd"><div><h2>'+esc(p.ca)+' · láminas</h2><div class="sci">'+esc(p.es)+' · '+esc(p.sci)+'</div></div></div><div class="lg6">'+
+    LAMP.map(([k,v])=>d[k]?'<figure>'+d[k].svg+'<figcaption><b>'+v+'.</b> '+(Array.isArray(d[k].txt)?d[k].txt.map(esc).join(' '):esc(d[k].txt))+'</figcaption></figure>':'').join('')+'</div><p class="lg" style="margin-top:1mm">Dibujos esquemáticos: compáralos siempre con la planta real y con todas las claves de la ficha.</p></section>';
+}
+function remHTML(r){
+  const d=r.dosis||{},s=r.sobre||{};
+  const dl=[['Adultos',d.adulto],['Máximo al día',d.max],['Niños',d.ninos],['Duración del tratamiento',d.duracion],['Precauciones e interacciones',d.inter]].filter(x=>x[1]).map(([k,v])=>'<dt>'+k+'</dt><dd>'+esc(v)+'</dd>').join('');
+  return '<div class="rem">'+sec('Para qué se usa','<p>'+esc(r.resumen)+'</p>')+sec('Cantidades','<dl class="dl">'+dl+'</dl>')+
+  sec('Recetas',L(r.recetas).map(c=>'<div class="rcp"><h4>'+esc(c.t)+'</h4>'+(c.para?'<p class="para">'+esc(c.para)+'</p>':'')+'<b>Ingredientes</b><ul>'+L(c.ing).map(i=>'<li>'+esc(i)+'</li>').join('')+'</ul><b>Preparación</b><ol>'+L(c.pasos).map(i=>'<li>'+esc(i)+'</li>').join('')+'</ol>'+(c.consejo?'<p class="tip"><b>Consejo.</b> '+esc(c.consejo)+'</p>':'')+(c.conserva?'<p style="margin:0"><b>Se conserva:</b> '+esc(c.conserva)+'</p>':'')+'</div>').join(''))+
+  '<div class="od"><h3 style="margin-top:0">¿Hay sobredosis?</h3><p>'+esc(s.hay)+'</p>'+(s.sintomas?'<p><b>Síntomas:</b> '+esc(s.sintomas)+'</p>':'')+(s.consecuencias?'<p><b>Consecuencias:</b> '+esc(s.consecuencias)+'</p>':'')+'<b>Qué hacer</b><ol>'+L(s.hacer).map(i=>'<li>'+esc(i)+'</li>').join('')+'</ol>'+(s.frenar?'<p style="margin:0"><b>Cómo se frena:</b> '+esc(s.frenar)+'</p>':'')+'</div>'+(r.fuente?'<p class="src">'+esc(r.fuente)+'</p>':'')+'</div>';
+}
+function photoPanel(p){
+  const l=ph(p.id);
+  const grid=l.length?'<div class="phgrid">'+l.map(f=>'<figure><img alt="'+esc(KIND[f.kind]||'Foto')+'" loading="lazy" src="/_blob/'+encodeURIComponent(f.id)+'" data-zoom="'+esc(f.id)+'"><figcaption><span>'+esc(KIND[f.kind]||'Foto')+(f.date?' · '+esc(fdate(f.date)):'')+'</span>'+(assets?(phDel===f._d?'<button type="button" data-phdelok="'+esc(f._d)+'">¿Borrar? Sí</button>':'<button type="button" data-phdel="'+esc(f._d)+'">Borrar</button>'):'')+'</figcaption></figure>').join('')+'</div>':'<p class="note">Aún no hay fotos de esta planta.</p>';
+  const up=assets&&fcol?'<div class="phup"><select id="ph-kind" aria-label="Qué muestra la foto">'+Object.entries(KIND).map(([k,v])=>'<option value="'+k+'">'+v+'</option>').join('')+'</select><span class="btn filebtn">Añadir foto<input type="file" accept="image/jpeg,image/png,image/webp,image/*" id="ph-file" aria-label="Añadir foto"></span></div>':'<p class="note">Para subir fotos, abre el cuaderno en claude.ai con tu sesión iniciada.</p>';
+  return '<div class="panel" id="phpanel"><h2 style="font-size:22px">Mis fotos</h2>'+grid+up+'<p class="msg" aria-live="polite">'+esc(phMsg)+'</p></div>';
+}
+async function shrink(file,max,q){
+  const url=URL.createObjectURL(file);
+  try{const img=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=url});
+    const k=Math.min(1,max/Math.max(img.naturalWidth,img.naturalHeight));const c=document.createElement('canvas');c.width=Math.round(img.naturalWidth*k);c.height=Math.round(img.naturalHeight*k);
+    c.getContext('2d').drawImage(img,0,0,c.width,c.height);return await new Promise(r=>c.toBlob(r,'image/jpeg',q));}
+  finally{URL.revokeObjectURL(url)}
+}
+async function addPhoto(file){
+  const id=curFicha;if(!file||!id||!assets||!fcol)return;
+  const kind=($('ph-kind')||{}).value||'otro';
+  phMsg='Subiendo foto…';renderFicha(P[id]);
+  try{
+    let blob=null;try{blob=await shrink(file,1600,.85)}catch(e){blob=null}
+    if(!blob){if(/^image\/(jpeg|png|webp)$/.test(file.type))blob=file;else{phMsg='No se pudo leer esa imagen. Prueba con una foto en JPG o PNG.';renderFicha(P[id]);return}}
+    const r=await assets.upload(blob,{type:blob.type||'image/jpeg'});
+    await fcol.add({plant:id,id:r.id,kind,date:today()});
+    phMsg='Foto guardada.';
+  }catch(e){const c=e&&e.code;phMsg=c==='too_large'?'La foto es demasiado grande.':c==='quota_or_state'?'No queda espacio para más fotos. Borra alguna que no uses.':c==='rate_limited'?'Demasiadas subidas seguidas; espera un momento.':'No se pudo subir la foto. Inténtalo de nuevo.'}
+  if(curFicha===id)renderFicha(P[id]);
+}
+async function delPhoto(d){
+  const f=fotos.find(x=>x._d===d);if(!f||!assets||!fcol)return;
+  try{await fcol.doc(d).delete();try{await assets.delete(f.id)}catch(e){}phMsg='Foto borrada.'}catch(e){phMsg='No se pudo borrar la foto.'}
+  phDel='';if(curFicha)renderFicha(P[curFicha]);
+}
+function banner(p){const v=verdict(p);if(v.lv==='ok')return '';return '<div class="banner '+v.lv+'"><b>'+VTXT[v.lv]+' para tu situación.</b> '+(v.x.length?'No recomendable con: '+v.x.map(k=>CI[k].toLowerCase()).join(', ')+'. ':'')+(v.p.length?'Precaución con: '+v.p.map(k=>CI[k].toLowerCase()).join(', ')+'. ':'')+'Lee las precauciones y consulta antes de usarla.</div>'}
+let probSel='';
+function renderProbs(){
+  $('probs').innerHTML=PROBS.filter(q=>PL.some(p=>p.prob.includes(q.id))).map(q=>'<button class="pill" type="button" data-prob="'+q.id+'" aria-pressed="'+(probSel===q.id)+'">'+q.t+'</button>').join('');
+  $('perfil').innerHTML=Object.entries(CI).map(([k,v])=>'<label><input type="checkbox" data-ci="'+k+'"'+(perfil[k]?' checked':'')+'> '+v+'</label>').join('');
+  const out=$('pres');
+  if(!probSel){out.innerHTML='<p class="empty">Elige un problema para ver las plantas.</p>';return}
+  const q=PROBS.find(z=>z.id===probSel);const showx=$('showx').checked;
+  const ord={ok:0,p:1,x:2};
+  let l=PL.filter(p=>p.prob.includes(probSel)).map(p=>({p,v:verdict(p)})).sort((a,b)=>ord[a.v.lv]-ord[b.v.lv]||a.p.risk-b.p.risk);
+  const hidden=l.filter(o=>o.v.lv==='x').length;
+  if(!showx)l=l.filter(o=>o.v.lv!=='x');
+  out.innerHTML='<h3 style="font-size:24px;margin:14px 0 4px">'+q.t+'</h3>'+(hidden&&!showx?'<p class="note">'+hidden+(hidden===1?' planta apartada':' plantas apartadas')+' por tu situación.</p>':'')+
+  (l.length?l.map(({p,v})=>{const r=REM[p.id];const rc=r?L(r.recetas).filter(c=>q.kw.test((c.t||'')+' '+(c.para||''))):[];
+   return '<div class="res '+v.lv+'"><h3><span class="dot" style="background:'+p.col+'"></span><a href="#p-'+p.id+'">'+esc(p.ca)+'</a> <span class="flag '+v.lv+'">'+VTXT[v.lv]+'</span>'+(p.risk===3?'<span class="flag x">Precaución alta</span>':'')+'</h3><p class="es" style="margin:0;color:var(--mute)">'+esc(p.es)+'</p><p class="why">'+esc(p.uses)+'</p>'+
+   (v.x.length?'<p class="why"><b>No recomendable con:</b> '+v.x.map(k=>CI[k].toLowerCase()).join(', ')+'.</p>':'')+(v.p.length?'<p class="why"><b>Precaución con:</b> '+v.p.map(k=>CI[k].toLowerCase()).join(', ')+'.</p>':'')+
+   '<p class="why"><b>Precauciones:</b> '+esc(p.prec)+'</p>'+
+   '<div class="recl">'+(rc.length?rc.map(c=>'<a class="pill" href="#p-'+p.id+'" data-gorem="1">Receta: '+esc(c.t)+'</a>').join(''):r?'<a class="pill" href="#p-'+p.id+'" data-gorem="1">Ver remedios</a>':'<span class="note">Recetas detalladas: llegan en un próximo pack. Mientras, mira «Recolectar y preparar».</span>')+'</div></div>'}).join(''):'<p class="empty">Ninguna planta del cuaderno es adecuada para tu situación con este problema. Consulta con tu médico o farmacéutico.</p>');
+}
+let ans={};
+function renderKey(){
+  $('qs').innerHTML=QS.map(q=>'<div class="qq"><h3>'+q.q+'</h3><div class="pills">'+q.o.map(([v,t])=>'<button class="pill" type="button" data-kq="'+q.k+'" data-kv="'+v+'" aria-pressed="'+(ans[q.k]===v)+'">'+t+'</button>').join('')+'</div></div>').join('');
+  const qk=Object.keys(ans);
+  const al=[];
+  if(ans.umb==='si'&&(ans.flor==='blanca'||!ans.flor))al.push('<b>Cuidado: sombrillas de flores blancas.</b> Así son la cicuta y las enantes, plantas mortales que crecen en cunetas y orillas. Ninguna planta de este cuaderno con sombrillas blancas es segura de identificar sin experiencia. No la recojas ni la toques sin guantes.');
+  if(ans.umb==='si'&&ans.flor==='amarilla')al.push('<b>Sombrillas amarillas:</b> puede ser hinojo, pero solo si toda la planta huele claramente a anís. La cañaheja, tóxica, también tiene flores amarillas y no huele a anís. Sin ese olor, no la recojas.');
+  if(ans.porte==='roseta')al.push('<b>Rosetas:</b> varias plantas muy tóxicas forman rosetas: la dedalera (hojas peludas y blanquecinas por debajo, como la bardana), el cólquico y el vedegambre (nervios paralelos, como el llantén y la árnica). Ningún rasgo solo basta: comprueba todas las claves de la ficha y, si dudas, no la recojas.');
+  if(ans.porte==='sinflor')al.push('<b>Colas de caballo:</b> la de pantano es tóxica. Compara el primer segmento de las ramitas con la vaina del tallo (ver la ficha).');
+  if(ans.hoja==='lineal'&&ans.porte==='arbol')al.push('<b>Hojas en aguja en un árbol:</b> el tejo (teix), mortal, tiene hojas planas y blandas en dos filas y «bayas» rojas, sin piñas. Un pino lleva las agujas de dos en dos dentro de una vainita.');
+  if(ans.hoja==='entera'&&(ans.porte==='arbol'||ans.porte==='arbusto')&&ans.olor==='si')al.push('<b>Hojas duras y aromáticas:</b> el laurel cerezo, con cianuro, huele a almendra amarga al partir la hoja y tiene dos puntitos en el envés junto a la base. La adelfa, mortal, tiene las hojas de tres en tres. Solo es laurel si huele a laurel de cocina.');
+  if(ans.flor==='amarilla'&&ans.hab==='bosque'&&ans.porte==='hierba')al.push('<b>Prados de montaña:</b> antes de florecer, el vedegambre (Veratrum), mortal, es casi igual que la genciana. La genciana tiene las hojas OPUESTAS; el vedegambre, alternas y en espiral. Raíz de genciana, solo comprada.');
+  $('kalert').innerHTML=al.map(a=>'<div class="stop">'+a+'</div>').join('');
+  const sc=PL.filter(p=>p.tr).map(p=>({p,miss:qk.filter(k=>!(p.tr[k]||[]).includes(ans[k])).length})).sort((a,b)=>a.miss-b.miss||a.p.ca.localeCompare(b.p.ca,'ca'));
+  const fit=sc.filter(o=>o.miss===0),near=sc.filter(o=>o.miss===1);
+  const c=o=>'<div class="cand"><h4><span class="dot" style="background:'+o.p.col+'"></span><a href="#p-'+o.p.id+'">'+esc(o.p.ca)+'</a>'+(o.p.risk===3?' <span class="flag x">Precaución alta</span>':'')+'</h4><p style="color:var(--mute)">'+esc(o.p.es)+' · <i>'+esc(o.p.sci.split(' (')[0])+'</i></p><p><b>Compruébalo:</b> '+esc(o.p.keys.join('. '))+'.</p><p><b>Confusiones:</b> '+esc(o.p.conf)+'</p></div>';
+  const kb=$('kbar');kb.classList.toggle('on',qk.length>0);$('kgo').textContent='Ver '+(fit.length===1?'1 planta que encaja':fit.length+' plantas que encajan')+' ↓';
+  $('kres').innerHTML=!qk.length?'<p class="empty">Marca al menos una respuesta.</p>':
+   '<h3 style="font-size:22px;margin:4px 0">'+(fit.length?fit.length+(fit.length===1?' planta encaja':' plantas encajan'):'Ninguna planta del cuaderno encaja del todo')+'</h3>'+fit.slice(0,8).map(c).join('')+(fit.length>8?'<p class="note">Y '+(fit.length-8)+' más: responde otra pregunta para afinar.</p>':'')+
+   (near.length&&fit.length<4?'<h3 style="font-size:19px;margin:14px 0 4px">Parecidas (fallan en un rasgo)</h3>'+near.slice(0,4).map(c).join(''):'')+(!fit.length?'<p class="note">Puede ser una planta que no está en el cuaderno. No la uses.</p>':'');
+}
+const DT={
+seca:{t:'Planta seca (hojas o flores)',m:12},raiz:{t:'Raíz, corteza o semillas secas',m:24},
+infusion:{t:'Infusión preparada (nevera)',d:1},jarabe:{t:'Jarabe casero (nevera)',d:14},congelada:{t:'Cubitos o planta congelada',m:3},
+alcohol:{t:'Alcohol para fricciones',m:24,ext:1},oleato:{t:'Aceite con planta seca',m:12,ext:1},oleatof:{t:'Aceite con planta fresca',m:6,ext:1,nc:1},
+pomada:{t:'Pomada o ungüento',m:12,ext:1},otro:{t:'Otro',m:12}};
+const addD=(f,t)=>{if(!f)return'';const [y,m,d]=f.split('-').map(Number);const x=new Date(y,m-1,d);if(t.m)x.setMonth(x.getMonth()+t.m);if(t.d)x.setDate(x.getDate()+t.d);return x.getFullYear()+'-'+pad(x.getMonth()+1)+'-'+pad(x.getDate())};
+const daysTo=s=>{if(!s)return 9999;const [y,m,d]=s.split('-').map(Number);const a=new Date(y,m-1,d),n=new Date();n.setHours(0,0,0,0);return Math.round((a-n)/864e5)};
+const dState=it=>{const n=daysTo(it.cad),t=DT[it.tipo]||DT.otro;const warn=t.d?Math.min(2,t.d):30;return n<0?'x':n<=warn?'p':'ok'};
+const LSD='cpm-despensa-v1';let desp=[],dcol=null,dEdit='',dDel='',dSel=null,dPlantPre='';
+try{desp=JSON.parse(localStorage.getItem(LSD)||'[]')||[]}catch(e){desp=[]}
+const saveDLocal=()=>{try{localStorage.setItem(LSD,JSON.stringify(desp))}catch(e){}};
+function renderDesp(){
+  const l=desp.slice().sort((a,b)=>String(a.cad).localeCompare(String(b.cad)));
+  const cx=l.filter(i=>dState(i)==='x').length,cp=l.filter(i=>dState(i)==='p').length;
+  if(dSel===null)dSel=new Set(l.filter(i=>dState(i)!=='x').map(i=>i._d));
+  $('dsum').innerHTML='<span>'+l.length+(l.length===1?' preparado':' preparados')+'</span>'+(cp?'<span class="p">'+cp+' caducan pronto</span>':'')+(cx?'<span class="x">'+cx+(cx===1?' caducado':' caducados')+'</span>':'');
+  $('dlist').innerHTML=l.length?l.map(i=>{const p=P[i.plant],st=dState(i),t=DT[i.tipo]||DT.otro,n=daysTo(i.cad);
+    return '<div class="ditem '+st+'"><input type="checkbox" data-dsel="'+esc(i._d)+'" aria-label="Incluir en etiquetas"'+(dSel.has(i._d)?' checked':'')+'><div><h4>'+esc(p?p.ca:i.plant)+'</h4><p>'+esc(t.t)+(i.cant?' · '+esc(i.cant):'')+'</p><p>Hecho el '+esc(fdate(i.fecha))+' · caduca el '+esc(fdate(i.cad))+' · <span class="tleft">'+(n<0?'caducado':n===0?'caduca hoy':n===1?'queda 1 día':'quedan '+n+' días')+'</span></p>'+(t.ext?'<p><b>Uso externo.</b>'+(t.nc?' No comestible.':'')+'</p>':'')+(i.nota?'<p style="color:var(--mute)">'+esc(i.nota)+'</p>':'')+(st==='x'?'<p style="color:var(--dang);font-weight:700">Caducado: tíralo.</p>':'')+'</div><div class="acts"><button type="button" data-dedit="'+esc(i._d)+'">Editar</button>'+(dDel===i._d?'<button type="button" class="del" data-ddelok="'+esc(i._d)+'">¿Borrar? Sí</button>':'<button type="button" class="del" data-ddel="'+esc(i._d)+'">Borrar</button>')+'</div></div>'}).join(''):'<p class="empty">La despensa está vacía. Añade lo primero que seques o prepares.</p>';
+  const ps=$('d-plant');if(!ps.options.length){ps.innerHTML=PL.map(p=>'<option value="'+p.id+'">'+esc(p.ca)+' ('+esc(p.es)+')</option>').join('');$('d-tipo').innerHTML=Object.entries(DT).map(([k,v])=>'<option value="'+k+'">'+v.t+'</option>').join('');$('d-fecha').value=today();$('d-cad').value=addD(today(),DT.seca)}
+  if(dPlantPre&&P[dPlantPre]){ps.value=dPlantPre;dPlantPre=''}
+  const ma=$('month');if(ma){const old=ma.querySelector('.dalert');if(old)old.remove();if(cx||cp){const d=document.createElement('div');d.className='dalert';d.innerHTML=(cx?cx+(cx===1?' preparado caducado':' preparados caducados'):'')+(cx&&cp?' y ':'')+(cp?cp+' que caducan pronto':'')+' en tu despensa. <a href="#despensa">Revisar</a>';ma.appendChild(d)}}
+}
+async function saveD(item){
+  if(dcol){try{if(item._d){const id=item._d;const c=Object.assign({},item);delete c._d;await dcol.doc(id).set(c)}else{const r=await dcol.add(item);item._d=r.id}return true}catch(e){$('dmsg').textContent=e&&e.code==='quota_exceeded'?'No caben más registros.':'No se pudo guardar en tu cuenta.';return false}}
+  if(!item._d){item._d='l'+Date.now().toString(36);desp.push(item)}else{desp=desp.map(x=>x._d===item._d?item:x)}
+  saveDLocal();renderDesp();return true;
+}
+async function delD(id){if(dcol){try{await dcol.doc(id).delete()}catch(e){}}else{desp=desp.filter(x=>x._d!==id);saveDLocal()}dDel='';if(dSel)dSel.delete(id);renderDesp()}
+function resetDF(){dEdit='';$('df').reset();$('d-fecha').value=today();$('d-tipo').value='seca';$('d-cad').value=addD(today(),DT.seca);$('dftitle').textContent='Añadir a la despensa';$('dcancel').hidden=true}
+function buildLabels(items,big){
+  const css='@page{size:A4;margin:'+(big?'13mm 6mm':'15mm 7mm')+'}*{box-sizing:border-box}body{margin:0;font:'+(big?'10pt':'8pt')+'/1.25 Georgia,serif;color:#1c2a1f}.bar{position:sticky;top:0;background:#2c6435;color:#fff;padding:12px 16px;font:15px system-ui,sans-serif;display:flex;gap:12px;align-items:center;flex-wrap:wrap}.bar button{font:inherit;font-weight:700;padding:10px 16px;border:0;border-radius:8px;background:#fff;color:#2c6435}@media print{.bar{display:none}}.g{display:grid;grid-template-columns:repeat('+(big?2:3)+','+(big?'99mm':'63.5mm')+');grid-auto-rows:'+(big?'57mm':'38.1mm')+';gap:0 '+(big?'2mm':'2.5mm')+';justify-content:center}.l{border:.4pt dashed #9aab97;padding:'+(big?'4mm 5mm':'2.5mm 3mm')+';overflow:hidden;display:flex;flex-direction:column;break-inside:avoid}.l b.n{font-size:'+(big?'15pt':'11pt')+';color:#2c6435;line-height:1.1}.l .s{font-style:italic;color:#4f6152}.l .t{margin-top:auto}.l .w{font:700 '+(big?'9pt':'7pt')+' system-ui,sans-serif;color:#b0241a;text-transform:uppercase;letter-spacing:.02em}';
+  const lab=i=>{const p=P[i.plant]||{ca:i.plant,es:'',sci:'',risk:1},t=DT[i.tipo]||DT.otro;return '<div class="l"><b class="n">'+esc(p.ca)+'</b><span class="s">'+esc(p.es)+(big?' · '+esc((p.sci||'').split(' (')[0]):'')+'</span><span>'+esc(t.t)+(i.cant&&big?' · '+esc(i.cant):'')+'</span>'+(t.ext?'<span class="w">Uso externo'+(t.nc?' · no comestible':'')+'</span>':'')+(p.risk===3?'<span class="w">Precaución alta: lee la ficha</span>':'')+'<span class="t">Hecho: '+esc(fdate(i.fecha))+'<br><b>Caduca: '+esc(fdate(i.cad))+'</b></span></div>'};
+  return '<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Etiquetas de la despensa</title><style>'+css+'</style></head><body><div class="bar"><button type="button" onclick="window.print()">Imprimir</button><span>A4 al 100 % (sin «ajustar a la página»). Sirve en papel normal o en hojas de etiquetas adhesivas de '+(big?'10 (99 × 57 mm)':'21 (63,5 × 38,1 mm)')+'.</span></div><div class="g">'+items.map(lab).join('')+'</div></body></html>';
+}
+function blocks(ms){const a=[...new Set(ms)].filter(n=>n>=1&&n<=12).sort((x,y)=>x-y);if(!a.length||a.length===12)return[];const out=[];a.forEach(n=>{const prev=n===1?12:n-1;if(!a.includes(prev))out.push(n)});return out}
+function icsEsc(t){return String(t).replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\r?\n/g,'\\n')}
+function fold(line){const enc=new TextEncoder();if(enc.encode(line).length<=75)return line;let out='',cur='';for(const ch of line){if(enc.encode(cur+ch).length>(out?74:75)){out+=(out?'\r\n ':'')+cur;cur=ch}else cur+=ch}return out+(out?'\r\n ':'')+cur}
+function buildICS(list,mode,withFlor){
+  const y=new Date().getFullYear();const stamp=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'');
+  const ev=[];const nd=(m)=>({a:y+pad(m)+'01',b:y+pad(m)+'02'});
+  const mk=(uid,m,sum,desc)=>{const d=nd(m);ev.push(['BEGIN:VEVENT','UID:'+uid+'@cuaderno-plantas','DTSTAMP:'+stamp,'DTSTART;VALUE=DATE:'+d.a,'DTEND;VALUE=DATE:'+d.b,'RRULE:FREQ=YEARLY','SUMMARY:'+icsEsc(sum),'DESCRIPTION:'+icsEsc(desc),'TRANSP:TRANSPARENT','END:VEVENT'])};
+  const items=[];list.forEach(p=>{blocks(p.harv).forEach(m=>items.push({p,m,k:'rec'}));if(withFlor)blocks(p.flor).forEach(m=>items.push({p,m,k:'flor'}))});
+  if(mode==='plant'){items.forEach(o=>mk(o.p.id+'-'+o.k+'-'+o.m,o.m,(o.k==='rec'?'Empieza a recoger: ':'Empieza a florecer: ')+o.p.ca+' ('+o.p.es+')',o.k==='rec'?'Época de recolección: '+o.p.harv.map(n=>MESL[n-1]).join(', ')+'.\nParte: '+o.p.parts+'.\nCómo: '+o.p.rec+'\nPrecauciones: '+o.p.prec+'\nIdentifícala con seguridad antes de recoger (Cuaderno de plantas medicinales).':'Florece: '+o.p.flor.map(n=>MESL[n-1]).join(', ')+'.\nRasgos: '+o.p.keys.join('. ')+'.\nBuen momento para reconocerla, fotografiarla y prensarla.'))}
+  else{for(let m=1;m<=12;m++){const r=items.filter(o=>o.m===m&&o.k==='rec'),f=items.filter(o=>o.m===m&&o.k==='flor');if(!r.length&&!f.length)continue;
+    mk('mes-'+m,m,'Plantas de '+MESL[m-1]+': '+[...r.map(o=>o.p.ca),...f.map(o=>o.p.ca+' (flor)')].join(', '),(r.length?'Empieza la recolección de:\n'+r.map(o=>'· '+o.p.ca+' ('+o.p.es+'): '+o.p.parts).join('\n'):'')+(f.length?(r.length?'\n\n':'')+'Empiezan a florecer:\n'+f.map(o=>'· '+o.p.ca+' ('+o.p.es+')').join('\n'):'')+'\n\nIdentifica siempre con seguridad antes de recoger y lee las precauciones de cada ficha en el Cuaderno de plantas medicinales.')}}
+  const allyear=list.filter(p=>!blocks(p.harv).length&&p.harv.length===12).map(p=>p.ca);
+  const head=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Cuaderno de plantas medicinales//ES','CALSCALE:GREGORIAN','METHOD:PUBLISH','X-WR-CALNAME:Plantas','X-WR-TIMEZONE:Europe/Madrid'];
+  return {txt:[...head,...ev.flat(),'END:VCALENDAR'].map(fold).join('\r\n')+'\r\n',n:ev.length,allyear};
+}
+const LSQ='cpm-quiz-v1';let qs={},qdoc=null,qMode='quiz',qCur=null,qAns='',qFlip=false,qResetAsk=false;
+try{qs=JSON.parse(localStorage.getItem(LSQ)||'{}')||{}}catch(e){qs={}}
+const qBox=id=>(qs[id]&&qs[id].box)||0;
+const shuf=a=>{const b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b};
+function qPool(){let l=PL.filter(p=>p.keys&&p.keys.length);if($('qknown')&&$('qknown').checked){const k=l.filter(p=>recs[p.id]&&recs[p.id].known);if(k.length>=1)l=k}return l}
+function qNext(){const pool=qPool();if(!pool.length){qCur=null;return}const w=pool.map(p=>({p,w:1/(1+qBox(p.id))**2}));let r=Math.random()*w.reduce((a,b)=>a+b.w,0);let pick=w[0].p;for(const o of w){r-=o.w;if(r<=0){pick=o.p;break}}
+  if(qCur&&pick.id===qCur.p.id&&pool.length>1)pick=shuf(pool.filter(p=>p.id!==qCur.p.id))[0];
+  const sim=PL.filter(p=>p.id!==pick.id&&p.tr&&pick.tr&&(p.tr.flor||[]).some(f=>(pick.tr.flor||[]).includes(f)));const rest=PL.filter(p=>p.id!==pick.id&&!sim.includes(p));
+  const opts=shuf([pick,...shuf(sim).slice(0,2),...shuf(rest)].filter((v,i,a)=>a.indexOf(v)===i).slice(0,4));
+  const ph0=ph(pick.id);qCur={p:pick,opts,keys:shuf(pick.keys).slice(0,3),img:ph0.length?ph0[Math.floor(Math.random()*ph0.length)].id:''};qAns='';qFlip=false}
+function renderQuiz(){
+  if(!qCur)qNext();
+  const b=$('qbox');if(!qCur){b.innerHTML='<p class="empty">No hay plantas para practicar con este filtro.</p>';}
+  else{const p=qCur.p;const img=qCur.img?'<img class="qimg" alt="Tu foto de la planta" src="/_blob/'+encodeURIComponent(qCur.img)+'">':'';
+    const clue=img+'<ul>'+qCur.keys.map(k=>'<li>'+esc(k)+'</li>').join('')+'</ul><p class="note">'+(p.flor.length?'Florece en '+p.flor.map(n=>MESL[n-1]).join(', '):'No florece')+' · '+esc(p.hab)+'</p>';
+    if(qMode==='quiz'){b.innerHTML='<div class="qcard"><h3>¿Qué planta es?</h3>'+clue+'<div class="qopts">'+qCur.opts.map(o=>'<button type="button" data-qa="'+o.id+'" class="'+(qAns?(o.id===p.id?'ok':o.id===qAns?'ko':''):'')+'"'+(qAns?' disabled':'')+'>'+esc(o.ca)+'<br><small style="color:var(--mute)">'+esc(o.es)+'</small></button>').join('')+'</div>'+
+      (qAns?'<div class="qfb"><b>'+(qAns===p.id?'¡Bien! ':'Era ')+esc(p.ca)+' ('+esc(p.es)+').</b><p style="margin:6px 0 0"><b>No la confundas:</b> '+esc(p.conf)+'</p><p style="margin:10px 0 0;display:flex;gap:8px;flex-wrap:wrap"><button class="btn" type="button" id="qnext">Siguiente</button><a class="pill" href="#p-'+p.id+'">Ver ficha</a></p></div>':'')+'</div>'}
+    else{b.innerHTML='<div class="qcard flip" id="qflip" role="button" tabindex="0" aria-label="Girar tarjeta">'+(qFlip?'<h3>'+esc(p.ca)+'</h3><p style="margin:0 0 8px;color:var(--mute)">'+esc(p.es)+' · <i>'+esc(p.sci.split(' (')[0])+'</i></p><p><b>Rasgos clave:</b> '+esc(p.keys.join('. '))+'.</p><p><b>Confusiones:</b> '+esc(p.conf)+'</p>':'<h3>¿Cuál es?</h3>'+clue+'<p class="note">Toca la tarjeta para girarla.</p>')+'</div>'+
+      (qFlip?'<p style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn" type="button" data-qself="1">La sabía</button><button class="btn alt" type="button" data-qself="0">No la sabía</button></p>':'')}}
+  const cnt=[1,2,3,4,5].map(n=>PL.filter(p=>Math.max(1,qBox(p.id))===n&&(n>1||true)).length);
+  $('qboxes').innerHTML=[1,2,3,4,5].map((n,i)=>'<div><b>'+cnt[i]+'</b><span>Nivel '+n+'</span></div>').join('');
+  $('qplist').innerHTML=PL.slice().sort((a,b)=>qBox(b.id)-qBox(a.id)).map(p=>'<div class="prow"><span>'+esc(p.ca)+'</span><i><b style="width:'+(Math.max(1,qBox(p.id))*20)+'%"></b></i></div>').join('');
+  $('qreset').textContent=qResetAsk?'¿Seguro? Sí, borrar':'Borrar progreso';
+}
+async function qRecord(id,ok){
+  const c=Object.assign({box:0,ok:0,ko:0},qs[id]||{});c.box=ok?Math.min(5,Math.max(1,c.box)+1):1;if(ok)c.ok++;else c.ko++;c.last=today();qs[id]=c;
+  try{localStorage.setItem(LSQ,JSON.stringify(qs))}catch(e){}
+  if(qdoc){try{await qdoc.set({s:qs})}catch(e){}}
+}
+const OFFLINE=!!window.__OFFLINE;
+async function saveFile(filename,data,mime){
+  if(dl){await dl.save({filename,data});return 'saved'}
+  if(!window.claude){const u=URL.createObjectURL(new Blob([data],{type:mime||'text/html'}));const a=document.createElement('a');a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);return 'saved'}
+  throw {code:'unavailable'};
+}
+function exportData(){return {tipo:'cuaderno-plantas',version:1,fecha:new Date().toISOString(),recs,perfil,desp:desp.map(x=>Object.assign({},x)),quiz:qs}}
+async function importData(txt){
+  let d;try{d=JSON.parse(txt)}catch(e){return 'El texto no es un archivo de datos válido.'}
+  if(!d||d.tipo!=='cuaderno-plantas')return 'Estos datos no son del cuaderno de plantas.';
+  let nr=0,nd=0;
+  if(d.recs&&typeof d.recs==='object'){for(const [id,r] of Object.entries(d.recs)){if(!P[id]||!r||typeof r!=='object')continue;const cur=recs[id];const nv={known:!!r.known,date:String(r.date||''),place:String(r.place||''),notes:String(r.notes||'')};
+    if(!cur||JSON.stringify({known:!!cur.known,date:cur.date||'',place:cur.place||'',notes:cur.notes||''})!==JSON.stringify(nv)){const m=cur?{known:nv.known||!!cur.known,date:nv.date||cur.date||'',place:nv.place||cur.place||'',notes:nv.notes&&cur.notes&&nv.notes!==cur.notes&&!cur.notes.includes(nv.notes)?cur.notes+' / '+nv.notes:(nv.notes||cur.notes||'')}:nv;await saveRec(id,m);nr++}}}
+  if(Array.isArray(d.desp)){const key=i=>[i.plant,i.tipo,i.fecha,i.cant||''].join('|');const have=new Set(desp.map(key));for(const it of d.desp){if(!it||typeof it.plant!=='string'||!P[it.plant]||have.has(key(it)))continue;const c={plant:it.plant,tipo:DT[it.tipo]?it.tipo:'otro',fecha:String(it.fecha||today()),cad:String(it.cad||''),cant:String(it.cant||''),nota:String(it.nota||'')};if(!c.cad)c.cad=addD(c.fecha,DT[c.tipo]);if(await saveD(c)){have.add(key(c));nd++}}}
+  if(d.perfil&&typeof d.perfil==='object'){let ch=false;for(const k of Object.keys(CI))if(d.perfil[k]&&!perfil[k]){perfil[k]=true;ch=true}if(ch)await savePerfil()}
+  if(d.quiz&&typeof d.quiz==='object'){let ch=false;for(const [id,q] of Object.entries(d.quiz)){if(!P[id]||!q)continue;const c=qs[id];if(!c||(q.box||0)>(c.box||0)){qs[id]={box:Math.min(5,+q.box||0),ok:+q.ok||0,ko:+q.ko||0,last:String(q.last||'')};ch=true}}if(ch){try{localStorage.setItem(LSQ,JSON.stringify(qs))}catch(e){}if(qdoc)try{await qdoc.set({s:qs})}catch(e){}}}
+  renderAll();return 'Importado: '+nr+(nr===1?' planta actualizada':' plantas actualizadas')+' y '+nd+(nd===1?' preparado nuevo':' preparados nuevos')+' en la despensa.';
+}
+async function buildOffline(){
+  const [h,j]=await Promise.all([fetch('index.html',{cache:'no-store'}),fetch('packs.js',{cache:'no-store'})]);
+  if(!h.ok||!j.ok)throw new Error('fetch');
+  let html=await h.text();const js=(await j.text()).replace(/<\/script/gi,'<\\/script');
+  const seed=JSON.stringify({stamp:String(Date.now()),recs,perfil,desp:desp.map(x=>Object.assign({},x)),quiz:qs}).replace(/</g,'\\u003c');
+  const tag='<script src="packs.js"></'+'script>';
+  if(!html.includes(tag))throw new Error('tag');
+  html=html.split(tag).join('<script>'+js+'</'+'script>\n<script>window.__OFFLINE='+seed+';</'+'script>');
+  const ltag='<script src="ilus/index.js"></'+'script>';
+  if(html.includes(ltag)){let lj='';try{const r0=await fetch('ilus/index.js',{cache:'no-store'});if(r0.ok){lj+=await r0.text();const ids=[];(new Function('window',lj))({set LAM_IDS(v){ids.push(...v)}});
+      for(const id of ids){const r1=await fetch('ilus/'+encodeURIComponent(id)+'.js',{cache:'no-store'});if(r1.ok)lj+='\n'+(await r1.text())}}}catch(e){}
+    html=html.split(ltag).join('<script>'+lj.replace(/<\/script/gi,'<\\/script')+'</'+'script>')}
+  html=html.replace('<title>Cuaderno de plantas medicinales</title>','<title>Cuaderno de plantas medicinales (sin conexión)</title>');
+  return html;
+}
+function renderPacks(){
+  $('packs').innerHTML=PACKS.length?PACKS.slice().reverse().map(k=>'<div class="pack"><h3>Pack '+esc(k.n)+': '+esc(k.titulo)+'</h3><p class="when">'+esc(k.fecha)+'</p>'+(k.nota?'<p style="margin:0 0 10px">'+esc(k.nota)+'</p>':'')+'<div class="pills">'+L(k.ids).filter(i=>P[i]).map(i=>'<a class="pill" href="#p-'+i+'"><span class="dot" style="background:'+P[i].col+'"></span>'+esc(P[i].ca)+'</a>').join('')+'</div></div>').join(''):'<p class="empty">Aún no hay packs.</p>';
+}
+function renderAll(){renderMeter();renderMonth();renderList();renderCal();renderHerb();renderPacks();renderProbs();renderKey();renderDesp();renderQuiz();route(true)}
+let curFicha='',nextTab='';
+function route(keep){
+  const h=location.hash.slice(1)||'plantas';
+  const isP=h.startsWith('p-')&&P[h.slice(2)];
+  const v=isP?'ficha':(['plantas','problemas','identificar','aprender','remedios','despensa','calendario','herbario','guia'].includes(h)?h:'plantas');
+  document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
+  document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('cur',a.dataset.v===v||(isP&&a.dataset.v==='plantas')));
+  if(isP){const id=h.slice(2);if(id!==curFicha){tab=nextTab||'id';nextTab='';curFicha=id;if(!keep)window.scrollTo(0,0)}if(!(keep&&document.activeElement&&document.activeElement.closest&&document.activeElement.closest('#rf')))renderFicha(P[id])}else curFicha='';
+}
+
+/* --- exportación --- */
+function gStrip(p){return '<div class="ms">'+'EFMAMJJASOND'.split('').map((c,i)=>{const n=i+1;return '<span class="'+(p.harv.includes(n)?'h':'')+'">'+c+(p.flor.includes(n)?'<i></i>':'')+'</span>'}).join('')+'</div>'}
+function foot(r){return '<div class="ft"><div><b>Encontrada el</b> <span class="ln">'+esc(r&&r.date?fdate(r.date):'')+'</span></div><div><b>Lugar</b> <span class="ln">'+esc(r&&r.place||'')+'</span></div><div><b>Altitud</b> <span class="ln"></span></div><div class="w"><b>Notas</b> <span class="ln">'+esc(r&&r.notes||'')+'</span></div><div class="w"><span class="ln"></span></div></div>'}
+const PASTE='<div class="paste"><div><span>Pega aquí la hoja</span></div><div><span>Pega aquí la flor</span></div></div>';
+function recPage(p){
+  const r=REM[p.id],d=r.dosis||{},s=r.sobre||{};
+  return '<section class="sheet flow rc"><div class="hd"><div><h2>'+esc(p.ca)+' · remedios</h2><div class="sci">'+esc(p.es)+' · '+esc(p.sci)+'</div></div></div><p><b>Para qué:</b> '+esc(r.resumen)+'</p><table class="dt">'+[['Adultos',d.adulto],['Máximo al día',d.max],['Niños',d.ninos],['Duración',d.duracion],['Precauciones',d.inter]].filter(x=>x[1]).map(([k,v])=>'<tr><th>'+k+'</th><td>'+esc(v)+'</td></tr>').join('')+'</table>'+
+  L(r.recetas).map(c=>'<div class="rr"><h3>'+esc(c.t)+(c.para?' <span>· '+esc(c.para)+'</span>':'')+'</h3><p><b>Ingredientes:</b> '+L(c.ing).map(esc).join(' · ')+'</p><ol>'+L(c.pasos).map(i=>'<li>'+esc(i)+'</li>').join('')+'</ol>'+(c.consejo?'<p><b>Consejo:</b> '+esc(c.consejo)+'</p>':'')+(c.conserva?'<p><b>Se conserva:</b> '+esc(c.conserva)+'</p>':'')+'</div>').join('')+
+  '<div class="pr" style="margin-top:3mm"><b>¿Hay sobredosis?</b> '+esc(s.hay)+(s.sintomas?' <b>Síntomas:</b> '+esc(s.sintomas):'')+(s.consecuencias?' <b>Consecuencias:</b> '+esc(s.consecuencias):'')+'<ol>'+L(s.hacer).map(i=>'<li>'+esc(i)+'</li>').join('')+'</ol>'+(s.frenar?'<b>Cómo se frena:</b> '+esc(s.frenar):'')+'</div>'+(r.fuente?'<p class="lg" style="margin-top:1mm">'+esc(r.fuente)+'</p>':'')+'</section>';
+}
+function buildGuide(list,withG,blanks,withR,phm,withL){phm=phm||{};
+  const css='@page{size:A4;margin:12mm}*{box-sizing:border-box}body{margin:0;font:9.5pt/1.35 Georgia,"Times New Roman",serif;color:#1c2a1f}h1,h2,h3{font-family:Georgia,serif;margin:0}.bar{position:sticky;top:0;background:#2c6435;color:#fff;padding:12px 16px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;font:15px system-ui,sans-serif;z-index:2}.bar button{font:inherit;font-weight:700;padding:10px 16px;border:0;border-radius:8px;background:#fff;color:#2c6435;cursor:pointer}.sheet{display:flex;flex-direction:column;height:272mm;overflow:hidden;break-after:page;page-break-after:always}.sheet:last-child{break-after:auto;page-break-after:auto}@media screen{body{background:#cfd8cc}.sheet{width:210mm;max-width:100%;height:auto;min-height:297mm;margin:14px auto;padding:12mm;background:#fff;box-shadow:0 1px 6px #0003}}@media print{.bar{display:none}}.hd{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2pt solid #2c6435;padding-bottom:3mm;margin-bottom:3mm}.hd h2{font-size:22pt;line-height:1}.hd .es{font-size:12pt}.hd .sci{font-style:italic;color:#4f6152}.hd .pg{font-size:9pt;color:#4f6152;text-align:right}.risk{display:inline-block;margin-top:2px;padding:0 5px;border:1px solid currentColor;border-radius:3px;font-size:8.5pt}.r2{color:#8a5200}.r3{color:#b0241a;font-weight:700}.info{display:grid;grid-template-columns:1.15fr 1fr;gap:5mm}.info h3{font-size:9pt;text-transform:none;color:#2c6435;margin:2mm 0 .5mm}.info h3:first-child{margin-top:0}.info p,.info ul{margin:0}.info ul{padding-left:4mm}.pr{border-left:2pt solid #b0241a;padding-left:2mm;margin-top:2mm}.ms{display:grid;grid-template-columns:repeat(12,1fr);gap:1px;margin:1mm 0}.ms span{position:relative;text-align:center;font:8pt system-ui,sans-serif;border:.5pt solid #b9c9b4;padding:1px 0;color:#4f6152}.ms span.h{background:#cfe6c4;color:#1c2a1f;font-weight:700}.ms i{position:absolute;right:1px;top:1px;width:4px;height:4px;border-radius:50%;background:#6d47b0}.lg{font:7.5pt system-ui,sans-serif;color:#4f6152}.paste{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:5mm;margin-top:4mm;min-height:80mm}.paste div{border:1.2pt dashed #8aa784;border-radius:3mm;position:relative}.paste span{position:absolute;left:3mm;top:2mm;font:8pt system-ui,sans-serif;color:#8aa784}.ft{display:grid;grid-template-columns:1fr 1fr 0.6fr;gap:2mm 5mm;margin-top:4mm;font-size:9pt}.ft .w{grid-column:1/-1}.ln{display:inline-block;min-width:60%;border-bottom:.5pt solid #7d8f7a;min-height:1.2em}.w .ln{width:85%}.ft div:last-child .ln{width:100%}.cover{justify-content:center}.cover h1{font-size:34pt;line-height:1.05;color:#2c6435}.cover .who{margin:12mm 0;font-size:13pt}.idx{columns:2;column-gap:10mm;margin-top:6mm;padding:0;list-style:none}.idx li{display:flex;justify-content:space-between;border-bottom:.5pt dotted #9aab97;padding:1mm 0}.g h3{font-size:11pt;color:#2c6435;margin:4mm 0 1mm}.g ul{margin:0;padding-left:5mm}.g li{margin-bottom:1mm}.blank .ln{width:70%}.flow{height:auto!important;overflow:visible!important}.phs{display:flex;gap:4mm;margin-top:3mm;height:36mm}.phs img{height:36mm;max-width:60mm;object-fit:cover;border-radius:2mm}.phs+.paste{min-height:62mm}.rc{font-size:8.8pt;line-height:1.3}.lg6{display:grid;grid-template-columns:repeat(3,1fr);gap:2.5mm}.lg6 figure{margin:0;break-inside:avoid}.lg6 svg{width:100%;height:auto;display:block}.lg6 figcaption{font-size:7.4pt;line-height:1.25;margin-top:1mm}.lm .hd{margin-bottom:2mm}.rc p{margin:.8mm 0}.rc .hd{margin-bottom:2mm}.dt{border-collapse:collapse;width:100%;margin:2mm 0}.dt th{text-align:left;vertical-align:top;width:28mm;padding:1mm 2mm 1mm 0;color:#2c6435}.dt td{padding:1mm 0;border-bottom:.5pt solid #d5e2d0}.rr{break-inside:avoid;page-break-inside:avoid;border-top:.5pt solid #b9c9b4;padding-top:2mm;margin-top:2mm}.rr h3{font-size:11pt;color:#2c6435}.rr h3 span{font-weight:400;color:#4f6152;font-size:9pt}.rr ol,.pr ol{margin:1mm 0;padding-left:5mm}';
+  let pg=1;const idx=[];const pages=[];
+  if(withG){pg++;pages.push('<section class="sheet g"><div class="hd"><h2>Cómo usar esta guía</h2><div class="pg">'+pg+'</div></div><h3>Antes de recoger</h3><ul><li>Identifica con total seguridad: comprueba al menos tres rasgos clave. Si dudas, no la recojas.</li><li>Corta, no arranques, y deja al menos dos tercios de cada mancha.</li><li>En parques naturales y espacios protegidos puede estar regulado o prohibido; en fincas privadas pide permiso.</li><li>Evita cunetas de carretera, campos tratados, zonas de paso de perros y aguas contaminadas.</li><li>Días secos, a media mañana; cesta o bolsa de tela o papel, una especie por bolsa.</li></ul><h3>Prensar y pegar</h3><ul><li>Elige una ramita pequeña y sana con hoja y flor, y préñsala el mismo día entre papel de periódico o secante, con peso encima.</li><li>Cambia el papel a los 2–3 días y luego cada semana; en 2–3 semanas estará lista.</li><li>Las flores gruesas se pueden abrir por la mitad antes de prensar.</li><li>Pégala con tiras finas de cinta de papel o puntitos de cola blanca; no la cubras entera con celo.</li><li>Rellena fecha, lugar y altitud en el pie de la ficha. No prenses especies protegidas.</li><li>Imprime en papel de 160–200 g para que aguante el peso.</li></ul><h3>Secar y guardar</h3><ul><li>A la sombra y ventilado, en manojos boca abajo o en capa fina; lista cuando cruje.</li><li>Tarros de vidrio en armario oscuro, con nombre, lugar y fecha. Úsala antes de un año.</li></ul><h3>Preparados</h3><ul><li>Infusión (hojas y flores): agua a punto de hervir, tapar 5–10 min. Decocción (raíces, semillas, tallos duros): hervir 5–10 min.</li><li>Orientativo: 1 cucharadita de planta seca por taza; no más de 2–3 tazas al día ni varias semanas seguidas sin consejo.</li></ul><h3>Cómo leer cada ficha</h3><p>La tira de meses marca en verde la época de recolección; el punto violeta, la floración.</p><h3>Seguridad</h3><p class="pr">Usos tradicionales: no sustituyen al médico. En embarazo, lactancia, niños, enfermedades crónicas o con medicación, consulta antes a tu médico o farmacéutico. Intoxicación: 112 o Servicio de Información Toxicológica 91 562 04 20.</p></section>')}
+  list.forEach(p=>{pg++;idx.push([p.ca,pg]);const r=recs[p.id];pages.push('<section class="sheet"><div class="hd"><div><h2>'+esc(p.ca)+'</h2><div class="es">'+esc(p.es)+'</div><div class="sci">'+esc(p.sci)+' · '+esc(p.fam)+'</div></div><div class="pg">'+(withR?'':pg)+'<br><span class="risk r'+p.risk+'">'+RISK[p.risk]+'</span></div></div><div class="info"><div><h3>Rasgos clave</h3><ul>'+p.keys.map(k=>'<li>'+esc(k)+'</li>').join('')+'</ul><h3>Con qué se puede confundir</h3><p>'+esc(p.conf)+'</p><h3>Dónde vive</h3><p>'+esc(p.hab)+'</p></div><div><h3>Calendario</h3>'+gStrip(p)+'<div class="lg">Verde: recolección · punto: floración</div><h3>Parte usada y usos</h3><p>'+esc(p.parts)+'. '+esc(p.uses)+'</p><h3>Cómo recolectar</h3><p>'+esc(p.rec)+'</p><div class="pr"><b>Precauciones.</b> '+esc(p.prec)+'</div></div></div>'+(phm[p.id]&&phm[p.id].length?'<div class="phs">'+phm[p.id].map(u=>'<img src="'+u+'" alt="">').join('')+'</div>':'')+PASTE+foot(r)+'</section>');if(withR&&REM[p.id])pages.push(recPage(p));if(withL&&window.ILUS&&window.ILUS[p.id])pages.push(lamPage(p))});
+  for(let i=0;i<blanks;i++){pg++;pages.push('<section class="sheet blank"><div class="hd"><div style="flex:1"><div><b>Nombre catalán</b> <span class="ln"></span></div><div><b>Castellano</b> <span class="ln"></span></div><div><b>Científico</b> <span class="ln"></span></div></div><div class="pg">'+pg+'</div></div><div class="info"><div><h3>Rasgos para identificarla</h3><p><span class="ln" style="width:100%"></span></p><p><span class="ln" style="width:100%"></span></p><p><span class="ln" style="width:100%"></span></p></div><div><h3>Calendario</h3><div class="ms">'+'EFMAMJJASOND'.split('').map(c=>'<span>'+c+'</span>').join('')+'</div><h3>Usos y precauciones</h3><p><span class="ln" style="width:100%"></span></p><p><span class="ln" style="width:100%"></span></p></div></div>'+PASTE+foot(null)+'</section>')}
+  const cover='<section class="sheet cover"><h1>Guía de campo<br>Plantas medicinales</h1><p style="font-size:12pt">Cataluña y la península · '+list.length+' fichas'+(blanks?' y '+blanks+' en blanco':'')+'</p><p class="who">Herbario de <span class="ln" style="width:55%"></span><br><br>Empezado el <span class="ln" style="width:40%"></span></p>'+(idx.length?'<h3 style="font-size:12pt;color:#2c6435">Índice</h3><ul class="idx">'+idx.map(([n,g])=>'<li><span>'+esc(n)+(withR&&REM[(PL.find(x=>x.ca===n)||{}).id]?' · con recetario':'')+'</span><span>'+(withR?'':g)+'</span></li>').join('')+'</ul>':'')+'</section>';
+  return '<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Guía de campo de plantas medicinales</title><style>'+css+'</style></head><body><div class="bar"><button type="button" onclick="window.print()">Imprimir / Guardar PDF</button><span>Formato A4, márgenes por defecto, sin encabezados del navegador.</span></div>'+cover+pages.join('')+'</body></html>';
+}
+let dl=null;
+$('xbtn').addEventListener('click',async()=>{
+  const m=$('xmsg');
+  const sc=document.querySelector('input[name=sc]:checked').value;
+  let list=sc==='all'?PL:sc==='known'?known():PL.filter(p=>$('picks').querySelector('input[value="'+p.id+'"]:checked'));
+  const blanks=Math.max(0,Math.min(20,parseInt($('xb').value,10)||0));
+  if(!list.length&&!blanks){m.textContent=sc==='known'?'Aún no has marcado plantas conocidas: elige «Todas las plantas», escoge algunas o añade fichas en blanco.':'Elige al menos una planta o añade fichas en blanco.';return}
+  if(!dl&&window.claude){m.textContent='La descarga no está disponible en esta vista. Abre el cuaderno en claude.ai desde el navegador para descargar la guía.';return}
+  m.textContent='Preparando '+(list.length+blanks+($('xg').checked?2:1))+' páginas…';
+  const phm={};
+  if($('xp').checked){const ord={hoja:0,flor:1,planta:2,fruto:3,otro:4};
+    for(const p of list){const l=ph(p.id).slice().sort((a,b)=>(ord[a.kind]??9)-(ord[b.kind]??9)).slice(0,2);const out=[];
+      for(const f of l){try{const res=await fetch('/_blob/'+encodeURIComponent(f.id));if(!res.ok)continue;const b=await res.blob();const sm=await shrink(b,700,.8);if(!sm)continue;out.push(await new Promise((ok,ko)=>{const fr=new FileReader();fr.onload=()=>ok(fr.result);fr.onerror=ko;fr.readAsDataURL(sm)}))}catch(e){}}
+      if(out.length)phm[p.id]=out}}
+  const withL=$('xl').checked;if(withL){for(const p of list)if(hasLam(p.id))await loadLam(p.id)}
+  try{await saveFile('Guia de campo plantas medicinales.html',buildGuide(list,$('xg').checked,blanks,$('xr').checked,phm,withL),'text/html');m.textContent='Guía descargada. Ábrela en el navegador y pulsa «Imprimir / Guardar PDF».'}
+  catch(e){const c=e&&e.code;m.textContent=c==='declined'?'Descarga cancelada.':c==='host_unavailable'?'Esta app no puede guardar archivos aquí: abre el cuaderno en un navegador o en el ordenador.':c==='rate_limited'?'Hay otra descarga pendiente; espera un momento y vuelve a probar.':'No se pudo descargar la guía. Prueba desde el navegador del ordenador.'}
+});
+
+/* --- eventos --- */
+const mf=$('mf');mf.innerHTML='<option value="0">Cualquier mes</option>'+MESL.map((m,i)=>'<option value="'+(i+1)+'">Recolectar en '+m+'</option>').join('');
+$('q').addEventListener('input',e=>{q=e.target.value;renderList()});
+mf.addEventListener('change',e=>{mSel=+e.target.value;renderList()});
+$('tags').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;tagSel=b.dataset.t;renderList()});
+document.querySelectorAll('input[name=sc]').forEach(i=>i.addEventListener('change',()=>{$('picks').hidden=document.querySelector('input[name=sc]:checked').value!=='pick'}));
+$('v-ficha').addEventListener('click',e=>{
+  const z=e.target.closest('[data-zoom]');if(z){$('lbimg').src='/_blob/'+encodeURIComponent(z.dataset.zoom);$('lb').hidden=false;return}
+  const d1=e.target.closest('[data-phdel]');if(d1){phDel=d1.dataset.phdel;renderFicha(P[curFicha]);return}
+  const d2=e.target.closest('[data-phdelok]');if(d2){delPhoto(d2.dataset.phdelok);return}
+  const b=e.target.closest('[data-tab]');if(!b)return;tab=b.dataset.tab;renderFicha(P[curFicha])});
+$('v-ficha').addEventListener('change',e=>{if(e.target.id==='ph-file'&&e.target.files&&e.target.files[0])addPhoto(e.target.files[0])});
+$('lb').addEventListener('click',e=>{if(e.target.id!=='lbimg'){$('lb').hidden=true;$('lbimg').removeAttribute('src')}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('lb').hidden){$('lb').hidden=true}});
+$('v-ficha').addEventListener('change',e=>{if(e.target.id==='f-known'&&e.target.checked&&!$('f-date').value)$('f-date').value=today()});
+$('v-ficha').addEventListener('submit',e=>{e.preventDefault();const id=curFicha;const d={known:$('f-known').checked,date:$('f-date').value,place:$('f-place').value.trim(),notes:$('f-notes').value.trim()};const empty=!d.known&&!d.date&&!d.place&&!d.notes;if(document.activeElement)document.activeElement.blur();saveRec(id,empty?null:d);const fm=$('fmsg');if(fm)fm.textContent='Guardado.'});
+$('probs').addEventListener('click',e=>{const b=e.target.closest('[data-prob]');if(!b)return;probSel=probSel===b.dataset.prob?'':b.dataset.prob;renderProbs()});
+$('showx').addEventListener('change',renderProbs);
+$('qs').addEventListener('click',e=>{const b=e.target.closest('[data-kq]');if(!b)return;const k=b.dataset.kq,v=b.dataset.kv;if(ans[k]===v)delete ans[k];else ans[k]=v;renderKey()});
+$('kgo').addEventListener('click',()=>$('kalert').scrollIntoView({behavior:'smooth',block:'start'}));
+$('kreset').addEventListener('click',()=>{ans={};renderKey()});
+$('perfil').addEventListener('change',e=>{const k=e.target.dataset.ci;if(!k)return;if(e.target.checked)perfil[k]=true;else delete perfil[k];savePerfil()});
+document.addEventListener('click',e=>{if(e.target.closest('[data-gorem]'))nextTab='rem'});
+$('d-tipo').addEventListener('change',()=>{$('d-cad').value=addD($('d-fecha').value||today(),DT[$('d-tipo').value]||DT.otro)});
+$('d-fecha').addEventListener('change',()=>{$('d-cad').value=addD($('d-fecha').value||today(),DT[$('d-tipo').value]||DT.otro)});
+$('df').addEventListener('submit',async e=>{e.preventDefault();const it={plant:$('d-plant').value,tipo:$('d-tipo').value,fecha:$('d-fecha').value||today(),cad:$('d-cad').value||addD($('d-fecha').value||today(),DT[$('d-tipo').value]||DT.otro),cant:$('d-cant').value.trim(),nota:$('d-nota').value.trim()};if(dEdit)it._d=dEdit;const ok=await saveD(it);if(ok){$('dmsg').textContent=dEdit?'Cambios guardados.':'Añadido a la despensa.';if(dSel&&it._d)dSel.add(it._d);resetDF();renderDesp()}});
+$('dcancel').addEventListener('click',()=>{resetDF();$('dmsg').textContent=''});
+$('dlist').addEventListener('click',e=>{
+  const ed=e.target.closest('[data-dedit]');if(ed){const i=desp.find(x=>x._d===ed.dataset.dedit);if(!i)return;dEdit=i._d;$('d-plant').value=i.plant;$('d-tipo').value=DT[i.tipo]?i.tipo:'otro';$('d-fecha').value=i.fecha||'';$('d-cad').value=i.cad||'';$('d-cant').value=i.cant||'';$('d-nota').value=i.nota||'';$('dftitle').textContent='Editar preparado';$('dcancel').hidden=false;$('df').scrollIntoView({behavior:'smooth',block:'start'});return}
+  const d1=e.target.closest('[data-ddel]');if(d1){dDel=d1.dataset.ddel;renderDesp();return}
+  const d2=e.target.closest('[data-ddelok]');if(d2){delD(d2.dataset.ddelok)}});
+$('dlist').addEventListener('change',e=>{const c=e.target.closest('[data-dsel]');if(!c)return;if(c.checked)dSel.add(c.dataset.dsel);else dSel.delete(c.dataset.dsel)});
+$('lbtn').addEventListener('click',async()=>{const m=$('lmsg');const items=desp.filter(i=>dSel&&dSel.has(i._d)).sort((a,b)=>String(a.plant).localeCompare(String(b.plant)));if(!items.length){m.textContent='Marca al menos un preparado de la lista.';return}if(!dl&&window.claude){m.textContent='La descarga no está disponible en esta vista. Abre el cuaderno en claude.ai desde el navegador.';return}
+  const big=document.querySelector('input[name=lsz]:checked').value==='l';
+  try{await saveFile('Etiquetas despensa plantas.html',buildLabels(items,big),'text/html');m.textContent='Etiquetas descargadas. Ábrelas en el navegador del ordenador e imprime al 100 %.'}catch(e){const c=e&&e.code;m.textContent=c==='declined'?'Descarga cancelada.':c==='host_unavailable'?'Esta app no puede guardar archivos aquí: abre el cuaderno en un navegador o en el ordenador.':'No se pudieron descargar las etiquetas.'}});
+document.addEventListener('click',e=>{const a=e.target.closest('[data-dpre]');if(a){dPlantPre=a.dataset.dpre;resetDF();setTimeout(renderDesp,0)}});
+document.querySelectorAll('input[name=isc]').forEach(i=>i.addEventListener('change',()=>{const pk=$('ipicks');pk.hidden=document.querySelector('input[name=isc]:checked').value!=='pick';if(!pk.hidden&&!pk.children.length)pk.innerHTML=PL.map(p=>'<label class="opt"><input type="checkbox" value="'+p.id+'"> '+esc(p.ca)+'</label>').join('')}));
+$('ibtn').addEventListener('click',async()=>{const m=$('imsg');const sc=document.querySelector('input[name=isc]:checked').value;
+  const list=sc==='all'?PL:sc==='known'?known():PL.filter(p=>$('ipicks').querySelector('input[value="'+p.id+'"]:checked'));
+  if(!list.length){m.textContent=sc==='known'?'Aún no has marcado plantas conocidas.':'Elige al menos una planta.';return}
+  const r=buildICS(list,document.querySelector('input[name=imode]:checked').value,$('iflor').checked);
+  if(!r.n){m.textContent='Esas plantas se recogen todo el año: no hay inicio de temporada que avisar.';return}
+  if(!dl&&window.claude){m.textContent='La descarga no está disponible en esta vista. Abre el cuaderno en claude.ai desde el navegador.';return}
+  try{await saveFile('Avisos temporada plantas.ics',r.txt,'text/calendar');m.textContent='Descargado: '+r.n+(r.n===1?' aviso anual':' avisos anuales')+'. Sigue los pasos de al lado para importarlo.'+(r.allyear.length?' ('+r.allyear.join(', ')+' se recoge todo el año: sin aviso.)':'')}
+  catch(e){const c=e&&e.code;m.textContent=c==='declined'?'Descarga cancelada.':c==='host_unavailable'?'Esta app no puede guardar archivos aquí: abre el cuaderno en el navegador del ordenador.':c==='rejected_extension'||c==='extension_not_enabled'?'Aquí no se pueden descargar archivos de calendario; prueba desde claude.ai en el ordenador.':'No se pudo descargar el archivo.'}});
+$('v-aprender').addEventListener('click',e=>{
+  const m=e.target.closest('[data-qm]');if(m){qMode=m.dataset.qm;document.querySelectorAll('[data-qm]').forEach(x=>x.setAttribute('aria-pressed',x===m));qAns='';qFlip=false;renderQuiz();return}
+  const a=e.target.closest('[data-qa]');if(a&&!qAns&&qCur){qAns=a.dataset.qa;qRecord(qCur.p.id,qAns===qCur.p.id);renderQuiz();return}
+  if(e.target.closest('#qnext')){qNext();renderQuiz();return}
+  if(e.target.closest('#qflip')){qFlip=!qFlip;renderQuiz();return}
+  const sf=e.target.closest('[data-qself]');if(sf&&qCur){qRecord(qCur.p.id,sf.dataset.qself==='1');qNext();renderQuiz();return}
+  if(e.target.closest('#qreset')){if(!qResetAsk){qResetAsk=true;renderQuiz();return}qResetAsk=false;qs={};try{localStorage.setItem(LSQ,'{}')}catch(x){}if(qdoc)qdoc.set({s:{}}).catch(()=>{});$('qmsg').textContent='Progreso borrado.';renderQuiz()}});
+$('v-aprender').addEventListener('keydown',e=>{if(e.target.id==='qflip'&&(e.key==='Enter'||e.key===' ')){e.preventDefault();qFlip=!qFlip;renderQuiz();setTimeout(()=>{const f=$('qflip');if(f)f.focus()},0)}});
+$('qknown').addEventListener('change',()=>{qNext();renderQuiz()});
+if(OFFLINE){$('offbtn').hidden=true;$('offnote').textContent='Estás usando la versión sin conexión. Lo que apuntes aquí se guarda en este navegador: al volver, usa «Exportar mis datos» y luego «Importar» en la app normal.'}
+$('offbtn').addEventListener('click',async()=>{const m=$('offmsg');if(!dl&&window.claude){m.textContent='La descarga no está disponible en esta vista. Abre el cuaderno en claude.ai desde el navegador.';return}m.textContent='Preparando el archivo…';
+  try{const html=await buildOffline();await saveFile('Cuaderno plantas sin conexion.html',html,'text/html');m.textContent='Descargado. Sigue los pasos de abajo para abrirlo en el móvil.'}
+  catch(e){const c=e&&e.code;m.textContent=c==='declined'?'Descarga cancelada.':c==='host_unavailable'?'Esta app no puede guardar archivos aquí: abre el cuaderno en el navegador del móvil (claude.ai) y repite.':'No se pudo preparar el archivo. Inténtalo de nuevo con cobertura.'}});
+$('expcopy').addEventListener('click',async()=>{const m=$('impmsg');const t=JSON.stringify(exportData());try{await navigator.clipboard.writeText(t);m.textContent='Datos copiados. Pégalos en «Importar» de la otra versión.'}catch(e){$('impta').value=t;$('impta').select();m.textContent='No se pudo copiar automáticamente: el texto está en el cuadro, cópialo tú (mantén pulsado → Copiar).'}});
+$('expdl').addEventListener('click',async()=>{const m=$('impmsg');if(!dl&&window.claude){m.textContent='La descarga no está disponible aquí; usa «Copiar mis datos».';return}try{await saveFile('Datos cuaderno plantas '+today()+'.json',JSON.stringify(exportData(),null,1),'application/json');m.textContent='Copia descargada.'}catch(e){m.textContent=e&&e.code==='declined'?'Descarga cancelada.':'No se pudo descargar; usa «Copiar mis datos».'}});
+$('impbtn').addEventListener('click',async()=>{const t=$('impta').value.trim();if(!t){$('impmsg').textContent='Pega primero los datos exportados.';return}$('impmsg').textContent='Importando…';$('impmsg').textContent=await importData(t);$('impta').value=''});
+$('impfile').addEventListener('change',async e=>{const f=e.target.files&&e.target.files[0];if(!f)return;$('impmsg').textContent=await importData(await f.text());e.target.value=''});
+window.addEventListener('hashchange',()=>route(false));
+renderAll();route(false);
+
+/* --- capacidades: cuenta, descargas y fotos --- */
+(async()=>{
+  if(!window.claude||!window.claude.use)return;
+  try{assets=await window.claude.use('assets')}catch(e){assets=null}
+  if(assets&&curFicha)renderFicha(P[curFicha]);
+})();
+(async()=>{
+  if(!window.claude||!window.claude.use)return;
+  try{dl=await window.claude.use('downloads')}catch(e){dl=null}
+})();
+(async()=>{
+  if(!window.claude||!window.claude.use)return;
+  try{
+    const db=await window.claude.use('db');const u=await window.claude.use('user');
+    if(!db||!u)return;const uid=await u.id();if(!uid)return;
+    col=db.collection('data/users/'+uid);
+    fcol=db.doc('data/users/'+uid+'/_fotos').collection('items');
+    try{const qd=db.doc('data/users/'+uid+'/_quiz').collection('items').doc('estado');
+    qd.onSnapshot(async s=>{if(s.metadata.fromCache&&!s.exists)return;if(s.exists){const d=s.data();if(d&&d.s&&typeof d.s==='object'){qs=Object.assign({},d.s);try{localStorage.setItem(LSQ,JSON.stringify(qs))}catch(e){}}}else if(!s.metadata.fromCache&&Object.keys(qs).length){try{await qd.set({s:qs})}catch(e){}}qdoc=qd;renderQuiz()},e=>{});}catch(e){}
+    const dc=db.doc('data/users/'+uid+'/_despensa').collection('items');let dfirst=true;
+    dc.onSnapshot(async s=>{if(s.metadata.fromCache&&!s.size)return;const arr=s.docs.filter(d=>d.exists).map(d=>Object.assign({_d:d.id},d.data())).filter(x=>x&&typeof x.plant==='string');
+      if(!s.metadata.fromCache&&dfirst){dfirst=false;const loc=desp.filter(x=>String(x._d).charAt(0)==='l');for(const it of loc){const c=Object.assign({},it);delete c._d;try{await dc.add(c)}catch(e){}}if(loc.length){desp=[];saveDLocal();return}}
+      dcol=dc;desp=arr;saveDLocal();renderDesp()},e=>{dcol=null});
+    fcol.onSnapshot(s=>{fotos=s.docs.filter(d=>d.exists).map(d=>Object.assign({_d:d.id},d.data())).filter(f=>f&&typeof f.id==='string'&&typeof f.plant==='string');renderAll()},e=>{});
+    const tm=setTimeout(()=>{$('savemode').textContent='No se pudo conectar con tu cuenta todavía; se usa lo guardado en este navegador.'},10000);
+    let first=true;
+    col.onSnapshot(async s=>{
+      if(s.metadata.fromCache&&!s.size)return;
+      const r={};let pf=null;s.docs.forEach(d=>{if(!d.exists)return;if(d.id==='_perfil'){pf=Object.assign({},d.data());return}if(d.id.charAt(0)!=='_')r[d.id]=Object.assign({},d.data())});
+      if(pf){perfil=pf;try{localStorage.setItem(LSP,JSON.stringify(perfil))}catch(e){}}
+      else if(!s.metadata.fromCache&&first&&Object.keys(perfil).length){try{await col.doc('_perfil').set(Object.assign({},perfil))}catch(e){}}
+      if(!s.metadata.fromCache){clearTimeout(tm);$('savemode').textContent='Tus registros se guardan en tu cuenta y los ves en el móvil y en el ordenador.';
+        if(first){first=false;const pend=Object.keys(recs).filter(k=>!r[k]&&P[k]);for(const k of pend){r[k]=recs[k];try{await col.doc(k).set(recs[k])}catch(e){}}}}
+      recs=r;saveLocal();renderAll();
+    },e=>{clearTimeout(tm);col=null;$('savemode').textContent='Sin conexión con tu cuenta: los registros se guardan en este navegador.'});
+  }catch(e){col=null}
+})();
+}
+</script>
+</body>
+</html>
