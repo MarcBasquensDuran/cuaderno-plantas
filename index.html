@@ -975,7 +975,7 @@ function sec(t,b){return '<h3>'+t+'</h3>'+b}
 function huertoHTML(p){
   const h=p.huerto;if(!h)return '';
   const rows=[['semillero','Semillero','s'],['siembra','Siembra directa','s'],['trasplante','Plantar / trasplantar','t'],['cosecha','Cosecha','c']].filter(r=>L(h[r[0]]).length);
-  const cal='<table class="hcal"><thead><tr><th></th>'+MES.map((m,i)=>'<th class="'+(i+1===NOW?'now':'')+'">'+m.slice(0,1)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(([k,t,c])=>'<tr><td>'+t+'</td>'+MES.map((m,i)=>'<td class="'+(L(h[k]).includes(i+1)?'on '+c:'')+'" title="'+t+': '+MESL[i]+'"></td>').join('')+'</tr>').join('')+'</tbody></table><p class="hleg">Calendario para el litoral y prelitoral de Cataluña. En el interior y la montaña, retrasa siembras y plantaciones 3–6 semanas.</p>';
+  const cal='<table class="hcal"><thead><tr><th></th>'+MES.map((m,i)=>'<th class="'+(i+1===NOW?'now':'')+'">'+m.slice(0,1)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(([k,t,c])=>'<tr><td>'+t+'</td>'+MES.map((m,i)=>'<td class="'+(L(h[k]).includes(i+1)?'on '+c:'')+'" title="'+t+': '+MESL[i]+'"></td>').join('')+'</tr>').join('')+'</tbody></table><p class="hleg">Calendario para el litoral y prelitoral de Cataluña. En el interior y la montaña, retrasa 3–6 semanas las siembras y plantaciones de primavera y verano; las de otoño pásalas a finales de invierno o primavera, como dice cada ficha.</p>';
   const dl=[['Sol',h.sol],['Suelo',h.suelo],['Riego',h.riego],['Distancias',h.marco],['Necesita',h.necesita]].filter(x=>x[1]).map(([k,v])=>'<dt>'+k+'</dt><dd>'+esc(v)+'</dd>').join('');
   return sec('Calendario',cal)+sec('Dónde y cómo','<dl class="dl">'+dl+'</dl>')+
     (L(h.pasos).length?sec('Paso a paso','<ol>'+L(h.pasos).map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol>'):'')+
