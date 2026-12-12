@@ -25,6 +25,12 @@ button,input,select,textarea{font:inherit;font-size:16px}
 .wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#2c5234">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Plantas">
 </head>
 <body>
 
@@ -1320,6 +1326,12 @@ renderAll();route(false);
     },e=>{clearTimeout(tm);col=null;$('savemode').textContent='Sin conexión con tu cuenta: los registros se guardan en este navegador.'});
   }catch(e){col=null}
 })();
+}
+</script>
+<script>
+/* Instalable y sin conexión cuando se sirve desde su propia web (GitHub Pages). */
+if('serviceWorker' in navigator && location.protocol==='https:' && /github\.io$/.test(location.hostname)){
+  addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 }
 </script>
 </body>
