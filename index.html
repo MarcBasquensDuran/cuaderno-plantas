@@ -404,6 +404,28 @@ main{padding:22px 0 60px}
       <p style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button class="btn" type="button" id="impbtn">Importar</button><span class="btn alt filebtn">O elegir archivo .json<input type="file" accept="application/json,.json" id="impfile" aria-label="Elegir archivo de datos"></span></p>
       <p class="msg" id="impmsg" aria-live="polite"></p>
     </div>
+    <div class="panel" id="drvpanel" hidden>
+      <h2>Fotos y Google Drive</h2>
+      <p class="note">Tus fotos se guardan en este móvil. Con la copia en Google Drive no se pierden si cambias de móvil o borras los datos de Chrome, y se ven en cualquier dispositivo donde entres con la misma cuenta. Van a una carpeta privada «Cuaderno plantas - fotos»; la app no ve nada más de tu Drive.</p>
+      <p id="drvstat" style="font-weight:600"></p>
+      <p style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" type="button" id="drvsync">Conectar y sincronizar</button><button class="btn alt" type="button" id="drvoff">Desconectar</button></p>
+      <label for="drvcid" style="display:block;font-size:14px;color:var(--mute);margin-top:10px">ID de cliente de Google (se pide una vez)</label>
+      <p style="display:flex;gap:8px;flex-wrap:wrap"><input id="drvcid" type="text" autocomplete="off" spellcheck="false" placeholder="123456789-abc….apps.googleusercontent.com" style="flex:1 1 260px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--bg);color:var(--ink);font-size:14px"><button class="btn alt" type="button" id="drvsave">Guardar ID</button></p>
+      <details><summary>Dónde encuentro el ID de cliente</summary>
+      <ol>
+        <li>Abre <b>console.cloud.google.com</b> con la cuenta de Google donde quieres guardar las fotos.</li>
+        <li>Arriba, en el selector de proyectos, elige el proyecto que ya usas para la app de inventario.</li>
+        <li>Menú ☰ → <b>APIs y servicios</b> → <b>Credenciales</b>.</li>
+        <li>En «ID de clientes de OAuth 2.0», toca el que usas (tipo «Aplicación web»).</li>
+        <li>En <b>Orígenes de JavaScript autorizados</b> debe estar <b>https://marcbasquensduran.github.io</b>. Si no está, pulsa «Añadir URI», escríbelo y pulsa <b>Guardar</b>.</li>
+        <li>Copia el <b>ID de cliente</b> (acaba en .apps.googleusercontent.com), pégalo arriba y pulsa «Guardar ID».</li>
+        <li>Comprueba que la <b>Google Drive API</b> está activada: Menú ☰ → APIs y servicios → APIs y servicios habilitados.</li>
+      </ol></details>
+      <h3 style="margin-top:18px">Copia en un archivo</h3>
+      <p class="note">Descarga todas tus fotos en un ZIP (por ejemplo, para guardarlo en el ordenador) o recupéralas desde uno.</p>
+      <p style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button class="btn alt" type="button" id="phzip">Descargar mis fotos (.zip)</button><span class="btn alt filebtn">Recuperar desde un .zip<input type="file" accept=".zip,application/zip" id="phzipin" aria-label="Recuperar fotos desde un ZIP"></span></p>
+      <p class="msg" id="drvmsg" aria-live="polite"></p>
+    </div>
   </div>
 </section>
 
@@ -895,6 +917,10 @@ let recs={};
 try{recs=JSON.parse(localStorage.getItem(LS)||'{}')||{}}catch(e){recs={}}
 const saveLocal=()=>{try{localStorage.setItem(LS,JSON.stringify(recs))}catch(e){}};
 let col=null,fcol=null,assets=null,fotos=[],phMsg='',phDel='';
+const LOCAL=!window.claude;
+const phSrc=f=>f?(f.url||'/_blob/'+encodeURIComponent(f.id)):'';
+const GK={cid:'cpm-gclient',on:'cpm-drive-on',fold:'cpm-drive-folder',tok:'cpm-drive-tok',last:'cpm-drive-last'};
+const gls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k)||'';if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){return ''}};
 const ph=id=>fotos.filter(f=>f.plant===id).sort((a,b)=>String(a.date).localeCompare(String(b.date)));
 const KIND={hoja:'Hoja',flor:'Flor',planta:'Planta entera',fruto:'Fruto o semilla',otro:'Otro'};
 const known=()=>PL.filter(p=>recs[p.id]&&recs[p.id].known);
@@ -921,7 +947,7 @@ async function saveRec(id,data){
 /* --- vistas --- */
 let tagSel='',q='',mSel=0,tab='id';
 function strip(p){return '<div class="strip" aria-hidden="true">'+MES.map((m,i)=>{const n=i+1;return '<i class="'+(p.harv.includes(n)?'h ':'')+(p.flor.includes(n)?'f ':'')+(n===NOW?'now':'')+'"></i>'}).join('')+'</div>'}
-function card(p){const r=recs[p.id];const v=verdict(p);return '<a class="card" href="#p-'+p.id+'">'+(v.lv!=='ok'?'<span class="cflag '+v.lv+'" title="'+VTXT[v.lv]+' para tu situación"></span>':'')+'<div class="chead"><div><h3><span class="dot" style="background:'+p.col+'"></span>'+esc(p.ca)+'</h3><p class="es">'+esc(p.es)+' · <span class="sci">'+esc(p.sci.split(' (')[0])+'</span></p></div>'+(ph(p.id).length?'<img class="cth" alt="" loading="lazy" src="/_blob/'+encodeURIComponent(ph(p.id)[0].id)+'">':'')+'</div>'+strip(p)+'<div class="meta">'+(r&&r.known?'<span class="tag" style="color:var(--h);font-weight:700">Conocida</span>':'')+(REM[p.id]?'<span class="tag" style="color:var(--flor);font-weight:700">Remedios</span>':'')+p.tags.map(t=>'<span class="tag">'+TAGS[t]+'</span>').join('')+(p.risk>1?'<span class="tag r'+p.risk+'">'+RISK[p.risk]+'</span>':'')+'</div></a>'}
+function card(p){const r=recs[p.id];const v=verdict(p);return '<a class="card" href="#p-'+p.id+'">'+(v.lv!=='ok'?'<span class="cflag '+v.lv+'" title="'+VTXT[v.lv]+' para tu situación"></span>':'')+'<div class="chead"><div><h3><span class="dot" style="background:'+p.col+'"></span>'+esc(p.ca)+'</h3><p class="es">'+esc(p.es)+' · <span class="sci">'+esc(p.sci.split(' (')[0])+'</span></p></div>'+(ph(p.id).length?'<img class="cth" alt="" loading="lazy" src="'+phSrc(ph(p.id)[0])+'">':'')+'</div>'+strip(p)+'<div class="meta">'+(r&&r.known?'<span class="tag" style="color:var(--h);font-weight:700">Conocida</span>':'')+(REM[p.id]?'<span class="tag" style="color:var(--flor);font-weight:700">Remedios</span>':'')+p.tags.map(t=>'<span class="tag">'+TAGS[t]+'</span>').join('')+(p.risk>1?'<span class="tag r'+p.risk+'">'+RISK[p.risk]+'</span>':'')+'</div></a>'}
 function renderMeter(){const k=known().length;$('meter').innerHTML=PL.map(p=>'<svg viewBox="0 0 24 24" class="'+(recs[p.id]&&recs[p.id].known?'on':'off')+'"><title>'+esc(p.ca)+'</title><use href="#leaf"/></svg>').join('')+'<span class="mcount">'+k+' de '+PL.length+' conocidas</span>'}
 function renderMonth(){const l=PL.filter(p=>p.harv.includes(NOW));$('month').innerHTML='<h2>Para recoger en '+MESL[NOW-1]+'</h2><p>'+(l.length?l.length+' plantas están en su momento este mes.':'Este mes no hay recolección prevista; buen momento para preparar el herbario.')+'</p><div class="pills">'+l.map(p=>'<a class="pill" href="#p-'+p.id+'"><span class="dot" style="background:'+p.col+'"></span>'+esc(p.ca)+'</a>').join('')+'</div>'}
 function renderList(){
@@ -992,9 +1018,10 @@ function remHTML(r){
 }
 function photoPanel(p){
   const l=ph(p.id);
-  const grid=l.length?'<div class="phgrid">'+l.map(f=>'<figure><img alt="'+esc(KIND[f.kind]||'Foto')+'" loading="lazy" src="/_blob/'+encodeURIComponent(f.id)+'" data-zoom="'+esc(f.id)+'"><figcaption><span>'+esc(KIND[f.kind]||'Foto')+(f.date?' · '+esc(fdate(f.date)):'')+'</span>'+(assets?(phDel===f._d?'<button type="button" data-phdelok="'+esc(f._d)+'">¿Borrar? Sí</button>':'<button type="button" data-phdel="'+esc(f._d)+'">Borrar</button>'):'')+'</figcaption></figure>').join('')+'</div>':'<p class="note">Aún no hay fotos de esta planta.</p>';
-  const up=assets&&fcol?'<div class="phup"><select id="ph-kind" aria-label="Qué muestra la foto">'+Object.entries(KIND).map(([k,v])=>'<option value="'+k+'">'+v+'</option>').join('')+'</select><span class="btn filebtn">Añadir foto<input type="file" accept="image/jpeg,image/png,image/webp,image/*" id="ph-file" aria-label="Añadir foto"></span></div>':'<p class="note">Para subir fotos, abre el cuaderno en claude.ai con tu sesión iniciada.</p>';
-  return '<div class="panel" id="phpanel"><h2 style="font-size:22px">Mis fotos</h2>'+grid+up+'<p class="msg" aria-live="polite">'+esc(phMsg)+'</p></div>';
+  const grid=l.length?'<div class="phgrid">'+l.map(f=>'<figure><img alt="'+esc(KIND[f.kind]||'Foto')+'" loading="lazy" src="'+phSrc(f)+'" data-zoom="'+esc(f.id)+'"><figcaption><span>'+esc(KIND[f.kind]||'Foto')+(f.date?' · '+esc(fdate(f.date)):'')+(f.note?' · '+esc(f.note):'')+(LOCAL&&!f.driveId&&gls(GK.cid)?' · sin copia':'')+'</span>'+(assets||LOCAL?(phDel===f._d?'<button type="button" data-phdelok="'+esc(f._d)+'">¿Borrar? Sí</button>':'<button type="button" data-phdel="'+esc(f._d)+'">Borrar</button>'):'')+'</figcaption></figure>').join('')+'</div>':'<p class="note">Aún no hay fotos de esta planta.</p>';
+  const up=(assets&&fcol)||LOCAL?'<div class="phup"><select id="ph-kind" aria-label="Qué muestra la foto">'+Object.entries(KIND).map(([k,v])=>'<option value="'+k+'">'+v+'</option>').join('')+'</select><input type="text" id="ph-note" maxlength="120" placeholder="Nota (opcional): lugar, fecha…" aria-label="Nota de la foto" style="flex:1 1 180px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--bg);color:var(--ink)"><span class="btn filebtn">Hacer foto<input type="file" accept="image/*" capture="environment" id="ph-cam" aria-label="Hacer foto con la cámara"></span><span class="btn alt filebtn">Elegir de la galería<input type="file" accept="image/jpeg,image/png,image/webp,image/*" id="ph-file" aria-label="Elegir foto de la galería"></span></div>':'<p class="note">Para subir fotos, abre el cuaderno en claude.ai con tu sesión iniciada.</p>';
+  const pend=LOCAL&&gls(GK.cid)?'<p><button class="btn alt" type="button" id="phpend" hidden data-drvsync="1"></button></p>':'';
+  return '<div class="panel" id="phpanel"><h2 style="font-size:22px">Mis fotos</h2>'+grid+up+pend+'<p class="msg" aria-live="polite">'+esc(phMsg)+'</p>'+(LOCAL?'<p class="note">Se guardan en este móvil'+(gls(GK.cid)?' y se copian en tu Google Drive.':'. Para no perderlas, activa la copia en «Mi herbario» → Fotos y Google Drive.')+'</p>':'')+'</div>';
 }
 async function shrink(file,max,q){
   const url=URL.createObjectURL(file);
@@ -1004,19 +1031,22 @@ async function shrink(file,max,q){
   finally{URL.revokeObjectURL(url)}
 }
 async function addPhoto(file){
-  const id=curFicha;if(!file||!id||!assets||!fcol)return;
-  const kind=($('ph-kind')||{}).value||'otro';
+  const id=curFicha;if(!file||!id)return;
+  const kind=($('ph-kind')||{}).value||'otro';const note=(($('ph-note')||{}).value||'').trim();
+  if(LOCAL){phMsg='Guardando foto…';renderFicha(P[id]);try{phMsg=await addPhotoLocal(file,id,kind,note)}catch(e){phMsg='No se pudo guardar la foto. ¿Queda espacio en el móvil?'}if(curFicha===id)renderFicha(P[id]);return}
+  if(!assets||!fcol)return;
   phMsg='Subiendo foto…';renderFicha(P[id]);
   try{
     let blob=null;try{blob=await shrink(file,1600,.85)}catch(e){blob=null}
     if(!blob){if(/^image\/(jpeg|png|webp)$/.test(file.type))blob=file;else{phMsg='No se pudo leer esa imagen. Prueba con una foto en JPG o PNG.';renderFicha(P[id]);return}}
     const r=await assets.upload(blob,{type:blob.type||'image/jpeg'});
-    await fcol.add({plant:id,id:r.id,kind,date:today()});
+    await fcol.add(Object.assign({plant:id,id:r.id,kind,date:today()},note?{note}:{}));
     phMsg='Foto guardada.';
   }catch(e){const c=e&&e.code;phMsg=c==='too_large'?'La foto es demasiado grande.':c==='quota_or_state'?'No queda espacio para más fotos. Borra alguna que no uses.':c==='rate_limited'?'Demasiadas subidas seguidas; espera un momento.':'No se pudo subir la foto. Inténtalo de nuevo.'}
   if(curFicha===id)renderFicha(P[id]);
 }
 async function delPhoto(d){
+  if(LOCAL){try{await delPhotoLocal(d);phMsg='Foto borrada.'}catch(e){phMsg='No se pudo borrar la foto.'}phDel='';if(curFicha)renderFicha(P[curFicha]);return}
   const f=fotos.find(x=>x._d===d);if(!f||!assets||!fcol)return;
   try{await fcol.doc(d).delete();try{await assets.delete(f.id)}catch(e){}phMsg='Foto borrada.'}catch(e){phMsg='No se pudo borrar la foto.'}
   phDel='';if(curFicha)renderFicha(P[curFicha]);
@@ -1123,7 +1153,7 @@ function qNext(){const pool=qPool();if(!pool.length){qCur=null;return}const w=po
 function renderQuiz(){
   if(!qCur)qNext();
   const b=$('qbox');if(!qCur){b.innerHTML='<p class="empty">No hay plantas para practicar con este filtro.</p>';}
-  else{const p=qCur.p;const img=qCur.img?'<img class="qimg" alt="Tu foto de la planta" src="/_blob/'+encodeURIComponent(qCur.img)+'">':'';
+  else{const p=qCur.p;const img=qCur.img?'<img class="qimg" alt="Tu foto de la planta" src="'+phSrc(fotos.find(f=>f.id===qCur.img)||{id:qCur.img})+'">':'';
     const clue=img+'<ul>'+qCur.keys.map(k=>'<li>'+esc(k)+'</li>').join('')+'</ul><p class="note">'+(p.flor.length?'Florece en '+p.flor.map(n=>MESL[n-1]).join(', '):'No florece')+' · '+esc(p.hab)+'</p>';
     if(qMode==='quiz'){b.innerHTML='<div class="qcard"><h3>¿Qué planta es?</h3>'+clue+'<div class="qopts">'+qCur.opts.map(o=>'<button type="button" data-qa="'+o.id+'" class="'+(qAns?(o.id===p.id?'ok':o.id===qAns?'ko':''):'')+'"'+(qAns?' disabled':'')+'>'+esc(o.ca)+'<br><small style="color:var(--mute)">'+esc(o.es)+'</small></button>').join('')+'</div>'+
       (qAns?'<div class="qfb"><b>'+(qAns===p.id?'¡Bien! ':'Era ')+esc(p.ca)+' ('+esc(p.es)+').</b><p style="margin:6px 0 0"><b>No la confundas:</b> '+esc(p.conf)+'</p><p style="margin:10px 0 0;display:flex;gap:8px;flex-wrap:wrap"><button class="btn" type="button" id="qnext">Siguiente</button><a class="pill" href="#p-'+p.id+'">Ver ficha</a></p></div>':'')+'</div>'}
@@ -1217,7 +1247,7 @@ $('xbtn').addEventListener('click',async()=>{
   const phm={};
   if($('xp').checked){const ord={hoja:0,flor:1,planta:2,fruto:3,otro:4};
     for(const p of list){const l=ph(p.id).slice().sort((a,b)=>(ord[a.kind]??9)-(ord[b.kind]??9)).slice(0,2);const out=[];
-      for(const f of l){try{const res=await fetch('/_blob/'+encodeURIComponent(f.id));if(!res.ok)continue;const b=await res.blob();const sm=await shrink(b,700,.8);if(!sm)continue;out.push(await new Promise((ok,ko)=>{const fr=new FileReader();fr.onload=()=>ok(fr.result);fr.onerror=ko;fr.readAsDataURL(sm)}))}catch(e){}}
+      for(const f of l){try{const b=await phBlob(f);if(!b)continue;const sm=await shrink(b,700,.8);if(!sm)continue;out.push(await new Promise((ok,ko)=>{const fr=new FileReader();fr.onload=()=>ok(fr.result);fr.onerror=ko;fr.readAsDataURL(sm)}))}catch(e){}}
       if(out.length)phm[p.id]=out}}
   const withL=$('xl').checked;if(withL){for(const p of list)if(hasLam(p.id))await loadLam(p.id)}
   try{await saveFile('Guia de campo plantas medicinales.html',buildGuide(list,$('xg').checked,blanks,$('xr').checked,phm,withL),'text/html');m.textContent='Guía descargada. Ábrela en el navegador y pulsa «Imprimir / Guardar PDF».'}
@@ -1231,11 +1261,12 @@ mf.addEventListener('change',e=>{mSel=+e.target.value;renderList()});
 $('tags').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;tagSel=b.dataset.t;renderList()});
 document.querySelectorAll('input[name=sc]').forEach(i=>i.addEventListener('change',()=>{$('picks').hidden=document.querySelector('input[name=sc]:checked').value!=='pick'}));
 $('v-ficha').addEventListener('click',e=>{
-  const z=e.target.closest('[data-zoom]');if(z){$('lbimg').src='/_blob/'+encodeURIComponent(z.dataset.zoom);$('lb').hidden=false;return}
+  const z=e.target.closest('[data-zoom]');if(z){$('lbimg').src=phSrc(fotos.find(f=>f.id===z.dataset.zoom)||{id:z.dataset.zoom});$('lb').hidden=false;return}
   const d1=e.target.closest('[data-phdel]');if(d1){phDel=d1.dataset.phdel;renderFicha(P[curFicha]);return}
   const d2=e.target.closest('[data-phdelok]');if(d2){delPhoto(d2.dataset.phdelok);return}
+  if(e.target.closest('[data-drvsync]')){drvSync(true).then(()=>{if(curFicha)renderFicha(P[curFicha])});return}
   const b=e.target.closest('[data-tab]');if(!b)return;tab=b.dataset.tab;renderFicha(P[curFicha])});
-$('v-ficha').addEventListener('change',e=>{if(e.target.id==='ph-file'&&e.target.files&&e.target.files[0])addPhoto(e.target.files[0])});
+$('v-ficha').addEventListener('change',e=>{if((e.target.id==='ph-file'||e.target.id==='ph-cam')&&e.target.files&&e.target.files[0]){addPhoto(e.target.files[0]);e.target.value=''}});
 $('lb').addEventListener('click',e=>{if(e.target.id!=='lbimg'){$('lb').hidden=true;$('lbimg').removeAttribute('src')}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('lb').hidden){$('lb').hidden=true}});
 $('v-ficha').addEventListener('change',e=>{if(e.target.id==='f-known'&&e.target.checked&&!$('f-date').value)$('f-date').value=today()});
@@ -1288,6 +1319,169 @@ $('impbtn').addEventListener('click',async()=>{const t=$('impta').value.trim();i
 $('impfile').addEventListener('change',async e=>{const f=e.target.files&&e.target.files[0];if(!f)return;$('impmsg').textContent=await importData(await f.text());e.target.value=''});
 window.addEventListener('hashchange',()=>route(false));
 renderAll();route(false);
+
+/* --- fotos propias fuera de Claude: guardadas en el móvil (IndexedDB) y copia en Google Drive --- */
+const PHDB='cpm-fotos',PHST='fotos';
+let phdb=null;
+function phOpen(){if(phdb)return Promise.resolve(phdb);return new Promise((ok,ko)=>{const r=indexedDB.open(PHDB,1);r.onupgradeneeded=()=>{r.result.createObjectStore(PHST,{keyPath:'id'})};r.onsuccess=()=>{phdb=r.result;ok(phdb)};r.onerror=()=>ko(r.error)})}
+function phTx(mode,fn){return phOpen().then(db=>new Promise((ok,ko)=>{const t=db.transaction(PHST,mode);const st=t.objectStore(PHST);let out;Promise.resolve(fn(st)).then(v=>{out=v});t.oncomplete=()=>ok(out);t.onerror=()=>ko(t.error);t.onabort=()=>ko(t.error)}))}
+const phReq=r=>new Promise((ok,ko)=>{r.onsuccess=()=>ok(r.result);r.onerror=()=>ko(r.error)});
+const phAll=()=>phTx('readonly',st=>phReq(st.getAll()));
+const phPut=rec=>phTx('readwrite',st=>{st.put(rec)});
+const phDelRec=id=>phTx('readwrite',st=>{st.delete(id)});
+const phGet=id=>phTx('readonly',st=>phReq(st.get(id)));
+const phUrls={};
+async function phLoad(){
+  const all=await phAll();
+  for(const r of all){if(!r.deleted&&r.blob&&!phUrls[r.id])phUrls[r.id]=URL.createObjectURL(r.blob)}
+  fotos=all.filter(r=>!r.deleted&&r.blob).map(r=>({_d:r.id,id:r.id,plant:r.plant,kind:r.kind,date:r.date,note:r.note||'',driveId:r.driveId||'',url:phUrls[r.id]}));
+  renderAll();drvStatus();
+}
+async function phBlob(f){if(f.url){const r=await phGet(f.id);return r&&r.blob}const res=await fetch('/_blob/'+encodeURIComponent(f.id));return res.ok?await res.blob():null}
+const phNewId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+async function addPhotoLocal(file,id,kind,note){
+  let blob=null;try{blob=await shrink(file,1600,.85)}catch(e){blob=null}
+  if(!blob){if(/^image\/(jpeg|png|webp)$/.test(file.type))blob=file;else return 'No se pudo leer esa imagen. Prueba con una foto en JPG o PNG.'}
+  try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
+  await phPut({id:phNewId(),plant:id,kind,date:today(),note:note||'',blob,driveId:'',deleted:false});
+  await phLoad();drvAuto();
+  return 'Foto guardada en este móvil.'+(drvOn()?'':' Haz una copia: «Mi herbario» → Fotos y Google Drive.');
+}
+async function delPhotoLocal(id){
+  const r=await phGet(id);if(!r)return;
+  if(phUrls[id]){URL.revokeObjectURL(phUrls[id]);delete phUrls[id]}
+  if(r.driveId){r.deleted=true;r.blob=null;await phPut(r)}else await phDelRec(id);
+  await phLoad();drvAuto();
+}
+
+/* ZIP sin compresión (las fotos JPG ya van comprimidas) */
+const CRCT=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+function crc32(u){let c=0xFFFFFFFF;for(let i=0;i<u.length;i++)c=CRCT[(c^u[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0}
+function zipMake(files){
+  const enc=new TextEncoder(),parts=[],cen=[];let off=0;
+  for(const f of files){const name=enc.encode(f.name),d=f.data,crc=crc32(d);
+    const h=new DataView(new ArrayBuffer(30));h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x0800,true);h.setUint32(14,crc,true);h.setUint32(18,d.length,true);h.setUint32(22,d.length,true);h.setUint16(26,name.length,true);
+    parts.push(new Uint8Array(h.buffer),name,d);
+    const c=new DataView(new ArrayBuffer(46));c.setUint32(0,0x02014b50,true);c.setUint16(4,20,true);c.setUint16(6,20,true);c.setUint16(8,0x0800,true);c.setUint32(16,crc,true);c.setUint32(20,d.length,true);c.setUint32(24,d.length,true);c.setUint16(28,name.length,true);c.setUint32(42,off,true);
+    cen.push(new Uint8Array(c.buffer),name);off+=30+name.length+d.length}
+  const cs=cen.reduce((a,b)=>a+b.length,0);const e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,cs,true);e.setUint32(16,off,true);
+  return new Blob([...parts,...cen,new Uint8Array(e.buffer)],{type:'application/zip'});
+}
+function zipRead(buf){
+  const u=new Uint8Array(buf),v=new DataView(buf),dec=new TextDecoder(),out={};
+  let e=u.length-22;while(e>=0&&v.getUint32(e,true)!==0x06054b50)e--;if(e<0)throw new Error('zip');
+  let p=v.getUint32(e+16,true);const n=v.getUint16(e+10,true);
+  for(let i=0;i<n;i++){const meth=v.getUint16(p+10,true),size=v.getUint32(p+20,true),nl=v.getUint16(p+28,true),xl=v.getUint16(p+30,true),cl=v.getUint16(p+32,true),lo=v.getUint32(p+42,true);
+    const name=dec.decode(u.subarray(p+46,p+46+nl));if(meth!==0)throw new Error('comprimido');
+    const ln=v.getUint16(lo+26,true),lx=v.getUint16(lo+28,true);out[name]=u.slice(lo+30+ln+lx,lo+30+ln+lx+size);p+=46+nl+xl+cl}
+  return out;
+}
+async function phExportZip(){
+  const all=(await phAll()).filter(r=>!r.deleted&&r.blob);if(!all.length)return 'Aún no hay fotos que exportar.';
+  const files=[],meta=[];
+  for(const r of all){const name='fotos/'+r.id+'.jpg';files.push({name,data:new Uint8Array(await r.blob.arrayBuffer())});const pl=P[r.plant];meta.push({id:r.id,plant:r.plant,planta:pl?pl.ca:r.plant,kind:r.kind,date:r.date,note:r.note||'',file:name})}
+  files.unshift({name:'fotos.json',data:new TextEncoder().encode(JSON.stringify({tipo:'cuaderno-plantas-fotos',version:1,fotos:meta},null,1))});
+  await saveFile('Fotos cuaderno plantas '+today()+'.zip',zipMake(files),'application/zip');
+  return 'Copia descargada: '+all.length+' fotos.';
+}
+async function phImportZip(file){
+  let z;try{z=zipRead(await file.arrayBuffer())}catch(e){return 'Ese archivo no es una copia de fotos del cuaderno.'}
+  let meta;try{meta=JSON.parse(new TextDecoder().decode(z['fotos.json']))}catch(e){return 'Falta la lista de fotos (fotos.json) en el ZIP.'}
+  const have=new Set((await phAll()).map(r=>r.id));let n=0;
+  for(const m of meta.fotos||[]){if(have.has(m.id)||!z[m.file]||!P[m.plant])continue;await phPut({id:m.id,plant:m.plant,kind:m.kind||'otro',date:m.date||today(),note:m.note||'',blob:new Blob([z[m.file]],{type:'image/jpeg'}),driveId:'',deleted:false});n++}
+  await phLoad();drvAuto();return n?'Fotos recuperadas: '+n+'.':'No había fotos nuevas en la copia.';
+}
+
+/* Google Drive (permiso drive.file: la app solo ve lo que ella misma crea) */
+const drvOn=()=>gls(GK.on)==='1'&&!!gls(GK.cid);
+let gisP=null,drvBusy=false,drvMsg='';
+function gisLoad(){if(window.google&&google.accounts&&google.accounts.oauth2)return Promise.resolve();if(gisP)return gisP;
+  gisP=new Promise((ok,ko)=>{const s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.async=true;s.onload=()=>ok();s.onerror=()=>{gisP=null;ko(new Error('gis'))};document.head.appendChild(s)});return gisP}
+function tokValid(){try{const t=JSON.parse(gls(GK.tok)||'null');return t&&t.exp>Date.now()+60000?t.at:''}catch(e){return ''}}
+async function getToken(){
+  const t=tokValid();if(t)return t;
+  const cid=gls(GK.cid);if(!cid)throw new Error('nocid');
+  await gisLoad();
+  return new Promise((ok,ko)=>{const tc=google.accounts.oauth2.initTokenClient({client_id:cid,scope:'https://www.googleapis.com/auth/drive.file',
+    callback:r=>{if(r&&r.access_token){gls(GK.tok,JSON.stringify({at:r.access_token,exp:Date.now()+(Number(r.expires_in)||3600)*1000}));ok(r.access_token)}else ko(new Error(r&&r.error||'token'))},
+    error_callback:e=>ko(new Error(e&&e.type||'popup'))});
+    tc.requestAccessToken({prompt:''})});
+}
+async function gfetch(url,opt){
+  const at=await getToken();opt=opt||{};opt.headers=Object.assign({},opt.headers,{Authorization:'Bearer '+at});
+  const r=await fetch(url,opt);if(r.status===401){gls(GK.tok,null);throw new Error('auth')}
+  if(!r.ok&&r.status!==404)throw new Error('http '+r.status);return r;
+}
+const GAPI='https://www.googleapis.com/drive/v3/files';
+async function drvFolder(){
+  let id=gls(GK.fold);
+  if(id){const r=await gfetch(GAPI+'/'+id+'?fields=id,trashed');if(r.ok){const j=await r.json();if(!j.trashed)return id}}
+  const q=encodeURIComponent("name='Cuaderno plantas - fotos' and mimeType='application/vnd.google-apps.folder' and trashed=false");
+  const l=await (await gfetch(GAPI+'?q='+q+'&fields=files(id)')).json();
+  if(l.files&&l.files.length){id=l.files[0].id}
+  else{const c=await (await gfetch(GAPI+'?fields=id',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:'Cuaderno plantas - fotos',mimeType:'application/vnd.google-apps.folder'})})).json();id=c.id}
+  gls(GK.fold,id);return id;
+}
+async function drvUpload(r,folder){
+  const b='cpm'+Math.random().toString(36).slice(2);const pl=P[r.plant];
+  const meta={name:(pl?pl.ca:r.plant)+' - '+(KIND[r.kind]||'Foto')+' - '+r.date+'.jpg',parents:[folder],description:r.note||'',appProperties:{cpm:'1',lid:r.id,plant:r.plant,kind:r.kind,date:r.date}};
+  const body=new Blob(['--'+b+'\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n'+JSON.stringify(meta)+'\r\n--'+b+'\r\nContent-Type: image/jpeg\r\n\r\n',r.blob,'\r\n--'+b+'--'],{type:'multipart/related; boundary='+b});
+  const res=await gfetch('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id',{method:'POST',headers:{'Content-Type':'multipart/related; boundary='+b},body});
+  return (await res.json()).id;
+}
+async function drvList(folder){
+  const out=[];let pt='';
+  do{const q=encodeURIComponent("'"+folder+"' in parents and trashed=false");
+    const j=await (await gfetch(GAPI+'?q='+q+'&pageSize=1000&fields=nextPageToken,files(id,description,appProperties)'+(pt?'&pageToken='+pt:''))).json();
+    out.push(...(j.files||[]));pt=j.nextPageToken||''}while(pt);
+  return out;
+}
+async function drvSync(interactive){
+  if(drvBusy||!gls(GK.cid))return;
+  if(!interactive&&!tokValid())return;
+  if(!navigator.onLine){drvMsg='Sin conexión: se copiará cuando vuelvas a tener internet.';drvStatus();return}
+  drvBusy=true;drvMsg='Sincronizando con Google Drive…';drvStatus();
+  try{
+    const folder=await drvFolder();let up=0,down=0,del=0;
+    const all=await phAll();
+    for(const r of all.filter(x=>x.deleted&&x.driveId)){await gfetch(GAPI+'/'+r.driveId,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({trashed:true})});await phDelRec(r.id);del++}
+    for(const r of all.filter(x=>!x.deleted&&!x.driveId&&x.blob)){r.driveId=await drvUpload(r,folder);await phPut(r);up++}
+    const remote=await drvList(folder);const byLid={};for(const f of remote){const a=f.appProperties||{};if(a.lid)byLid[a.lid]=f}
+    const local=await phAll();const have=new Set(local.map(r=>r.id));
+    for(const f of remote){const a=f.appProperties||{};if(!a.lid||have.has(a.lid)||!P[a.plant])continue;
+      const blob=await (await gfetch(GAPI+'/'+f.id+'?alt=media')).blob();
+      await phPut({id:a.lid,plant:a.plant,kind:a.kind||'otro',date:a.date||today(),note:f.description||'',blob,driveId:f.id,deleted:false});down++}
+    const synced=local.filter(r=>!r.deleted&&r.driveId);
+    if(remote.length||synced.length<=2){for(const r of synced){if(!byLid[r.id]){if(phUrls[r.id]){URL.revokeObjectURL(phUrls[r.id]);delete phUrls[r.id]}await phDelRec(r.id)}}}
+    gls(GK.on,'1');gls(GK.last,new Date().toISOString());
+    drvMsg='Copia al día'+(up||down||del?' ('+[up?up+' subidas':'',down?down+' descargadas':'',del?del+' borradas':''].filter(Boolean).join(', ')+')':'')+'.';
+  }catch(e){const m=String(e&&e.message||e);
+    drvMsg=m==='nocid'?'Falta el ID de cliente de Google (más abajo).':/popup|popup_closed|popup_failed/.test(m)?'Se cerró la ventana de Google. Pulsa otra vez «Sincronizar».':m==='auth'?'La sesión de Google ha caducado. Pulsa «Sincronizar».':/access_denied/.test(m)?'No diste permiso a la app en Google.':/gis/.test(m)?'No se pudo cargar el inicio de sesión de Google. ¿Hay conexión?':'No se pudo sincronizar ('+m+'). Inténtalo de nuevo.'}
+  drvBusy=false;await phLoad();
+}
+function drvAuto(){if(drvOn()&&tokValid())drvSync(false);else drvStatus()}
+async function drvPending(){try{const a=await phAll();return a.filter(r=>(!r.deleted&&!r.driveId)||(r.deleted&&r.driveId)).length}catch(e){return 0}}
+async function drvStatus(){
+  const el=$('drvstat');const pend=await drvPending();const n=fotos.length;
+  const last=gls(GK.last);
+  const st=!gls(GK.cid)?'Copia en Google Drive: sin configurar.':!drvOn()?'Copia en Google Drive: sin conectar.':'Copia en Google Drive: conectada'+(last?' · última vez '+(d=>fdate(d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'))+' '+d.toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'}))(new Date(last)):'')+'.';
+  const sb=$('drvsync');if(sb)sb.textContent=drvOn()?'Sincronizar ahora':'Conectar y sincronizar';
+  const txt=n+(n===1?' foto':' fotos')+' en este móvil'+(pend?' · '+pend+' pendientes de copiar':'')+'. '+st;
+  if(el)el.textContent=txt;const m=$('drvmsg');if(m)m.textContent=drvMsg;
+  const cid=$('drvcid');if(cid&&!cid.value)cid.value=gls(GK.cid);
+  const pb=$('phpend');if(pb){pb.hidden=!(pend&&gls(GK.cid));pb.textContent='Copiar '+pend+' foto'+(pend===1?'':'s')+' a Google Drive'}
+}
+function drvInit(){
+  const pan=$('drvpanel');if(!pan)return;pan.hidden=false;
+  $('drvsave').addEventListener('click',()=>{const v=$('drvcid').value.trim();if(!/\.apps\.googleusercontent\.com$/.test(v)){drvMsg='Ese no parece un ID de cliente: debe acabar en .apps.googleusercontent.com';drvStatus();return}if(v!==gls(GK.cid)){gls(GK.tok,null);gls(GK.fold,null)}gls(GK.cid,v);drvMsg='ID guardado. Ahora pulsa «Conectar y sincronizar».';drvStatus()});
+  $('drvsync').addEventListener('click',()=>drvSync(true));
+  $('drvoff').addEventListener('click',()=>{gls(GK.on,null);gls(GK.tok,null);drvMsg='Desconectado. Tus fotos siguen en el móvil y en Drive.';drvStatus()});
+  $('phzip').addEventListener('click',async()=>{$('drvmsg').textContent='Preparando la copia…';drvMsg=await phExportZip();drvStatus()});
+  $('phzipin').addEventListener('change',async e=>{const f=e.target.files&&e.target.files[0];if(!f)return;drvMsg='Leyendo la copia…';drvStatus();drvMsg=await phImportZip(f);e.target.value='';drvStatus()});
+  addEventListener('online',()=>drvAuto());
+  setInterval(()=>drvAuto(),5*60*1000);
+}
+if(LOCAL){phLoad().then(()=>drvAuto()).catch(()=>{});drvInit()}
 
 /* --- capacidades: cuenta, descargas y fotos --- */
 (async()=>{
