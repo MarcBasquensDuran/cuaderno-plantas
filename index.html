@@ -530,6 +530,13 @@ main{padding:22px 0 60px}
 .rcp .tip{background:var(--sage);border-radius:8px;padding:8px 12px;margin:6px 0}
 .dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 16px;margin:4px 0 10px}
 .dl dt{font-weight:700}.dl dd{margin:0}
+.hcal{width:100%;border-collapse:collapse;font-size:13px;margin:4px 0 12px;table-layout:fixed}
+.hcal th,.hcal td{border:1px solid var(--line);padding:3px 0;text-align:center}
+.hcal th:first-child,.hcal td:first-child{width:28%;text-align:left;padding-left:6px;font-weight:600}
+.hcal td.on{background:var(--h);opacity:.85}.hcal td.on.s{background:#b98a3e}.hcal td.on.t{background:#6f8f3e}.hcal td.on.c{background:#c0562f}
+.hcal th.now{text-decoration:underline}
+.hleg{display:flex;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin:-6px 0 12px}.hleg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.hwarn{border-left:4px solid #b3261e;padding:8px 12px;background:rgba(179,38,30,.08);border-radius:8px}
 @media(max-width:600px){.dl{grid-template-columns:minmax(0,1fr)}.dl dd{margin-bottom:6px}}
 .od{border-left:4px solid var(--dang);background:var(--sage);padding:12px 16px;border-radius:0 10px 10px 0;margin:10px 0}
 .od ol{margin:6px 0;padding-left:22px}
@@ -570,7 +577,7 @@ main{padding:22px 0 60px}
 try{const O=window.__OFFLINE;if(O&&O.stamp&&localStorage.getItem('cpm-offline-seed')!==O.stamp){if(O.recs)localStorage.setItem('cpm-recs-v1',JSON.stringify(O.recs));if(O.perfil)localStorage.setItem('cpm-perfil-v1',JSON.stringify(O.perfil));if(O.desp)localStorage.setItem('cpm-despensa-v1',JSON.stringify(O.desp));if(O.quiz)localStorage.setItem('cpm-quiz-v1',JSON.stringify(O.quiz));localStorage.setItem('cpm-offline-seed',O.stamp)}}catch(e){}
 const MES=['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
 const MESL=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
-const TAGS={dig:'Digestiva',resp:'Respiratoria',rel:'Relajante',piel:'Piel y heridas',diu:'Diurética',cor:'Corazón y circulación',coc:'Cocina'};
+const TAGS={dig:'Digestiva',resp:'Respiratoria',rel:'Relajante',piel:'Piel y heridas',diu:'Diurética',cor:'Corazón y circulación',coc:'Cocina',huerto:'Huerto'};
 const RISK={1:'Uso común',2:'Con precauciones',3:'Precaución alta'};
 const R=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i);
 const PL=[
@@ -965,6 +972,19 @@ function renderHerb(){
   pk.innerHTML=PL.map(p=>'<label class="opt"><input type="checkbox" value="'+p.id+'"'+(sel.has(p.id)?' checked':'')+'> '+esc(p.ca)+'</label>').join('');
 }
 function sec(t,b){return '<h3>'+t+'</h3>'+b}
+function huertoHTML(p){
+  const h=p.huerto;if(!h)return '';
+  const rows=[['semillero','Semillero','s'],['siembra','Siembra directa','s'],['trasplante','Plantar / trasplantar','t'],['cosecha','Cosecha','c']].filter(r=>L(h[r[0]]).length);
+  const cal='<table class="hcal"><thead><tr><th></th>'+MES.map((m,i)=>'<th class="'+(i+1===NOW?'now':'')+'">'+m.slice(0,1)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(([k,t,c])=>'<tr><td>'+t+'</td>'+MES.map((m,i)=>'<td class="'+(L(h[k]).includes(i+1)?'on '+c:'')+'" title="'+t+': '+MESL[i]+'"></td>').join('')+'</tr>').join('')+'</tbody></table><p class="hleg">Calendario para el litoral y prelitoral de Cataluña. En el interior y la montaña, retrasa siembras y plantaciones 3–6 semanas.</p>';
+  const dl=[['Sol',h.sol],['Suelo',h.suelo],['Riego',h.riego],['Distancias',h.marco],['Necesita',h.necesita]].filter(x=>x[1]).map(([k,v])=>'<dt>'+k+'</dt><dd>'+esc(v)+'</dd>').join('');
+  return sec('Calendario',cal)+sec('Dónde y cómo','<dl class="dl">'+dl+'</dl>')+
+    (L(h.pasos).length?sec('Paso a paso','<ol>'+L(h.pasos).map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol>'):'')+
+    sec('Vecinos en el huerto','<p><b>Le van bien:</b> '+esc(h.asociar||'—')+'</p><p><b>Mejor lejos:</b> '+esc(h.noasociar||'—')+'</p>'+(h.rotacion?'<p><b>Rotación:</b> '+esc(h.rotacion)+'</p>':''))+
+    (L(h.plagas).length?sec('Plagas y problemas','<ul>'+L(h.plagas).map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>'):'')+
+    sec('Cosecha y conservación','<p>'+esc(h.cosechar||'')+'</p>'+(h.conservar?'<p><b>Conservar:</b> '+esc(h.conservar)+'</p>':''))+
+    (h.variedades?sec('Variedades','<p>'+esc(h.variedades)+'</p>'):'')+
+    (h.toxico?'<h3>Atención</h3><p class="hwarn">'+esc(h.toxico)+'</p>':'');
+}
 function renderFicha(p){
   const r=recs[p.id]||{};
   const panes={
@@ -973,12 +993,13 @@ function renderFicha(p){
     cult:sec('En casa','<p>'+esc(p.cult)+'</p>'),
     cul:sec('Conocimiento y cultura','<p>'+esc(p.cul)+'</p>')+sec('Familia','<p>'+esc(p.fam)+'</p>'),
     rem:REM[p.id]?remHTML(REM[p.id]):'',
-    lam:hasLam(p.id)?lamHTML(p):''
+    lam:hasLam(p.id)?lamHTML(p):'',
+    hue:huertoHTML(p)
   };
-  const T=[['id','Identificar'],['rec','Recolectar y preparar'],['cult','Cultivar'],['cul','Cultura']];
+  const T=p.huerto?[['id','Identificar'],['hue','Huerto'],['rec','Cosechar y cocinar'],['cul','Cultura']]:[['id','Identificar'],['rec','Recolectar y preparar'],['cult','Cultivar'],['cul','Cultura']];
   if(REM[p.id])T.splice(2,0,['rem','Remedios']);
   if(hasLam(p.id))T.splice(1,0,['lam','Láminas']);
-  if(!panes[tab])tab='id';
+  if(!panes[tab]||!T.some(t=>t[0]===tab))tab='id';
   const sq=encodeURIComponent(p.sci.split(/[,(]/)[0].trim());
   $('v-ficha').innerHTML='<a class="back" href="#plantas">← Todas las plantas</a><div class="fhead"><div><h2>'+esc(p.ca)+'</h2><p class="es">'+esc(p.es)+'</p><p class="sci">'+esc(p.sci)+' · '+esc(p.fam)+'</p></div><span class="swatch" style="background:'+p.col+'" title="Color de la flor"></span></div>'+
   '<div class="fbody"><div>'+strip(p)+banner(p)+'<div class="prec'+(p.risk===3?' r3':'')+'"><b>'+RISK[p.risk]+'</b>'+esc(p.prec)+'</div><div class="tabs" role="tablist">'+T.map(([k,v])=>'<button type="button" role="tab" data-tab="'+k+'" aria-selected="'+(tab===k)+'">'+v+'</button>').join('')+'</div><div class="pane" role="tabpanel">'+panes[tab]+'</div></div>'+
