@@ -47,6 +47,32 @@ nav{display:flex;gap:4px;margin-top:16px;overflow-x:auto}
 nav a{flex:none;color:var(--leafi);text-decoration:none;padding:12px 16px;border-radius:10px 10px 0 0;font-weight:500}
 nav a.cur{background:var(--bg);color:var(--ink)}
 </style>
+<style>
+.sosbtn{position:fixed;right:14px;bottom:14px;z-index:50;display:flex;align-items:center;gap:6px;background:#b3261e;color:#fff;text-decoration:none;font:700 16px/1 system-ui,sans-serif;padding:14px 16px;border-radius:999px;box-shadow:0 3px 10px #0005;border:2px solid #fff}
+.sosbtn:focus-visible{outline:3px solid #ffd54a;outline-offset:2px}
+body.sos-on .sosbtn{display:none}
+body.sos-on header .meter,body.sos-on header .sub{display:none}
+main.wrap{padding-bottom:90px}
+#v-emergencia{max-width:760px;margin:0 auto}
+.sos-top{background:#b3261e;color:#fff;border-radius:14px;padding:16px 18px;margin-bottom:16px}
+.sos-top h2{color:#fff;font-size:26px;margin:0 0 4px}
+.sos-top p{margin:0;color:#fff}
+.sos-calls{display:grid;gap:10px;margin:14px 0 4px}
+.sos-call{display:block;text-align:center;text-decoration:none;font:700 20px/1.2 system-ui,sans-serif;padding:16px;border-radius:12px;background:#fff;color:#b3261e;border:2px solid #fff}
+.sos-call small{display:block;font-weight:500;font-size:14px;margin-top:4px;color:#5a1a14}
+.sos-call.alt{background:transparent;color:#fff}
+.sos-call.alt small{color:#fde}
+.sos-box{border:2px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:14px;background:var(--bg)}
+.sos-box h3{font-size:19px;margin:0 0 8px}
+.sos-box ol,.sos-box ul{margin:0;padding-left:22px}
+.sos-box li{margin:6px 0}
+.sos-red{border-color:var(--dang)}
+.sos-red h3{color:var(--dang)}
+.sos-plant{border-color:var(--dang);background:var(--sage)}
+.sos-src{font-size:13px;color:var(--mute)}
+.sos-link{display:inline-block;margin-top:10px;font-weight:700;color:var(--dang)}
+</style>
+<a class="sosbtn" href="#emergencia" aria-label="Emergencia: alguien se ha comido o tocado una planta">⚠ Emergencia</a>
 <header>
   <div class="wrap">
     <h1>Cuaderno de plantas medicinales</h1>
@@ -566,6 +592,7 @@ main{padding:22px 0 60px}
     </div>
   </div>
 </section>
+<section class="view" id="v-emergencia" aria-live="polite"></section>
 </main>
 
 <div class="lb" id="lb" hidden><img id="lbimg" alt="Foto ampliada"><button type="button" id="lbx" aria-label="Cerrar">✕</button></div>
@@ -1002,9 +1029,28 @@ function renderFicha(p){
   if(!panes[tab]||!T.some(t=>t[0]===tab))tab='id';
   const sq=encodeURIComponent(p.sci.split(/[,(]/)[0].trim());
   $('v-ficha').innerHTML='<a class="back" href="#plantas">← Todas las plantas</a><div class="fhead"><div><h2>'+esc(p.ca)+'</h2><p class="es">'+esc(p.es)+'</p><p class="sci">'+esc(p.sci)+' · '+esc(p.fam)+'</p></div><span class="swatch" style="background:'+p.col+'" title="Color de la flor"></span></div>'+
-  '<div class="fbody"><div>'+strip(p)+banner(p)+'<div class="prec'+(p.risk===3?' r3':'')+'"><b>'+RISK[p.risk]+'</b>'+esc(p.prec)+'</div><div class="tabs" role="tablist">'+T.map(([k,v])=>'<button type="button" role="tab" data-tab="'+k+'" aria-selected="'+(tab===k)+'">'+v+'</button>').join('')+'</div><div class="pane" role="tabpanel">'+panes[tab]+'</div></div>'+
+  '<div class="fbody"><div>'+strip(p)+banner(p)+'<div class="prec'+(p.risk===3?' r3':'')+'"><b>'+RISK[p.risk]+'</b>'+esc(p.prec)+((p.risk>=2||/112/.test((p.huerto&&p.huerto.toxico)||''))?' <a class="sos-link" href="#emergencia-'+esc(p.id)+'">¿Alguien se la ha comido? Qué hacer</a>':'')+'</div><div class="tabs" role="tablist">'+T.map(([k,v])=>'<button type="button" role="tab" data-tab="'+k+'" aria-selected="'+(tab===k)+'">'+v+'</button>').join('')+'</div><div class="pane" role="tabpanel">'+panes[tab]+'</div></div>'+
   '<div class="side"><div class="panel"><h2 style="font-size:22px">Mi herbario</h2><form id="rf"><label class="opt" style="margin:0;color:var(--ink);font-size:16px"><input type="checkbox" id="f-known"'+(r.known?' checked':'')+'> La he conocido</label><label for="f-date">Fecha</label><input type="date" id="f-date" value="'+esc(r.date||'')+'"><label for="f-place">Lugar</label><input type="text" id="f-place" placeholder="Ej.: Montsant, camino de la ermita" value="'+esc(r.place||'')+'"><label for="f-notes">Notas</label><textarea id="f-notes" rows="3">'+esc(r.notes||'')+'</textarea><p><button class="btn" type="submit">Guardar</button></p><p class="msg" id="fmsg" aria-live="polite"></p></form></div>'+
   photoPanel(p)+'<div class="panel"><h2 style="font-size:22px">Ver más</h2><p><a class="pill" href="#despensa" data-dpre="'+p.id+'">Añadir a mi despensa</a></p><div class="links"><a class="pill" href="https://www.google.com/search?tbm=isch&q='+sq+'" target="_blank" rel="noopener">Fotos para identificarla</a><a class="pill" href="https://es.wikipedia.org/w/index.php?search='+sq+'" target="_blank" rel="noopener">Wikipedia</a></div></div></div></div>';
+}
+
+/* --- emergencia: funciona sin conexión (todo está en esta página) --- */
+function renderSOS(id){
+  const p=id&&P[id];
+  const tox=p?((p.huerto&&p.huerto.toxico)||''):'';
+  const plant=p?'<div class="sos-box sos-plant"><h3>Planta: '+esc(p.ca)+' · '+esc(p.es)+'</h3><p><i>'+esc(p.sci)+'</i> · '+esc(p.fam)+'</p>'+(tox?'<p><b>Peligro:</b> '+esc(tox)+'</p>':'')+'<p><b>Precauciones de su ficha:</b> '+esc(p.prec)+'</p><p>Dilo así por teléfono: nombre común y científico, qué parte (hoja, raíz, baya, semilla…) y cuánto.</p><a class="sos-link" href="#p-'+esc(p.id)+'">Ver su ficha</a></div>':'';
+  $('v-emergencia').innerHTML=
+  '<div class="sos-top"><h2>Emergencia por plantas</h2><p>Alguien se ha comido una planta, o le ha tocado la piel o los ojos.</p>'+
+  '<div class="sos-calls"><a class="sos-call" href="tel:112">Llamar al 112<small>Si hay alguna señal de alarma (abajo)</small></a>'+
+  '<a class="sos-call alt" href="tel:+34915620420">Información Toxicológica<br>91 562 04 20<small>24 horas. Aunque no haya síntomas</small></a></div></div>'+
+  plant+
+  '<div class="sos-box sos-red"><h3>Llama al 112 ahora si…</h3><ul><li>No respira o no respira con normalidad: llama al 112 y empieza la reanimación (RCP); te guiarán por teléfono.</li><li>No responde, está muy adormilado o se ha desmayado.</li><li>Tiene convulsiones.</li><li>Le cuesta respirar o se le hinchan los labios, la lengua o la cara.</li><li>Tiene el pulso muy rápido, muy lento o irregular, o dolor en el pecho.</li><li>Está confuso, ve cosas que no existen o tiene las pupilas muy dilatadas.</li><li>Vomita o tiene diarrea sin parar.</li><li>Babea, no puede tragar o se le hincha la boca o la garganta.</li><li>Ha comido una planta muy tóxica (adelfa, dedalera, cicuta, estramonio, ricino, tejo, acónito…) o lo ha hecho a propósito, aunque aún esté bien.</li></ul></div>'+
+  '<div class="sos-box"><h3>Si no hay señales de alarma</h3><p>Llama igualmente al Servicio de Información Toxicológica (91 562 04 20). <b>Que no haya síntomas no quiere decir que no sea tóxica:</b> algunas intoxicaciones tardan horas en dar la cara. Si no consigues hablar con ellos, llama al 112 o ve a urgencias.</p></div>'+
+  '<div class="sos-box"><h3>Qué hacer mientras tanto</h3><ol><li>Si está despierto, saca los restos de planta que veas en la boca con los dedos o una gasa, y que se enjuague y escupa.</li><li><b>No provoques el vómito</b> ni des leche, aceite ni remedios caseros, salvo que te lo indiquen por teléfono.</li><li>Si está inconsciente pero respira, ponlo de lado (posición lateral de seguridad) y no le des nada por la boca.</li><li>Guarda la planta o un trozo, o haz fotos de hojas, flores y frutos; guarda también lo que haya vomitado. Llévalo al centro sanitario.</li><li>Apunta la hora a la que pasó.</li></ol></div>'+
+  '<div class="sos-box"><h3>Si ha sido en la piel o en los ojos</h3><ul><li>Piel: lava con agua abundante y jabón. Ojos: quita las lentillas y lava con agua tibia abundante durante 15 minutos, con los párpados bien abiertos y sin frotar.</li><li>Quítale la ropa manchada.</li><li>Savia que quema con el sol (higuera, chirivía, apio, ruda): lava y tapa la zona del sol unos días.</li><li>Picor o ardor que va a más o ampollas: consulta a tu médico. Si el ojo sigue rojo o doloroso después del lavado, o ve borroso: ve a urgencias.</li></ul></div>'+
+  '<div class="sos-box"><h3>Qué te preguntarán por teléfono</h3><ul><li>Edad y peso aproximado.</li><li>Qué planta (nombre o foto) y qué parte.</li><li>Cuánto ha tomado y cuándo.</li><li>Qué síntomas tiene.</li><li>Si tiene alguna enfermedad o toma medicamentos.</li></ul></div>'+
+  '<div class="sos-box"><h3>Casos especiales</h3><ul><li><b>Alergia grave</b> (labios o cara hinchados, ahogo, mareo): si tiene autoinyector de adrenalina, pónselo ya en la cara externa del muslo (vale sobre la ropa) y llama al 112. Que esté tumbado con las piernas en alto, o sentado si le cuesta respirar. Si no mejora en 5–15 minutos y tiene otro autoinyector, pon el segundo.</li><li><b>Niños:</b> no esperes a que aparezcan síntomas; llama ya.</li><li><b>Perros y gatos:</b> llama a tu veterinario o a una clínica veterinaria de urgencias. Hay plantas que a ellos les afectan mucho más (ajo, cebolla, adelfa, lirios en gatos…). No le provoques el vómito por tu cuenta: solo si el veterinario te lo indica. El 91 562 04 20 atiende intoxicaciones de personas.</li></ul></div>'+
+  '<p class="sos-src">Basado en las recomendaciones del Servicio de Información Toxicológica (Instituto Nacional de Toxicología y Ciencias Forenses). Esta pantalla no sustituye el consejo que te den por teléfono.</p>';
 }
 const L=a=>Array.isArray(a)?a:[];
 /* --- láminas ilustradas (ilus/<id>.js, se cargan al abrirlas) --- */
@@ -1231,8 +1277,10 @@ let curFicha='',nextTab='';
 function route(keep){
   const h=location.hash.slice(1)||'plantas';
   const isP=h.startsWith('p-')&&P[h.slice(2)];
-  const v=isP?'ficha':(['plantas','problemas','identificar','aprender','remedios','despensa','calendario','herbario','guia'].includes(h)?h:'plantas');
+  const isS=h==='emergencia'||h.startsWith('emergencia-');
+  const v=isP?'ficha':isS?'emergencia':(['plantas','problemas','identificar','aprender','remedios','despensa','calendario','herbario','guia'].includes(h)?h:'plantas');
   document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
+  document.body.classList.toggle('sos-on',isS);if(isS){renderSOS(h.slice(11));if(!keep)window.scrollTo(0,0)}
   document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('cur',a.dataset.v===v||(isP&&a.dataset.v==='plantas')));
   if(isP){const id=h.slice(2);if(id!==curFicha){tab=nextTab||'id';nextTab='';curFicha=id;if(!keep)window.scrollTo(0,0)}if(!(keep&&document.activeElement&&document.activeElement.closest&&document.activeElement.closest('#rf')))renderFicha(P[id])}else curFicha='';
 }
