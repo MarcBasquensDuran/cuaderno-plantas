@@ -1,8 +1,8 @@
 /* Cuaderno de plantas medicinales: funciona sin conexión.
    Lo básico se guarda al instalar; las láminas, la primera vez que se abren.
    Siempre muestra lo guardado y lo actualiza en segundo plano. */
-const CACHE = 'cuaderno-plantas-v3';
-const CORE = ['./', 'index.html', 'packs.js', 'ilus/index.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
+const CACHE = 'cuaderno-plantas-v4';
+const CORE = ['./', 'index.html', 'packs.js', 'confus.js', 'ilus/index.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
 });

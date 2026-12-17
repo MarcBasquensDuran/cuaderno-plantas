@@ -82,6 +82,7 @@ main.wrap{padding-bottom:90px}
       <a href="#plantas" data-v="plantas">Plantas</a>
       <a href="#problemas" data-v="problemas">Por problema</a>
       <a href="#identificar" data-v="identificar">¿Qué planta es?</a>
+      <a href="#peligrosas" data-v="peligrosas">Peligrosas</a>
       <a href="#aprender" data-v="aprender">Aprender</a>
       <a href="#remedios" data-v="remedios">Remedios</a>
       <a href="#despensa" data-v="despensa">Despensa</a>
@@ -183,6 +184,14 @@ main{padding:22px 0 60px}
 @media(max-width:820px){.key{grid-template-columns:minmax(0,1fr)}}
 .qq{border-top:1px solid var(--line);padding:12px 0}
 .qq h3{font-size:19px;margin-bottom:8px}
+.pill.pdang{border-color:var(--dang);color:var(--dang);font-weight:600}
+.pel-h{border-left:6px solid var(--dang);padding-left:12px;margin:8px 0 14px}
+.pel-h h2{margin:0}.pel-h .sci{font-style:italic;color:var(--mute);margin:2px 0}
+.nivel{display:inline-block;padding:2px 10px;border-radius:999px;font-weight:700;font-size:14px;color:#fff;background:#b3261e}
+.nivel.n2{background:#c2410c}.nivel.n1{background:#8a5a00}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.pcard{display:block;border:1px solid var(--line);border-left:5px solid var(--dang);border-radius:12px;padding:10px 12px;text-decoration:none;color:var(--ink);background:var(--bg)}
+.pcard b{display:block;font-size:17px}.pcard i{color:var(--mute);font-size:14px}.pcard span{display:block;font-size:14px;margin-top:4px;color:var(--mute)}
 .qq .pills{gap:6px}
 .qq .pill{min-height:40px;padding:6px 12px;font-size:15px}
 .cand{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:8px 0}
@@ -593,10 +602,13 @@ main{padding:22px 0 60px}
   </div>
 </section>
 <section class="view" id="v-emergencia" aria-live="polite"></section>
+<section class="view" id="v-peligrosas"></section>
+<section class="view" id="v-peligro"></section>
 </main>
 
 <div class="lb" id="lb" hidden><img id="lbimg" alt="Foto ampliada"><button type="button" id="lbx" aria-label="Cerrar">✕</button></div>
 <script src="packs.js"></script>
+<script src="confus.js"></script>
 <script src="ilus/index.js"></script>
 <script>
 {
@@ -1015,7 +1027,7 @@ function huertoHTML(p){
 function renderFicha(p){
   const r=recs[p.id]||{};
   const panes={
-    id:sec('Rasgos clave','<ul>'+p.keys.map(k=>'<li>'+esc(k)+'</li>').join('')+'</ul>')+sec('Dónde vive','<p>'+esc(p.hab)+'</p>')+sec('Con qué se puede confundir','<p>'+esc(p.conf)+'</p>')+sec('Floración','<p>'+(p.flor.length?p.flor.map(n=>MESL[n-1]).join(', '):((p.tr&&p.tr.porte||[]).includes('sinflor')?'No florece: se reproduce por esporas':'En nuestro clima casi nunca florece'))+'.</p>'),
+    id:sec('Rasgos clave','<ul>'+p.keys.map(k=>'<li>'+esc(k)+'</li>').join('')+'</ul>')+sec('Dónde vive','<p>'+esc(p.hab)+'</p>')+sec('Con qué se puede confundir','<p>'+esc(p.conf)+'</p>')+confHTML(p)+sec('Floración','<p>'+(p.flor.length?p.flor.map(n=>MESL[n-1]).join(', '):((p.tr&&p.tr.porte||[]).includes('sinflor')?'No florece: se reproduce por esporas':'En nuestro clima casi nunca florece'))+'.</p>'),
     rec:sec('Parte que se usa','<p>'+esc(p.parts)+'. Época de recolección: '+p.harv.map(n=>MESL[n-1]).join(', ')+'.</p>')+sec('Cómo recolectar','<p>'+esc(p.rec)+'</p>')+sec('Cómo preparar','<p>'+esc(p.prep)+'</p>')+sec('Usos tradicionales','<p>'+esc(p.uses)+'</p>'),
     cult:sec('En casa','<p>'+esc(p.cult)+'</p>'),
     cul:sec('Conocimiento y cultura','<p>'+esc(p.cul)+'</p>')+sec('Familia','<p>'+esc(p.fam)+'</p>'),
@@ -1050,8 +1062,38 @@ function renderSOS(id){
   '<div class="sos-box"><h3>Si ha sido en la piel o en los ojos</h3><ul><li>Piel: lava con agua abundante y jabón. Ojos: quita las lentillas y lava con agua tibia abundante durante 15 minutos, con los párpados bien abiertos y sin frotar.</li><li>Quítale la ropa manchada.</li><li>Savia que quema con el sol (higuera, chirivía, apio, ruda): lava y tapa la zona del sol unos días.</li><li>Picor o ardor que va a más o ampollas: consulta a tu médico. Si el ojo sigue rojo o doloroso después del lavado, o ve borroso: ve a urgencias.</li></ul></div>'+
   '<div class="sos-box"><h3>Qué te preguntarán por teléfono</h3><ul><li>Edad y peso aproximado.</li><li>Qué planta (nombre o foto) y qué parte.</li><li>Cuánto ha tomado y cuándo.</li><li>Qué síntomas tiene.</li><li>Si tiene alguna enfermedad o toma medicamentos.</li></ul></div>'+
   '<div class="sos-box"><h3>Casos especiales</h3><ul><li><b>Alergia grave</b> (labios o cara hinchados, ahogo, mareo): si tiene autoinyector de adrenalina, pónselo ya en la cara externa del muslo (vale sobre la ropa) y llama al 112. Que esté tumbado con las piernas en alto, o sentado si le cuesta respirar. Si no mejora en 5–15 minutos y tiene otro autoinyector, pon el segundo.</li><li><b>Niños:</b> no esperes a que aparezcan síntomas; llama ya.</li><li><b>Perros y gatos:</b> llama a tu veterinario o a una clínica veterinaria de urgencias. Hay plantas que a ellos les afectan mucho más (ajo, cebolla, adelfa, lirios en gatos…). No le provoques el vómito por tu cuenta: solo si el veterinario te lo indica. El 91 562 04 20 atiende intoxicaciones de personas.</li></ul></div>'+
-  '<p class="sos-src">Basado en las recomendaciones del Servicio de Información Toxicológica (Instituto Nacional de Toxicología y Ciencias Forenses). Esta pantalla no sustituye el consejo que te den por teléfono.</p>';
+  '<p><a class="sos-link" href="#peligrosas">Ver las plantas peligrosas que se confunden</a></p><p class="sos-src">Basado en las recomendaciones del Servicio de Información Toxicológica (Instituto Nacional de Toxicología y Ciencias Forenses). Esta pantalla no sustituye el consejo que te den por teléfono.</p>';
 }
+
+/* --- confusiones en las dos direcciones --- */
+const PELI=Array.isArray(window.PELIGRO)?window.PELIGRO:[];
+const PELK=Object.fromEntries(PELI.map(d=>[d.k,d]));
+const NIV={3:'Puede matar',2:'Intoxicación grave',1:'Tóxica o irritante'};
+const rxEsc=x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+let CONF=null;
+function buildConf(){
+  CONF={};const add=(a,t,b)=>{(CONF[a]=CONF[a]||{d:new Set(),f:new Set()})[t].add(b)};
+  const prx=PELI.map(d=>[d.k,new RegExp(d.rx,'i')]);
+  const nrx=PL.map(p=>{const sci=p.sci.split(/[(,]/)[0].trim().split(/\s+/).slice(0,2).join(' ');const ns=[p.es].filter(n=>n&&n.length>=4).map(n=>n.split(/\s*\(/)[0]);if(sci.split(' ').length===2)ns.push(sci);return [p.id,new RegExp('(^|[^\\wáéíóúñ])('+ns.map(rxEsc).join('|')+')(?![\\wáéíóúñ])','i')]});
+  const EXC=new Set(['fenigrec|cacauet','gingebre|pi','regalessia|ruda']);
+  for(const p of PL){const t1=[p.conf,(p.huerto&&p.huerto.toxico)||''].join(' ');
+    for(const [k,r] of prx)if(r.test(t1)){add(p.id,'d',k);add('#'+k,'f',p.id)}
+    for(const [id,r] of nrx)if(id!==p.id&&!EXC.has(p.id+'|'+id)&&r.test(p.conf||'')){add(p.id,'f',id);add(id,'f',p.id)}}
+}
+window.confDump=()=>{if(!CONF)buildConf();const o={};for(const k in CONF)o[k]={d:[...CONF[k].d],f:[...CONF[k].f]};return o};
+function confHTML(p){if(!CONF)buildConf();const c=CONF[p.id];if(!c)return '';
+  const d=[...c.d].map(k=>PELK[k]).sort((a,b)=>b.nivel-a.nivel).map(x=>'<a class="pill pdang" href="#peligro-'+x.k+'">⚠ '+esc(x.es)+'</a>').join('');
+  const f=[...c.f].filter(id=>P[id]).map(id=>'<a class="pill" href="#p-'+id+'" data-tab="'+(hasLam(id)?'lam':'id')+'"><span class="dot" style="background:'+P[id].col+'"></span>'+esc(P[id].ca)+'</a>').join('');
+  return sec('Se confunde con','<p class="sos-src">Toca para ver cómo distinguirlas. En rojo, plantas peligrosas sin ficha propia.</p><div class="pills">'+d+f+'</div>');}
+function renderPel(k){const d=PELK[k];if(!d){$('v-peligro').innerHTML='<a class="back" href="#peligrosas">← Plantas peligrosas</a><p>No encontrada.</p>';return}
+  if(!CONF)buildConf();const fs=[...((CONF['#'+k]||{}).f||[])].filter(id=>P[id]);
+  $('v-peligro').innerHTML='<a class="back" href="#peligrosas">← Plantas peligrosas</a><div class="pel-h"><h2>'+esc(d.es)+(d.ca?' · '+esc(d.ca):'')+'</h2><p class="sci">'+esc(d.sci)+' · '+esc(d.fam)+'</p><span class="nivel n'+d.nivel+'">'+NIV[d.nivel]+'</span></div>'+
+  sec('Qué parte es tóxica','<p>'+esc(d.partes)+'</p>')+sec('Qué hace','<p>'+esc(d.efecto)+'</p>')+sec('Cómo reconocerla','<ul>'+d.rasgos.map(r=>'<li>'+esc(r)+'</li>').join('')+'</ul>')+sec('Dónde crece','<p>'+esc(d.hab)+'</p>')+
+  (fs.length?sec('Se confunde con','<p class="sos-src">En sus fichas, la lámina «Qué evitar» y el apartado «Con qué se puede confundir» explican la diferencia.</p><div class="pills">'+fs.map(id=>'<a class="pill" href="#p-'+id+'" data-tab="'+(hasLam(id)?'lam':'id')+'"><span class="dot" style="background:'+P[id].col+'"></span>'+esc(P[id].ca)+' · '+esc(P[id].es)+'</a>').join('')+'</div>'):'')+
+  '<p><a class="sos-link" href="#emergencia">¿Alguien se la ha comido? Qué hacer</a></p><p class="sos-src">Esta ficha sirve para reconocerla y evitarla, no para usarla.</p>';}
+function renderPels(){if(!CONF)buildConf();
+  $('v-peligrosas').innerHTML='<h2>Plantas peligrosas que se confunden</h2><p>Plantas tóxicas sin ficha propia que se parecen a alguna de las de la app. Aprende a reconocerlas antes de recoger nada.</p><p><a class="sos-link" href="#emergencia">⚠ Qué hacer en una emergencia</a></p>'+
+  [3,2,1].map(n=>{const l=PELI.filter(d=>d.nivel===n);return l.length?'<h3>'+NIV[n]+'</h3><div class="pgrid">'+l.map(d=>{const fs=[...((CONF['#'+d.k]||{}).f||[])].filter(id=>P[id]);return '<a class="pcard" href="#peligro-'+d.k+'"><b>'+esc(d.es)+'</b><i>'+esc(d.sci)+'</i>'+(fs.length?'<span>Se confunde con: '+fs.slice(0,4).map(id=>esc(P[id].es)).join(', ')+(fs.length>4?'…':'')+'</span>':'')+'</a>'}).join('')+'</div>':''}).join('');}
 const L=a=>Array.isArray(a)?a:[];
 /* --- láminas ilustradas (ilus/<id>.js, se cargan al abrirlas) --- */
 const LAMP=[['hoja','Hoja'],['flor','Flor'],['tallo','Tallo'],['raiz','Raíz'],['fruto','Fruto'],['evitar','Qué evitar']];
@@ -1266,6 +1308,8 @@ async function buildOffline(){
   if(html.includes(ltag)){let lj='';try{const r0=await fetch('ilus/index.js',{cache:'no-store'});if(r0.ok){lj+=await r0.text();const ids=[];(new Function('window',lj))({set LAM_IDS(v){ids.push(...v)}});
       for(const id of ids){const r1=await fetch('ilus/'+encodeURIComponent(id)+'.js',{cache:'no-store'});if(r1.ok)lj+='\n'+(await r1.text())}}}catch(e){}
     html=html.split(ltag).join('<script>'+lj.replace(/<\/script/gi,'<\\/script')+'</'+'script>')}
+  const ctag='<script src="confus.js"></'+'script>';
+  if(html.includes(ctag)){let cj='';try{const r2=await fetch('confus.js',{cache:'no-store'});if(r2.ok)cj=await r2.text()}catch(e){}html=html.split(ctag).join('<script>'+cj.replace(/<\/script/gi,'<\\/script')+'</'+'script>')}
   html=html.replace('<title>Cuaderno de plantas medicinales</title>','<title>Cuaderno de plantas medicinales (sin conexión)</title>');
   return html;
 }
@@ -1278,9 +1322,12 @@ function route(keep){
   const h=location.hash.slice(1)||'plantas';
   const isP=h.startsWith('p-')&&P[h.slice(2)];
   const isS=h==='emergencia'||h.startsWith('emergencia-');
-  const v=isP?'ficha':isS?'emergencia':(['plantas','problemas','identificar','aprender','remedios','despensa','calendario','herbario','guia'].includes(h)?h:'plantas');
+  const isG=h.startsWith('peligro-');
+  const v=isP?'ficha':isS?'emergencia':isG?'peligro':h==='peligrosas'?'peligrosas':(['plantas','problemas','identificar','aprender','remedios','despensa','calendario','herbario','guia'].includes(h)?h:'plantas');
   document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
   document.body.classList.toggle('sos-on',isS);if(isS){renderSOS(h.slice(11));if(!keep)window.scrollTo(0,0)}
+  if(isG){renderPel(h.slice(8));if(!keep)window.scrollTo(0,0)}if(v==='peligrosas')renderPels();
+  document.querySelectorAll('#nav a').forEach(a=>{if(isG&&a.dataset.v==='peligrosas')a.classList.add('cur')});
   document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('cur',a.dataset.v===v||(isP&&a.dataset.v==='plantas')));
   if(isP){const id=h.slice(2);if(id!==curFicha){tab=nextTab||'id';nextTab='';curFicha=id;if(!keep)window.scrollTo(0,0)}if(!(keep&&document.activeElement&&document.activeElement.closest&&document.activeElement.closest('#rf')))renderFicha(P[id])}else curFicha='';
 }
@@ -1346,7 +1393,7 @@ $('qs').addEventListener('click',e=>{const b=e.target.closest('[data-kq]');if(!b
 $('kgo').addEventListener('click',()=>$('kalert').scrollIntoView({behavior:'smooth',block:'start'}));
 $('kreset').addEventListener('click',()=>{ans={};renderKey()});
 $('perfil').addEventListener('change',e=>{const k=e.target.dataset.ci;if(!k)return;if(e.target.checked)perfil[k]=true;else delete perfil[k];savePerfil()});
-document.addEventListener('click',e=>{if(e.target.closest('[data-gorem]'))nextTab='rem'});
+document.addEventListener('click',e=>{if(e.target.closest('[data-gorem]'))nextTab='rem';const t=e.target.closest('a[data-tab]');if(t)nextTab=t.dataset.tab});
 $('d-tipo').addEventListener('change',()=>{$('d-cad').value=addD($('d-fecha').value||today(),DT[$('d-tipo').value]||DT.otro)});
 $('d-fecha').addEventListener('change',()=>{$('d-cad').value=addD($('d-fecha').value||today(),DT[$('d-tipo').value]||DT.otro)});
 $('df').addEventListener('submit',async e=>{e.preventDefault();const it={plant:$('d-plant').value,tipo:$('d-tipo').value,fecha:$('d-fecha').value||today(),cad:$('d-cad').value||addD($('d-fecha').value||today(),DT[$('d-tipo').value]||DT.otro),cant:$('d-cant').value.trim(),nota:$('d-nota').value.trim()};if(dEdit)it._d=dEdit;const ok=await saveD(it);if(ok){$('dmsg').textContent=dEdit?'Cambios guardados.':'Añadido a la despensa.';if(dSel&&it._d)dSel.add(it._d);resetDF();renderDesp()}});
