@@ -19,7 +19,7 @@ fuente:'Posología según la monografía de la EMA (HMPC) sobre hoja de romero: 
 
 window.REM['farigola']={
 resumen:'Tos con mucosidad y catarros; dolor de garganta (gargarismos); digestiones pesadas.',
-dosis:{adulto:'1–2 g de planta seca por taza de 150 ml (1 cucharadita rasa ≈ 1 g), hasta 3–4 tazas al día.',max:'3–4 tazas al día.',ninos:'La EMA no recomienda la infusión en menores de 12 años (faltan datos). En niños, solo con consejo del pediatra.',duracion:'Si la tos dura más de 1 semana o aparece fiebre alta, ahogo o esputo con sangre, ve al médico.',inter:'Evítala si tienes alergia a otras labiadas (romero, orégano, menta). En embarazo y lactancia, solo como condimento, no como remedio.'},
+dosis:{adulto:'1–2 g de planta seca por taza de 150 ml (1 cucharadita rasa ≈ 1 g), hasta 3–4 tazas al día.',max:'8 g de planta seca al día (4 tazas de 2 g).',ninos:'La EMA no recomienda la infusión en menores de 12 años (faltan datos). En niños, solo con consejo del pediatra.',duracion:'Si la tos dura más de 1 semana o aparece fiebre alta, ahogo o esputo con sangre, ve al médico.',inter:'Evítala si tienes alergia a otras labiadas (romero, orégano, menta). En embarazo y lactancia, solo como condimento, no como remedio.'},
 recetas:[
 {t:'Infusión para la tos',para:'Tos con mucosidad y catarro',ing:['1–2 cucharaditas rasas de farigola seca','150 ml de agua','1 cucharadita de miel (opcional)'],pasos:['Vierte el agua recién hervida sobre la farigola.','Tapa y deja reposar 10 minutos.','Cuela, deja templar y añade la miel.','Hasta 3 tazas al día, la última antes de dormir.'],consejo:'La miel calma la garganta, pero nunca a menores de 1 año. Tomarla caliente y a sorbos ayuda a soltar la mucosidad.',conserva:'Recién hecha.'},
 {t:'Jarabe de farigola y miel',para:'Tos de catarro, para tenerlo listo varios días',ing:['20 g de farigola seca','250 ml de agua','250 g de miel'],pasos:['Prepara una infusión concentrada: agua hirviendo sobre la farigola, tapada 15 minutos.','Cuela exprimiendo bien.','Cuando esté tibia (por debajo de 40 °C), mezcla con la miel hasta disolverla.','Guarda en un frasco limpio en la nevera. Adultos: 1 cucharada sopera 3 veces al día. Nunca a menores de 1 año (la miel puede causar botulismo infantil) y, en menores de 12, solo con consejo del pediatra.'],consejo:'No calientes la miel: pierde aroma y propiedades. Usa siempre una cuchara limpia.',conserva:'2 semanas en la nevera. Si fermenta o hace burbujas, tíralo.'},
@@ -31,14 +31,14 @@ fuente:'Posología según la monografía de la EMA (HMPC) sobre Thymi herba: 1�
 
 window.REM['camamilla']={
 resumen:'Gases, hinchazón y pequeños espasmos digestivos; resfriado (vahos); boca y garganta irritadas; piel irritada y pequeñas heridas.',
-dosis:{adulto:'Infusión: 1,5–4 g de flor seca (1–2 cucharadas) en 150 ml, 3–4 veces al día.',max:'4 tazas al día.',ninos:'Existen dosis infantiles, pero por debajo de 12 años pregunta al pediatra; en bebés nunca sustituye a la consulta.',duracion:'Si los síntomas siguen más de 1 semana, consulta. Uso en piel: hasta 1 semana.',inter:'No la uses si tienes alergia a las compuestas (margarita, árnica, artemisa). Se han descrito interacciones con anticoagulantes como la warfarina: consulta si los tomas.'},
+dosis:{adulto:'Infusión: 1,5–4 g de flor seca (1–2 cucharadas) en 150 ml, 3–4 veces al día.',max:'16 g de flor seca al día (4 tazas de 4 g).',ninos:'Dosis de la EMA para molestias digestivas: de 6 meses a 2 años, 0,5–1 g; de 2 a 6 años, 1–1,5 g; de 6 a 12 años, 1,5–3 g; cada una 2–4 veces al día. En menores de 6 meses, no. En bebés, consulta antes al pediatra.',duracion:'Si los síntomas siguen más de 1 semana, consulta. Uso en piel: hasta 1 semana.',inter:'No la uses si tienes alergia a las compuestas (margarita, árnica, artemisa). Se han descrito interacciones con anticoagulantes como la warfarina: consulta si los tomas.'},
 recetas:[
 {t:'Infusión digestiva',para:'Gases, hinchazón y retortijones leves',ing:['1 cucharada de cabezuelas secas (2–3 g)','150 ml de agua'],pasos:['Vierte el agua recién hervida sobre las flores.','Tapa y deja reposar 5–10 minutos.','Cuela y tómala templada después de comer o entre horas, hasta 3–4 al día.'],consejo:'Más de 10 minutos de reposo la vuelve amarga. Las flores enteras guardan mejor el aroma que el polvo de bolsita.',conserva:'Recién hecha.'},
 {t:'Vahos para el resfriado',para:'Nariz tapada y garganta seca',ing:['2–3 cucharadas de flor seca','500 ml de agua recién hervida'],pasos:['Pon las flores en un bol y vierte el agua.','Cubre la cabeza con una toalla y respira el vapor a un palmo durante 10 minutos.','Hasta 2–3 veces al día.'],consejo:'Ojos cerrados y cuidado con quemarte. No en menores de 6 años.',conserva:'Para usar en el momento.'},
 {t:'Enjuague para boca y encías',para:'Aftas, encías irritadas, garganta',ing:['1–2 cucharadas de flor seca','100 ml de agua'],pasos:['Prepara la infusión tapada 10 minutos y cuela.','Déjala templar.','Enjuaga o haz gárgaras varias veces al día.'],consejo:'Si una llaga no cura en 2 semanas, que la vea el médico o el dentista. En alérgicos puede dar reacción en la boca. En menores de 12 años, consulta antes.',conserva:'Del día.'},
 {t:'Compresas para la piel irritada',para:'Rojeces, quemadura solar leve, pequeñas rozaduras',ing:['2 cucharadas de flor seca','200 ml de agua','Gasas limpias'],pasos:['Prepara una infusión concentrada, tapada 10 minutos, y cuela.','Déjala enfriar (en la nevera alivia más).','Empapa una gasa y déjala 10–15 minutos sobre la zona, 2–3 veces al día.'],consejo:'No la uses en los ojos: una infusión casera no es estéril. No sobre heridas profundas, grandes o infectadas. En menores de 12 años, consulta antes.',conserva:'Hasta 24 h en la nevera, tapada.'}
 ],
-sobre:{hay:'Prácticamente no tiene sobredosis tóxica. El riesgo es la alergia, rara pero a veces grave, y vómitos si se toma muy concentrada y en gran cantidad.',sintomas:'Alergia: picor, ronchas, hinchazón de labios, lengua o párpados, dificultad para respirar. Exceso: náuseas o vómitos.',consecuencias:'El exceso pasa al dejarla. Una alergia grave (anafilaxia) es una urgencia.',hacer:['Deja de tomarla o de aplicarla.','Ronchas leves: lava la zona con agua y vigila; si no ceden, consulta.','Hinchazón de cara, lengua o garganta, o falta de aire: 112 inmediatamente.'],frenar:'Retirar la planta. Una reacción alérgica grave se trata en urgencias; si ya tienes adrenalina recetada, úsala.'},
+sobre:{hay:'Prácticamente no tiene sobredosis tóxica. El riesgo es la alergia, rara pero a veces grave, y vómitos si se toma muy concentrada y en gran cantidad.',sintomas:'Alergia: picor, ronchas, hinchazón de labios, lengua o párpados, dificultad para respirar. Exceso: náuseas o vómitos.',consecuencias:'El exceso pasa al dejarla. Una alergia grave (anafilaxia) es una urgencia.',hacer:['Deja de tomarla o de aplicarla.','Si el malestar es intenso, llama al 91 562 04 20 (Información Toxicológica, 24 h).','Ronchas leves: lava la zona con agua y vigila; si no ceden, consulta.','Hinchazón de cara, lengua o garganta, o falta de aire: 112 inmediatamente.'],frenar:'Retirar la planta. Una reacción alérgica grave se trata en urgencias; si ya tienes adrenalina recetada, úsala.'},
 fuente:'Posología según la monografía de la EMA (HMPC) sobre flor de manzanilla: 1,5–4 g en 150 ml, 3–4 veces al día; consultar si los síntomas duran más de 1 semana; contraindicada en alergia a las compuestas.'};
 
 /* ===== Pack 2 ===== */
@@ -46,7 +46,7 @@ window.PACKS.push({n:2,fecha:'2026-12-10 23:00',titulo:'Digestión, calma y piel
 
 window.REM['herba-sana']={
 resumen:'Digestiones pesadas, gases y pequeños espasmos; aliento y boca frescos.',
-dosis:{adulto:'Infusión: 1,5–3 g de hoja seca (1–2 cucharaditas) en 150 ml, 3 veces al día.',max:'9 g de hoja seca al día, unas 3 tazas.',ninos:'De 4 a 11 años, 1–2 g por taza, 2–3 veces al día. Nunca en menores de 4 años, y nada de mentol ni aceite de menta en la cara o el pecho de bebés y niños pequeños.',duracion:'Si las molestias siguen más de 2 semanas, consulta al médico.',inter:'Puede empeorar el reflujo y la acidez. Con cálculos biliares, consulta. Embarazo y lactancia: como remedio no se recomienda por falta de datos; como condimento, sin problema.'},
+dosis:{adulto:'Infusión: 1,5–3 g de hoja seca (1–2 cucharaditas) en 150 ml, 3 veces al día.',max:'9 g de hoja seca al día, unas 3 tazas.',ninos:'De 4 a 11 años, solo hierbabuena (M. spicata) de huerto: 1 g por taza, 2–3 veces al día y pocos días. La menta borda silvestre (M. suaveolens), solo adultos. Nunca en menores de 4 años, y nada de mentol ni aceite de menta en la cara o el pecho de bebés y niños pequeños.',duracion:'Si las molestias siguen más de 2 semanas, consulta al médico.',inter:'Puede empeorar el reflujo y la acidez. Con cálculos biliares, consulta. Embarazo y lactancia: como remedio no se recomienda por falta de datos; como condimento, sin problema.'},
 recetas:[
 {t:'Infusión digestiva',para:'Pesadez, gases y retortijones leves',ing:['1–2 cucharaditas de hoja seca (u 8–10 hojas frescas)','150 ml de agua'],pasos:['Vierte el agua recién hervida sobre las hojas.','Tapa y deja reposar 5–10 minutos.','Cuela y tómala después de comer, hasta 3 al día.'],consejo:'Tapada conserva el mentol. Si tienes acidez o reflujo, mejor camamilla.',conserva:'Recién hecha; fría en la nevera hasta 24 h.'},
 {t:'Té moruno de herba sana',para:'Sobremesa digestiva',ing:['1 cucharadita de té verde','Un manojo de herba sana fresca','250 ml de agua','Azúcar al gusto (opcional)'],pasos:['Escalda el té con un poco de agua caliente y tira esa primera agua.','Añade la herba sana y el resto del agua recién hervida.','Deja reposar 3–4 minutos y sirve.'],consejo:'El té verde lleva cafeína: no lo tomes por la noche ni lo des a niños.',conserva:'Recién hecho.'},
@@ -58,7 +58,7 @@ fuente:'La EMA tiene monografía de la menta piperita (Mentha x piperita), no de
 
 window.REM['tarongina']={
 resumen:'Nervios, ansiedad leve y dificultad para dormir; digestiones nerviosas con gases.',
-dosis:{adulto:'Infusión: 1,5–4,5 g de hoja seca (1–3 cucharaditas) en 150 ml, de 1 a 3 veces al día.',max:'3 tazas al día.',ninos:'La EMA no la recomienda en menores de 12 años (faltan datos).',duracion:'Si los síntomas duran más de 2 semanas, consulta al médico.',inter:'Embarazo y lactancia: no recomendada (faltan datos). Puede sumar efecto a sedantes, somníferos y alcohol. Con medicación para el tiroides, consulta antes de tomarla seguido.'},
+dosis:{adulto:'Infusión: 1,5–4,5 g de hoja seca (1–3 cucharaditas) en 150 ml, de 1 a 3 veces al día.',max:'13,5 g de hoja seca al día (3 tazas de 4,5 g).',ninos:'La EMA no la recomienda en menores de 12 años (faltan datos).',duracion:'Si los síntomas duran más de 2 semanas, consulta al médico.',inter:'Embarazo y lactancia: no recomendada (faltan datos). Puede sumar efecto a sedantes, somníferos y alcohol. Con medicación para el tiroides, consulta antes de tomarla seguido.'},
 recetas:[
 {t:'Infusión para la noche',para:'Nervios y dificultad para dormir',ing:['1–2 cucharaditas de hoja seca (o 8–10 hojas frescas)','150 ml de agua'],pasos:['Vierte el agua recién hervida sobre las hojas.','Tapa y deja reposar 10 minutos.','Cuela y tómala 30–60 minutos antes de acostarte.'],consejo:'Fresca es mucho más aromática que seca. Combina bien con til·la. Si te da sueño, no conduzcas.',conserva:'Recién hecha.'},
 {t:'Sobremesa de tarongina y herba sana',para:'Digestiones con nervios o gases',ing:['1 cucharadita de tarongina seca','1 cucharadita de herba sana seca','200 ml de agua'],pasos:['Pon las dos hierbas en la taza.','Vierte el agua recién hervida y tapa 8 minutos.','Cuela y tómala después de comer.'],consejo:'Sin la herba sana si tienes acidez o reflujo.',conserva:'Recién hecha.'},
@@ -92,7 +92,7 @@ recetas:[
 {t:'Gargarismos de malva',para:'Garganta y encías irritadas',ing:['2 cucharaditas de flor u hoja seca','200 ml de agua'],pasos:['Prepara la infusión tapada 10 minutos y cuela.','Déjala templar.','Haz gárgaras o enjuagues varias veces al día y escupe.'],consejo:'Combina bien con farigola para la garganta (en adultos).',conserva:'Del día.'},
 {t:'Cataplasma de hojas',para:'Piel irritada o enrojecida',ing:['Un puñado de hojas frescas limpias','Agua','Una gasa'],pasos:['Escalda las hojas 1 minuto en agua hirviendo.','Escúrrelas, aplástalas con un tenedor y deja que se templen.','Ponlas sobre la piel envueltas en una gasa 15 minutos.'],consejo:'Comprueba la temperatura en la muñeca antes. No sobre heridas abiertas ni infectadas.',conserva:'En el momento.'}
 ],
-sobre:{hay:'No se han descrito casos de sobredosis. En gran cantidad, los mucílagos pueden dar molestias digestivas.',sintomas:'Hinchazón, gases o heces blandas. Si se ha comido mucha hoja fresca de sitios abonados o contaminados, puede llevar nitratos.',consecuencias:'Leves y pasajeras al dejarla.',hacer:['Deja de tomarla.','Bebe agua y vigila; cede en horas.','Si alguien ha comido una gran cantidad de hoja recogida en cunetas o solares sucios y se encuentra mal, llama al 91 562 04 20.'],frenar:'Suspender; no necesita tratamiento.'},
+sobre:{hay:'No se han descrito casos de sobredosis. En gran cantidad, los mucílagos pueden dar molestias digestivas.',sintomas:'Hinchazón, gases o heces blandas. Si se ha comido mucha hoja fresca de sitios abonados o contaminados, puede llevar nitratos.',consecuencias:'Leves y pasajeras al dejarla.',hacer:['Deja de tomarla.','Si hay hinchazón de cara o dificultad para respirar: 112.','Bebe agua y vigila; cede en horas.','Si alguien ha comido una gran cantidad de hoja recogida en cunetas o solares sucios y se encuentra mal, llama al 91 562 04 20.'],frenar:'Suspender; no necesita tratamiento.'},
 fuente:'Posología según la monografía de la EMA (HMPC) sobre flor de malva: 1–2 g en 250 ml, 2–3 veces al día (unos 5 g al día); no establecida en menores de 12 años; no recomendada en embarazo y lactancia; sin sobredosis descritas.'};
 
 window.REM['plantatge']={
@@ -116,7 +116,7 @@ recetas:[
 {t:'Ortiga seca para infusiones',para:'Reserva de todo el año',ing:['Puntas de ortiga antes de florecer','Guantes'],pasos:['Córtalas con guantes en un día seco.','Cuélgalas en manojos o extiéndelas en capa fina a la sombra y con aire.','Cuando crujan (1–2 semanas), desmenuza las hojas sin los tallos y guárdalas en tarro.'],consejo:'Una vez secas no pican, pero manipúlalas con guantes hasta entonces.',conserva:'12 meses en tarro cerrado y a oscuras.'},
 {t:'Purín de ortiga para el huerto',para:'Abono líquido (NO se toma)',ing:['1 kg de ortigas frescas','10 litros de agua de lluvia','Cubo de plástico con tapa (no metálico)'],pasos:['Trocea las ortigas y cúbrelas con el agua.','Tapa sin cerrar del todo y remueve cada día durante 1–2 semanas, hasta que deje de hacer espuma.','Cuela y diluye 1 parte de purín en 10 de agua para regar al pie de las plantas.'],consejo:'Huele muy mal: déjalo lejos de la casa. Etiqueta el recipiente como «NO COMESTIBLE» y mantenlo fuera del alcance de niños y animales.',conserva:'Varios meses en un bidón cerrado y a la sombra.'}
 ],
-sobre:{hay:'Como planta, la ortiga no es tóxica. Lo más habitual son las picaduras al tocarla y, si se toma mucho como diurético, molestias o mareo.',sintomas:'Al tocarla: ardor, picor y ronchas que duran unas horas. Si se toma en exceso: molestias de estómago, mucha orina y, en personas con tensión baja o diuréticos, mareo.',consecuencias:'Las picaduras pasan solas. El exceso de diurético puede deshidratar, sobre todo a personas mayores.',hacer:['Si tras tocarla o tomarla hay hinchazón de cara o dificultad para respirar: 112 ya.','Picadura: no frotes; quita los pelos con cinta adhesiva, lava con agua fría y jabón y aplica frío.','Exceso como diurético: déjala, bebe agua y, si hay mareo intenso o confusión, consulta.'],frenar:'Suspender y rehidratarse; las picaduras ceden en horas.'},
+sobre:{hay:'Como planta, la ortiga no es tóxica. Lo más habitual son las picaduras al tocarla y, si se toma mucho como diurético, molestias o mareo.',sintomas:'Al tocarla: ardor, picor y ronchas que duran unas horas. Si se toma en exceso: molestias de estómago, mucha orina y, en personas con tensión baja o diuréticos, mareo.',consecuencias:'Las picaduras pasan solas. El exceso de diurético puede deshidratar, sobre todo a personas mayores.',hacer:['Si tras tocarla o tomarla hay hinchazón de cara o dificultad para respirar: 112 ya.','Si el malestar es intenso, llama al 91 562 04 20 (Información Toxicológica, 24 h).','Picadura: no frotes; quita los pelos con cinta adhesiva, lava con agua fría y jabón y aplica frío.','Exceso como diurético: déjala, bebe agua y, si hay mareo intenso o confusión, consulta.'],frenar:'Suspender y rehidratarse; las picaduras ceden en horas.'},
 fuente:'Posología según la monografía de la EMA (HMPC) sobre hoja de ortiga: 2–4 g por taza, 3–6 veces al día (8–12 g al día) en adolescentes y adultos; no usar cuando se debe reducir la ingesta de líquidos.'};
 
 /* ===== Pack 4 ===== */
@@ -124,7 +124,7 @@ window.PACKS.push({n:4,fecha:'2026-12-11 00:00',titulo:'Boca, sueño y resfriado
 
 window.REM['salvia']={
 resumen:'Digestiones pesadas con ardor o hinchazón; inflamación de boca y garganta (gárgaras); exceso de sudor; pequeñas irritaciones de piel.',
-dosis:{adulto:'Digestión: 1–2 g de hoja seca (1–2 cucharaditas) en 150 ml, 3 veces al día. Gárgaras: 2,5 g en 100 ml, 3 veces al día.',max:'3 tazas al día. No más de 2 semanas seguidas (boca y garganta: 1 semana).',ninos:'Solo adultos: la EMA no ha establecido su uso en menores de 18 años.',duracion:'Digestión y piel: consulta si dura más de 2 semanas. Boca y garganta: más de 1 semana. Sudor: con salvia casera, 1 taza al día y no más de 2 semanas seguidas; para tratamientos largos, pide un preparado de farmacia con la tuyona controlada.',inter:'No en embarazo, lactancia (reduce la leche) ni epilepsia. Contiene tuyona (salvia común) o alcanfor (salvia silvestre), tóxicos para el sistema nervioso en exceso: respeta las cantidades.'},
+dosis:{adulto:'Digestión: 1–2 g de hoja seca (1–2 cucharaditas) en 150 ml, 3 veces al día. Gárgaras: 2,5 g en 100 ml, 3 veces al día.',max:'6 g de hoja seca al día (3 tazas de 2 g). No más de 2 semanas seguidas (boca y garganta: 1 semana).',ninos:'Solo adultos: la EMA no ha establecido su uso en menores de 18 años.',duracion:'Digestión y piel: consulta si dura más de 2 semanas. Boca y garganta: más de 1 semana. Sudor: con salvia casera, 1 taza al día y no más de 2 semanas seguidas; para tratamientos largos, pide un preparado de farmacia con la tuyona controlada.',inter:'No en embarazo, lactancia (reduce la leche) ni epilepsia. Contiene tuyona (salvia común) o alcanfor (salvia silvestre), tóxicos para el sistema nervioso en exceso: respeta las cantidades.'},
 recetas:[
 {t:'Infusión digestiva de salvia',para:'Ardor, pesadez e hinchazón',ing:['1 cucharadita de hoja seca (1–2 g)','150 ml de agua'],pasos:['Vierte el agua recién hervida sobre la hoja.','Tapa y deja reposar 5–10 minutos.','Cuela y tómala después de comer, hasta 3 al día.'],consejo:'Es amarga: puedes añadir una rodaja de limón. No la tomes más de 2 semanas seguidas.',conserva:'Recién hecha.'},
 {t:'Gárgaras para boca y garganta',para:'Encías inflamadas, aftas, dolor de garganta',ing:['1 cucharada rasa de hoja seca (unos 2,5 g)','100 ml de agua'],pasos:['Vierte el agua recién hervida sobre la hoja, tapa y deja 10 minutos.','Cuela y deja templar.','Haz gárgaras o enjuagues 30 segundos, 3 veces al día, y escupe.'],consejo:'No hace falta tragarla. Si hay fiebre alta, placas o no mejora en 1 semana, al médico.',conserva:'Del día.'},
@@ -136,7 +136,7 @@ fuente:'Según la monografía de la EMA (HMPC) sobre hoja de salvia común (revi
 
 window.REM['espigol']={
 resumen:'Estrés leve, cansancio mental y dificultad para dormir. En uso externo, picaduras y ambientador.',
-dosis:{adulto:'Infusión: 1–2 g de flor seca (1–2 cucharaditas rasas) en 150 ml, 3 veces al día; para dormir, la última antes de acostarte.',max:'3 tazas al día.',ninos:'No recomendada en menores de 12 años.',duracion:'Si el insomnio o el estrés siguen o empeoran, consulta al médico.',inter:'Embarazo y lactancia: no recomendada. Puede sumar efecto a sedantes y alcohol. Para infusiones, mejor la lavanda de montaña (L. angustifolia); el barballó (L. latifolia) tiene más alcanfor.'},
+dosis:{adulto:'Infusión: 1–2 g de flor seca (1–2 cucharaditas rasas) en 150 ml, 3 veces al día; para dormir, la última antes de acostarte.',max:'6 g de flor seca al día (3 tazas de 2 g).',ninos:'No recomendada en menores de 12 años.',duracion:'Si el insomnio o el estrés siguen o empeoran, consulta al médico.',inter:'Embarazo y lactancia: no recomendada. Puede sumar efecto a sedantes y alcohol. Para infusiones, mejor la lavanda de montaña (L. angustifolia); el barballó (L. latifolia) tiene más alcanfor.'},
 recetas:[
 {t:'Infusión para dormir',para:'Nervios y dificultad para dormir',ing:['1 cucharadita rasa de flor seca','150 ml de agua'],pasos:['Vierte el agua recién hervida sobre las flores.','Tapa y deja reposar 5–10 minutos.','Cuela y tómala 30 minutos antes de acostarte.'],consejo:'Mucha cantidad la vuelve jabonosa y amarga. Combina bien con tarongina o til·la.',conserva:'Recién hecha.'},
 {t:'Saquitos de espliego',para:'Almohada, armarios y antipolillas',ing:['Flores secas de espliego','Saquitos de tela fina'],pasos:['Desgrana las espigas secas frotándolas sobre un papel.','Llena los saquitos a dos tercios y ciérralos.','Ponlos en armarios o cerca de la almohada; apriétalos un poco para renovar el olor.'],consejo:'Fuera del alcance de niños pequeños y mascotas, que podrían comérselos.',conserva:'Unos 6 meses de olor; luego cambia las flores.'},
@@ -148,7 +148,7 @@ fuente:'Posología según la monografía de la EMA (HMPC) sobre flor de lavanda 
 
 window.REM['sauc']={
 resumen:'Primeros síntomas del resfriado (flor). Las bayas maduras y cocidas, en mermeladas y jarabes.',
-dosis:{adulto:'Infusión de flor: 2–5 g de flor seca (1–2 cucharadas) en 150 ml, 3 veces al día, bien caliente.',max:'3 tazas al día.',ninos:'La flor, solo a partir de 12 años.',duracion:'Si el resfriado empeora o dura más de 1 semana, o hay fiebre alta o ahogo, al médico.',inter:'Embarazo y lactancia: no recomendada como remedio por falta de datos. Las bayas, nunca crudas ni verdes.'},
+dosis:{adulto:'Infusión de flor: 2–5 g de flor seca (1–2 cucharadas) en 150 ml, 3 veces al día, bien caliente.',max:'15 g de flor seca al día (3 tazas de 5 g).',ninos:'La flor, solo a partir de 12 años.',duracion:'Si el resfriado empeora o dura más de 1 semana, o hay fiebre alta o ahogo, al médico.',inter:'Embarazo y lactancia: no recomendada como remedio por falta de datos. Las bayas, nunca crudas ni verdes.'},
 recetas:[
 {t:'Infusión de flor para el resfriado',para:'Primeros síntomas: escalofríos, malestar, nariz',ing:['1–2 cucharadas de flor seca','150 ml de agua'],pasos:['Vierte el agua recién hervida sobre la flor.','Tapa y deja reposar 10 minutos.','Cuela y tómala bien caliente, hasta 3 al día; la última, metido en la cama y abrigado.'],consejo:'Combina bien con til·la o farigola (adultos). Hace sudar: bebe agua.',conserva:'Recién hecha.'},
 {t:'Refresco de flor de saúco',para:'Bebida tradicional de primavera',ing:['15 ramilletes de flor recién abierta','1,5 litros de agua','1 kg de azúcar','2 limones en rodajas'],pasos:['Sacude los ramilletes (no los laves) y corta las florecillas: quita todos los rabillos verdes.','Disuelve el azúcar en el agua caliente, deja enfriar y añade flores y limón.','Tapa con un paño, deja 24–48 h en sitio fresco removiendo, cuela con tela y embotella en botellas escaldadas. Se toma diluido en agua.'],consejo:'Los rabillos y partes verdes son tóxicos: quítalos todos. Asegúrate de que es saúco (hoja de 5–7 folíolos, arbusto) y no èvol.',conserva:'2–3 semanas en la nevera; congelado, meses.'},
@@ -163,31 +163,31 @@ window.PACKS.push({n:5,fecha:'2026-12-11 00:30',titulo:'Gases, hígado y nervios
 
 window.REM['fonoll']={
 resumen:'Gases, hinchazón y pequeños espasmos digestivos; tos de catarro (como coadyuvante).',
-dosis:{adulto:'Infusión: 1,5 g de semillas (1 cucharadita rasa), machacadas justo antes, en 250 ml, 3 veces al día.',max:'4,5 g de semillas al día. No más de 2 semanas seguidas.',ninos:'De 4 a 12 años: 1 g en 100 ml, 3 veces al día, solo unos días (menos de 1 semana). Nunca en menores de 4 años.',duracion:'Adultos: máximo 2 semanas. Niños: menos de 1 semana. Si no mejora, consulta.',inter:'No en embarazo ni lactancia (su anetol pasa a la leche). No si tienes alergia a las umbelíferas (anís, apio, eneldo, cilantro, alcaravea) o al polen de artemisa. Nunca el aceite esencial.'},
+dosis:{adulto:'Infusión: 1,5 g de semillas (1 cucharadita rasa), machacadas justo antes, en 250 ml, 3 veces al día.',max:'4,5 g de semillas al día. No más de 2 semanas seguidas.',ninos:'En niños de 4 a 12 años, solo un preparado de farmacia para niños (con el estragol controlado), siguiendo el prospecto y menos de 1 semana. La semilla silvestre recogida, no. Nunca en menores de 4 años.',duracion:'Adultos: máximo 2 semanas. Niños: menos de 1 semana. Si no mejora, consulta.',inter:'No en embarazo ni lactancia (su anetol pasa a la leche). No si tienes alergia a las umbelíferas (anís, apio, eneldo, cilantro, alcaravea) o al polen de artemisa. Nunca el aceite esencial.'},
 recetas:[
 {t:'Infusión de semillas para los gases',para:'Gases, hinchazón, digestión pesada',ing:['1 cucharadita rasa de semillas secas (1,5 g)','250 ml de agua'],pasos:['Machaca un poco las semillas en un mortero justo antes: así sueltan el aroma.','Vierte el agua recién hervida, tapa y deja 10–15 minutos.','Cuela y tómala después de comer, hasta 3 al día.'],consejo:'Usa solo semillas de plantas que hayas identificado sin duda por el olor a anís. Las de herbolario son una alternativa segura.',conserva:'Recién hecha.'},
 {t:'Semillas para todo el año',para:'Tener reserva segura',ing:['Umbelas con las semillas ya formadas y empezando a secar'],pasos:['Huele cada planta antes de cortar: tiene que oler claramente a anís.','Corta las umbelas y mételas boca abajo en una bolsa de papel; cuélgala a la sombra 1–2 semanas.','Sacude la bolsa, limpia las semillas de restos y guárdalas enteras en un tarro.'],consejo:'No mezcles umbelas de plantas distintas en la misma bolsa. Etiqueta con fecha y lugar.',conserva:'1–2 años enteras, en tarro cerrado y a oscuras.'},
 {t:'Aceitunas aliñadas con fonoll',para:'Despensa tradicional',ing:['1 kg de aceitunas ya endulzadas (sin amargor)','Unas ramas de fonoll','Farigola, 3 dientes de ajo, piel de naranja','Salmuera: 1 litro de agua con 80 g de sal'],pasos:['Pon las aceitunas en un tarro grande con el fonoll, la farigola, el ajo y la piel de naranja.','Cúbrelas con la salmuera fría.','Ciérralo y espera 1–2 semanas antes de comerlas.'],consejo:'Las aceitunas deben ir siempre cubiertas por la salmuera. Si aparece moho o mal olor, tíralas.',conserva:'Unos meses en sitio fresco; una vez abiertas, en la nevera.'},
-{t:'Infusión infantil (4–12 años)',para:'Gases en niños mayores de 4 años, pocos días',ing:['1 g de semillas (media cucharadita rasa)','100 ml de agua'],pasos:['Machaca las semillas y vierte el agua recién hervida.','Tapa 10–15 minutos y cuela.','Dala templada, hasta 3 veces al día, menos de una semana.'],consejo:'Nunca a menores de 4 años. Si hay dolor fuerte, fiebre, vómitos o el niño no mejora, al pediatra.',conserva:'Recién hecha.'}
+{t:'Infusión infantil (4–12 años)',para:'Solo con hinojo de farmacia para uso infantil, nunca con semilla silvestre',ing:['1 g de semillas (media cucharadita rasa)','100 ml de agua'],pasos:['Machaca las semillas y vierte el agua recién hervida.','Tapa 10–15 minutos y cuela.','Dala templada, hasta 3 veces al día, menos de una semana.'],consejo:'Nunca a menores de 4 años. Si hay dolor fuerte, fiebre, vómitos o el niño no mejora, al pediatra.',conserva:'Recién hecha.'}
 ],
 sobre:{hay:'Con las semillas en infusión no se han descrito sobredosis. El aceite esencial sí es peligroso. Y el gran riesgo es confundirlo con la cicuta o la cañaheja.',sintomas:'Aceite esencial: náuseas, vómitos, convulsiones. Cicuta: hormigueo en la boca, babeo, vómitos, temblores y debilidad que sube por las piernas hasta paralizar la respiración. Cañaheja: hemorragias.',consecuencias:'La intoxicación por cicuta es mortal si no se trata a tiempo.',hacer:['Si tras comer una umbelífera hay hormigueo en la boca, debilidad, temblores o dificultad para respirar: 112 ya. Di que sospechas cicuta.','No provoques el vómito. Guarda un trozo de la planta.','Si solo hay dudas sobre qué planta era, llama al 91 562 04 20 aunque no haya síntomas.'],frenar:'La intoxicación por cicuta no tiene antídoto: en el hospital se sostiene la respiración hasta que pasa. Por eso hay que llamar enseguida.'},
 fuente:'Posología según la monografía de la EMA (HMPC) sobre fruto de hinojo dulce (revisión 1, 2024): adultos 1,5 g en 250 ml, 3 veces al día, máximo 2 semanas; niños de 4 a 12 años 1 g en 100 ml, 3 veces al día, menos de 1 semana; no en embarazo y lactancia.'};
 
 window.REM['dent-lleo']={
 resumen:'Digestiones pesadas y poco apetito; aumentar la orina en molestias urinarias leves. Las hojas tiernas, verdura de primavera.',
-dosis:{adulto:'Decocción de raíz: 1–5 g (1 cucharadita a 1 cucharada) en 150 ml, 2–3 veces al día.',max:'3 tazas al día.',ninos:'No recomendada como remedio en menores de 12 años. Las hojas en ensalada, como alimento, sin problema.',duracion:'Si las molestias duran más de 2 semanas, consulta. En molestias urinarias, al médico si hay fiebre, escozor fuerte, espasmos o sangre.',inter:'No con cálculos u obstrucción biliar, enfermedad del hígado o vesícula, ni si te han indicado beber poco. No en embarazo ni lactancia. Contraindicada con alergia a las compuestas. Con diuréticos o litio, consulta.'},
+dosis:{adulto:'Decocción de raíz: 1–5 g (1 cucharadita a 1 cucharada) en 150 ml, 2–3 veces al día.',max:'15 g de raíz seca al día (3 tazas de 5 g).',ninos:'No recomendada como remedio en menores de 12 años. Las hojas en ensalada, como alimento, sin problema.',duracion:'Si las molestias duran más de 2 semanas, consulta. En molestias urinarias, al médico si hay fiebre, escozor fuerte, espasmos o sangre.',inter:'No con cálculos u obstrucción biliar, enfermedad del hígado o vesícula, ni si te han indicado beber poco. No en embarazo ni lactancia. Contraindicada con alergia a las compuestas. Con diuréticos o litio, consulta.'},
 recetas:[
 {t:'Decocción de raíz',para:'Digestión pesada y poco apetito',ing:['1 cucharadita de raíz seca troceada (2–3 g)','150 ml de agua'],pasos:['Pon la raíz en el agua fría y lleva a ebullición.','Hierve 5 minutos a fuego bajo y deja reposar 10 tapado.','Cuela y tómala antes de comer, 2–3 veces al día.'],consejo:'Es amarga: ese amargor es el que abre el apetito. Bebe además agua suficiente.',conserva:'24 h en la nevera.'},
 {t:'Ensalada de hojas tiernas',para:'Verdura de finales de invierno y primavera',ing:['Un puñado de hojas jóvenes, antes de que florezca','Aceite, vinagre y sal','Huevo duro o nueces (opcional)'],pasos:['Recoge las hojas del centro de la roseta, las más pequeñas y tiernas.','Lávalas bien y córtalas finas.','Alíñalas y deja reposar 5 minutos para que se suavice el amargor.'],consejo:'Lejos de céspedes tratados, cunetas y zonas de perros. Si amargan mucho, tapa la planta unos días antes con una maceta del revés.',conserva:'Recién hecha.'},
 {t:'Café de raíz tostada',para:'Bebida caliente sin cafeína',ing:['Raíces de otoño, limpias y troceadas pequeñas'],pasos:['Sécalas al aire unos días.','Tuéstalas en una sartén sin aceite o al horno a 180 °C, removiendo, hasta que estén marrón oscuro y huelan a café (unos 20 minutos).','Muélelas y prepáralas como café: 1 cucharadita por taza.'],consejo:'Tiene las mismas precauciones que la raíz: no con problemas de vesícula ni hígado.',conserva:'Tostada y molida, 3 meses en tarro cerrado.'},
 {t:'Raíz seca para todo el año',para:'Reserva para decocciones',ing:['Raíces de otoño'],pasos:['Cava con una azada para sacar la raíz entera.','Lávala con un cepillo y córtala en rodajas de 1 cm.','Sécala extendida a la sombra con aire, o en el horno a la mínima temperatura con la puerta entreabierta, hasta que se parta seca.'],consejo:'Recoge solo donde haya muchas plantas y en terrenos limpios.',conserva:'12–24 meses en tarro cerrado.'}
 ],
-sobre:{hay:'No se han descrito casos de sobredosis. Puede dar molestias digestivas o reacciones alérgicas.',sintomas:'Ardor de estómago, diarrea o mucha orina. En alérgicos a las compuestas: picor, ronchas o hinchazón. Con problemas de vesícula: dolor en la parte alta derecha del abdomen.',consecuencias:'Leves al dejarla, salvo un cólico biliar o una alergia fuerte.',hacer:['Si hay hinchazón de cara o garganta, ahogo, o dolor abdominal fuerte con fiebre: 112.','Deja de tomarla.','Molestias leves: bebe agua y vigila. Si persisten, consulta.'],frenar:'Suspender; un cólico biliar se trata en urgencias.'},
+sobre:{hay:'No se han descrito casos de sobredosis. Puede dar molestias digestivas o reacciones alérgicas.',sintomas:'Ardor de estómago, diarrea o mucha orina. En alérgicos a las compuestas: picor, ronchas o hinchazón. Con problemas de vesícula: dolor en la parte alta derecha del abdomen.',consecuencias:'Leves al dejarla, salvo un cólico biliar o una alergia fuerte.',hacer:['Si hay hinchazón de cara o garganta, ahogo, o dolor abdominal fuerte con fiebre: 112.','Si el malestar es intenso, llama al 91 562 04 20 (Información Toxicológica, 24 h).','Deja de tomarla.','Molestias leves: bebe agua y vigila. Si persisten, consulta.'],frenar:'Suspender; un cólico biliar se trata en urgencias.'},
 fuente:'Posología según la monografía de la EMA (HMPC) sobre raíz de diente de león (2021): 1–5 g en 150 ml, 2–3 veces al día; no en menores de 12 años, embarazo y lactancia; no recomendada en enfermedades biliares o del hígado ni cuando se debe beber poco.'};
 
 window.REM['tiller']={
 resumen:'Primeros síntomas del resfriado; nervios leves y dificultad para dormir.',
-dosis:{adulto:'Infusión: 1,5 g de flor seca (1 cucharada) en 150 ml, 2–4 veces al día.',max:'4 tazas al día.',ninos:'Resfriado, de 4 a 12 años: 1 g en 150 ml, 2–4 veces al día. Para nervios y sueño, no en menores de 12 años. Nunca en menores de 4 años.',duracion:'Resfriado: si empeora o dura más de 1 semana, o hay fiebre alta, al médico. Nervios: si siguen 2 semanas, consulta.',inter:'Puede sumar efecto a sedantes y somníferos. Embarazo y lactancia: no recomendada como remedio por falta de datos.'},
+dosis:{adulto:'Infusión: 1,5 g de flor seca (1 cucharada) en 150 ml, 2–4 veces al día.',max:'6 g de flor seca al día (4 tazas de 1,5 g).',ninos:'Resfriado, de 4 a 12 años: 1 g en 150 ml, 2–4 veces al día. Para nervios y sueño, no en menores de 12 años. Nunca en menores de 4 años.',duracion:'Resfriado: si empeora o dura más de 1 semana, o hay fiebre alta, al médico. Nervios: si siguen 2 semanas, consulta.',inter:'Puede sumar efecto a sedantes y somníferos. Embarazo y lactancia: no recomendada como remedio por falta de datos.'},
 recetas:[
 {t:'Tila para dormir',para:'Nervios e inquietud por la noche',ing:['1 cucharada de flor seca con su bráctea','150 ml de agua'],pasos:['Vierte el agua recién hervida sobre la flor.','Tapa y deja 10 minutos.','Cuela y tómala media hora antes de acostarte.'],consejo:'Combina bien con tarongina o espígol. Si te da sueño, no conduzcas.',conserva:'Recién hecha.'},
 {t:'Tila caliente para el resfriado',para:'Escalofríos y malestar del inicio del resfriado',ing:['1 cucharada de flor seca','1 cucharada de flor de saúco seca (opcional, adultos)','200 ml de agua','Miel (opcional)'],pasos:['Vierte el agua recién hervida sobre las flores.','Tapa 10 minutos y cuela.','Tómala muy caliente, abrigado, hasta 3 al día.'],consejo:'Hace sudar: bebe agua. La miel nunca a menores de 1 año.',conserva:'Recién hecha.'},
@@ -202,7 +202,7 @@ window.PACKS.push({n:6,fecha:'2026-12-11 01:00',titulo:'Aromáticas de monte y l
 
 window.REM['orenga']={
 resumen:'Digestiones pesadas y sensación de llenado; tos de resfriado. Sobre todo, condimento.',
-dosis:{adulto:'Infusión: 1 cucharadita de planta seca (1–2 g) en 150 ml, hasta 3 veces al día.',max:'3 tazas al día.',ninos:'Como remedio, solo adultos. Como condimento, sin problema.',duracion:'Tos: si dura más de 1 semana, al médico. Digestión: más de 2 semanas, consulta.',inter:'No como remedio en embarazo ni lactancia. Evítala si tienes alergia a las labiadas (menta, tomillo, romero). El aceite esencial de orégano es muy irritante: nunca por boca ni puro en la piel.'},
+dosis:{adulto:'Infusión: 1 cucharadita de planta seca (1–2 g) en 150 ml, hasta 3 veces al día.',max:'6 g de planta seca al día (3 tazas de 2 g).',ninos:'Como remedio, solo adultos. Como condimento, sin problema.',duracion:'Tos: si dura más de 1 semana, al médico. Digestión: más de 2 semanas, consulta.',inter:'No como remedio en embarazo ni lactancia. Evítala si tienes alergia a las labiadas (menta, tomillo, romero). El aceite esencial de orégano es muy irritante: nunca por boca ni puro en la piel.'},
 recetas:[
 {t:'Infusión digestiva de orenga',para:'Pesadez y llenado después de comer',ing:['1 cucharadita de orenga seca','150 ml de agua'],pasos:['Vierte el agua recién hervida sobre la planta.','Tapa y deja reposar 5–10 minutos.','Cuela y tómala después de comer, hasta 3 al día.'],consejo:'Es intensa: si te resulta fuerte, mézclala a partes iguales con herba sana.',conserva:'Recién hecha.'},
 {t:'Infusión para la tos de resfriado',para:'Tos con catarro',ing:['1 cucharadita de orenga seca','1 cucharadita de farigola seca','200 ml de agua','Miel (opcional)'],pasos:['Pon las dos plantas en la taza y vierte el agua recién hervida.','Tapa 10 minutos y cuela.','Tómala caliente, hasta 3 al día.'],consejo:'La miel nunca a menores de 1 año. Solo adultos.',conserva:'Recién hecha.'},
@@ -214,7 +214,7 @@ fuente:'No hay monografía de la EMA para el orégano común. Usamos como refere
 
 window.REM['sajolida']={
 resumen:'Gases y digestiones pesadas; condimento que hace más digestivas las legumbres.',
-dosis:{adulto:'Infusión: 1 cucharadita rasa de planta seca (1 g) en 150 ml, después de comer, hasta 2–3 veces al día.',max:'3 tazas al día, pocos días seguidos.',ninos:'Como remedio, solo adultos. Como condimento, sin problema.',duracion:'Uso puntual. Si las molestias duran más de 1 semana, consulta.',inter:'No como remedio en embarazo ni lactancia. Evítala si tienes alergia a las labiadas. Su aceite esencial (carvacrol, timol) es muy irritante: nunca por boca ni puro en la piel.'},
+dosis:{adulto:'Infusión: 1 cucharadita rasa de planta seca (1 g) en 150 ml, después de comer, hasta 2–3 veces al día.',max:'3 g de planta seca al día (3 tazas de 1 g), pocos días seguidos.',ninos:'Como remedio, solo adultos. Como condimento, sin problema.',duracion:'Uso puntual. Si las molestias duran más de 1 semana, consulta.',inter:'No como remedio en embarazo ni lactancia. Evítala si tienes alergia a las labiadas. Su aceite esencial (carvacrol, timol) es muy irritante: nunca por boca ni puro en la piel.'},
 recetas:[
 {t:'Infusión de sajolida',para:'Gases y pesadez',ing:['1 cucharadita rasa de sajolida seca','150 ml de agua'],pasos:['Vierte el agua recién hervida sobre la planta.','Tapa y deja 5–8 minutos.','Cuela y tómala después de comer.'],consejo:'Es de sabor fuerte y picante: no la dejes más tiempo o amargará.',conserva:'Recién hecha.'},
 {t:'Legumbres con sajolida',para:'Que los garbanzos y las lentejas sienten mejor',ing:['Una ramita de sajolida por cada 250 g de legumbre seca'],pasos:['Añade la ramita al agua de cocción desde el principio.','Cuece como siempre.','Retírala antes de servir.'],consejo:'Es el uso más práctico y seguro de la planta.',conserva:'El plato, como cualquier guiso.'},
@@ -226,7 +226,7 @@ fuente:'No hay monografía de la EMA para la ajedrea: dosis tradicionales pruden
 
 window.REM['milfulles']={
 resumen:'Digestiones pesadas, falta de apetito y pequeños espasmos; pequeñas heridas y rozaduras (uso externo).',
-dosis:{adulto:'Infusión: 2–4 g de sumidad seca (1–2 cucharaditas colmadas) en 150 ml, hasta 3 veces al día, antes o entre comidas.',max:'3 tazas al día. No más de 2 semanas seguidas.',ninos:'No en menores de 12 años (la monografía de la flor no lo recomienda en menores de 18).',duracion:'Si las molestias duran más de 2 semanas, consulta.',inter:'Contraindicada con alergia a las compuestas (margarita, manzanilla, árnica, artemisa). No en embarazo ni lactancia. Puede dar fotosensibilidad en la piel.'},
+dosis:{adulto:'Infusión: 2–4 g de sumidad seca (1–2 cucharaditas colmadas) en 150 ml, hasta 3 veces al día, antes o entre comidas.',max:'12 g de sumidad seca al día (3 tazas de 4 g). No más de 2 semanas seguidas.',ninos:'No en menores de 12 años (la monografía de la flor no lo recomienda en menores de 18).',duracion:'Si las molestias duran más de 2 semanas, consulta.',inter:'Contraindicada con alergia a las compuestas (margarita, manzanilla, árnica, artemisa). No en embarazo ni lactancia. Puede dar fotosensibilidad en la piel.'},
 recetas:[
 {t:'Infusión amarga para el estómago',para:'Pesadez, poco apetito, espasmos leves',ing:['1–2 cucharaditas colmadas de sumidad seca','150 ml de agua'],pasos:['Vierte el agua recién hervida sobre la planta.','Tapa y deja 10 minutos.','Cuela y tómala media hora antes de comer o entre comidas, hasta 3 al día.'],consejo:'Es amarga a propósito: el amargor estimula la digestión. No la endulces mucho.',conserva:'Recién hecha.'},
 {t:'Compresas para pequeñas heridas',para:'Rozaduras y cortes pequeños ya limpios',ing:['2 cucharaditas de sumidad seca','150 ml de agua','Gasas limpias'],pasos:['Prepara la infusión tapada 10 minutos y cuela con filtro fino.','Déjala enfriar.','Aplica una gasa empapada 10 minutos, 2–3 veces al día, y deja secar al aire.'],consejo:'Lava antes la herida con agua y jabón. No en heridas profundas, infectadas o que sangren mucho. Evita el sol en la zona.',conserva:'24 h en la nevera.'},
@@ -241,14 +241,14 @@ window.PACKS.push({n:7,fecha:'2026-12-11 01:30',titulo:'Otoño en el seto y dige
 
 window.REM['gavarrer']={
 resumen:'Temporada de catarros, como fuente de vitamina C y alimento; mermeladas y sopas.',
-dosis:{adulto:'Infusión: 2–2,5 g de cáscara seca (1 cucharada) en 150 ml, 2–3 veces al día. Como alimento, sin límite especial.',max:'Unas 3–4 tazas al día.',ninos:'Como alimento (mermelada, sopa), sin problema a partir de la edad de comer fruta. La infusión, colada con filtro fino.',duracion:'Es un alimento: no hay límite de días. Si el catarro dura más de 1 semana o hay fiebre alta, al médico.',inter:'Si tienes cálculos renales, consulta antes de tomarlo a diario en grandes cantidades. Siempre sin pelos ni semillas.'},
+dosis:{adulto:'Infusión: 2–2,5 g de cáscara seca (1 cucharada) en 150 ml, 2–3 veces al día. Como alimento, sin límite especial.',max:'Unos 10 g de cáscara seca al día (4 tazas de 2,5 g).',ninos:'Como alimento (mermelada, sopa), a partir de la edad de comer fruta. La infusión, a partir de 1 año, colada con filtro fino para quitar todos los pelos.',duracion:'Es un alimento: no hay límite de días. Si el catarro dura más de 1 semana o hay fiebre alta, al médico.',inter:'Si tienes cálculos renales, consulta antes de tomarlo a diario en grandes cantidades. Siempre sin pelos ni semillas.'},
 recetas:[
 {t:'Infusión de escaramujo',para:'Catarros y temporada de frío',ing:['1 cucharada de cáscara seca, sin pelos ni semillas','150 ml de agua'],pasos:['Pon la cáscara en el agua fría y lleva a ebullición.','Hierve 5 minutos a fuego bajo y deja reposar 10 tapado.','Cuela con un filtro fino o tela (por si queda algún pelito) y tómala templada.'],consejo:'Hervida pierde parte de la vitamina C, pero gana sabor; para más vitamina, la mermelada cruda o el puré.',conserva:'Recién hecha.'},
 {t:'Limpiar y secar los tapaculs',para:'Reserva de todo el invierno',ing:['Escaramujos maduros, mejor tras las primeras heladas','Guantes finos'],pasos:['Corta los dos extremos (rabito y corona).','Ábrelos por la mitad y vacíalos con una cucharilla: fuera semillas y todos los pelos.','Enjuaga las cáscaras y sécalas en capa fina a la sombra o en el horno a 50 °C con la puerta entreabierta.'],consejo:'Los pelos irritan mucho la piel y la garganta: usa guantes y no te frotes los ojos.',conserva:'12 meses en tarro cerrado.'},
 {t:'Mermelada de escaramujo',para:'Despensa',ing:['1 kg de escaramujos limpios (sin semillas ni pelos)','Agua para cubrir','Azúcar: el 60 % del peso del puré','Zumo de 1 limón'],pasos:['Cuece las cáscaras cubiertas de agua 20–30 minutos hasta que estén blandas.','Pásalas por el pasapurés fino y pesa el puré.','Añade el azúcar y el limón, cuece 15 minutos removiendo y envasa en caliente en tarros escaldados.'],consejo:'El pasapurés fino retiene cualquier pelo que quede.',conserva:'1 año cerrada; abierta, 3 semanas en la nevera.'},
 {t:'Sopa sueca de escaramujo',para:'Postre o merienda caliente',ing:['100 g de cáscara seca','1 litro de agua','2 cucharadas de azúcar o miel','1 cucharada de maicena'],pasos:['Remoja la cáscara 2 horas y cuécela en la misma agua 30 minutos.','Tritura, cuela con filtro fino y vuelve a calentar.','Endulza, espesa con la maicena disuelta en agua fría y sirve caliente o fría.'],consejo:'La miel, nunca a menores de 1 año.',conserva:'3 días en la nevera.'}
 ],
-sobre:{hay:'No es tóxico. El problema son los pelos del interior y, en cantidades muy grandes, molestias digestivas.',sintomas:'Pelos: picor fuerte en la piel, escozor de garganta o tos irritativa si se tragan. Exceso: diarrea o ardor.',consecuencias:'Leves y pasajeras.',hacer:['Si tras tragar pelos hay dificultad para respirar: 112.','Pelos en la piel: quítalos con cinta adhesiva y lava con agua.','Escozor de garganta: bebe agua y come algo blando (pan, plátano).'],frenar:'Retirar y esperar; pasa en horas.'},
+sobre:{hay:'No es tóxico. El problema son los pelos del interior y, en cantidades muy grandes, molestias digestivas.',sintomas:'Pelos: picor fuerte en la piel, escozor de garganta o tos irritativa si se tragan. Exceso: diarrea o ardor.',consecuencias:'Leves y pasajeras.',hacer:['Si tras tragar pelos hay dificultad para respirar: 112.','Si el malestar es intenso, llama al 91 562 04 20 (Información Toxicológica, 24 h).','Pelos en la piel: quítalos con cinta adhesiva y lava con agua.','Escozor de garganta: bebe agua y come algo blando (pan, plátano).'],frenar:'Retirar y esperar; pasa en horas.'},
 fuente:'No hay monografía de la EMA para el escaramujo; ESCOP lo recoge para catarros. Dosis tradicionales de infusión; como alimento, sin límite especial.'};
 
 window.REM['marrubi']={
@@ -260,12 +260,12 @@ recetas:[
 {t:'Caramelos de marrubio',para:'Garganta y tos, a la antigua',ing:['2 cucharadas de sumidad seca','250 ml de agua','400 g de azúcar','1 cucharada de miel','Bandeja con papel de horno'],pasos:['Prepara una infusión fuerte tapada 15 minutos y cuela.','Cuece la infusión con el azúcar y la miel a fuego medio, sin remover, hasta que una gota en agua fría quede dura y quebradiza (unos 150 °C).','Vierte en gotitas sobre el papel, deja enfriar y guárdalos espolvoreados de azúcar.'],consejo:'Cuidado: el azúcar fundido quema mucho. No son para niños pequeños (riesgo de atragantarse) ni para menores de 12 años. La miel, nunca a menores de 1 año.',conserva:'2–3 meses en lata cerrada y seca.'},
 {t:'Marrubio seco',para:'Reserva',ing:['Puntas floridas al inicio de la floración'],pasos:['Confirma que es marrubio: blanquecino, lanudo, flores blancas (el malrubí negre tiene flores rosadas y huele mal).','Cuelga en manojos a la sombra.','Cuando crujan, trocea y guarda en tarro.'],consejo:'Recógelo lejos de caminos con tráfico y corrales tratados.',conserva:'12 meses.'}
 ],
-sobre:{hay:'No se han descrito sobredosis. En gran cantidad puede dar molestias digestivas.',sintomas:'Ardor, diarrea, náuseas. En personas con diabetes medicada, bajada de azúcar: sudor frío, temblor, confusión.',consecuencias:'Leves al dejarlo, salvo una bajada de azúcar.',hacer:['Si hay confusión, desmayo o convulsiones (posible bajada de azúcar): 112. Si está consciente y traga bien, dale azúcar o zumo.','Deja de tomarlo.','Molestias leves: agua y dieta blanda.'],frenar:'Suspender; la bajada de azúcar se corrige con azúcar rápido.'},
+sobre:{hay:'No se han descrito sobredosis. En gran cantidad puede dar molestias digestivas.',sintomas:'Ardor, diarrea, náuseas. En personas con diabetes medicada, bajada de azúcar: sudor frío, temblor, confusión.',consecuencias:'Leves al dejarlo, salvo una bajada de azúcar.',hacer:['Si hay confusión, desmayo o convulsiones (posible bajada de azúcar): 112. Si está consciente y traga bien, dale azúcar o zumo.','Si el malestar es intenso o se ha tomado mucha cantidad, llama al 91 562 04 20 (Información Toxicológica, 24 h). No provoques el vómito.','Deja de tomarlo.','Molestias leves: agua y dieta blanda.'],frenar:'Suspender; la bajada de azúcar se corrige con azúcar rápido.'},
 fuente:'Según la monografía de la EMA (HMPC) sobre marrubio: expectorante en la tos del resfriado (hasta 1 semana) y para digestiones pesadas y falta de apetito (hasta 2 semanas); solo a partir de 12 años; precaución en enfermedades biliares.'};
 
 window.REM['te-roca']={
 resumen:'Digestivo de sobremesa tradicional del Pirineo y Prepirineo.',
-dosis:{adulto:'Infusión: 3–4 tallos (1–2 g) en 200 ml, una taza después de comer.',max:'1–2 tazas al día.',ninos:'No: no hay datos de seguridad.',duracion:'Uso ocasional. Si las molestias digestivas duran más de 2 semanas, consulta.',inter:'No en embarazo ni lactancia (sin datos). Evítalo si tienes alergia a las compuestas.'},
+dosis:{adulto:'Infusión: 3–4 tallos (1–2 g) en 200 ml, una taza después de comer.',max:'4 g de planta seca al día (2 tazas de 2 g).',ninos:'No: no hay datos de seguridad.',duracion:'Uso ocasional. Si las molestias digestivas duran más de 2 semanas, consulta.',inter:'No en embarazo ni lactancia (sin datos). Evítalo si tienes alergia a las compuestas.'},
 recetas:[
 {t:'Té de roca de sobremesa',para:'Después de una comida copiosa',ing:['3–4 tallos secos','200 ml de agua'],pasos:['Pon los tallos en el agua fría y lleva a ebullición.','Apaga y deja reposar 5 minutos tapado.','Cuela y tómalo solo o con un poco de miel.'],consejo:'Es una planta escasa: recoge poco, de muchas matas distintas, y sin arrancar. La miel, nunca a menores de 1 año.',conserva:'Recién hecho.'},
 {t:'Té de roca con menta',para:'Digestivo refrescante',ing:['2 tallos de té de roca','3–4 hojas de herba sana','200 ml de agua'],pasos:['Pon todo en la tetera.','Vierte el agua recién hervida y tapa 5 minutos.','Cuela y sirve.'],consejo:'Sin la menta si tienes reflujo.',conserva:'Recién hecho.'},
@@ -334,14 +334,14 @@ uses:'Digestivo y contra los gases; condimento.',
 cult:'Sol o semisombra, cualquier suelo bien drenado; aguanta bien la poda y la maceta. Por esquejes o semillas. Hay pies macho y hembra: solo las hembras dan frutos.',
 cul:'Con sus ramas se coronaba a los vencedores (de ahí «laureado»). En Cataluña se llevan ramas de llorer a bendecir el Diumenge de Rams junto con los palmones.',
 prec:'Como condimento, sin problema: retira siempre las hojas enteras del plato, porque son duras y cortantes. Como remedio, solo adultos y de forma ocasional; no en embarazo ni lactancia. El aceite de sus frutos o su esencia pueden irritar la piel.',
-prob:['digestion','gases'],ci:{emb:'x',lact:'x',nin:'x'},
+prob:['digestion','gases'],ci:{emb:'x',lact:'x',nin:'x',ado:'x'},
 tr:{porte:['arbol','arbusto'],flor:['amarilla'],umb:['no'],hoja:['entera'],olor:['si'],cuad:['no'],def:['no'],hab:['cultivada','bosque','humedo']}}
 );
 window.PACKS.push({n:9,fecha:'2026-12-11 02:30',titulo:'El poleo y dos nuevas: valeriana y laurel',ids:['poliol','valeriana','llorer'],nota:'Cerramos las 25 plantas con el poleo (para usarlo poco o nada) y empiezan las nuevas: la valeriana para dormir y el laurel, con su confusión peligrosa con el laurel cerezo y la adelfa.'});
 
 window.REM['poliol']={
 resumen:'Tradicionalmente digestivo y contra los gases. Hoy se desaconseja tomarlo: hay alternativas más seguras. En casa, como repelente.',
-dosis:{adulto:'Mejor no tomarlo. Si aun así se toma: solo adultos sanos, ½ cucharadita en 150 ml, máximo 1 taza al día y no más de 2–3 días.',max:'1 taza al día, 2–3 días como mucho.',ninos:'Nunca: se han descrito muertes de lactantes por infusiones caseras de poleo.',duracion:'Máximo 2–3 días.',inter:'Nunca en embarazo (es abortivo), lactancia o enfermedad del hígado, ni con alcohol ni con medicamentos que cargan el hígado (por ejemplo, paracetamol en dosis altas). El aceite esencial, jamás.'},
+dosis:{adulto:'Mejor no tomarlo. Si aun así se toma: solo adultos sanos, ½ cucharadita en 150 ml, máximo 1 taza al día y no más de 2–3 días.',max:'1 taza al día de ½ cucharadita (unos 0,5 g de hoja seca), 2–3 días como mucho.',ninos:'Nunca: se han descrito muertes de lactantes por infusiones caseras de poleo.',duracion:'Máximo 2–3 días.',inter:'Nunca en embarazo (es abortivo), lactancia o enfermedad del hígado, ni con alcohol ni con medicamentos que cargan el hígado (por ejemplo, paracetamol en dosis altas). El aceite esencial, jamás.'},
 recetas:[
 {t:'Sustituto seguro: herba sana y farigola',para:'Gases y pesadez, sin los riesgos del poleo',ing:['1 cucharadita de herba sana seca','½ cucharadita de farigola seca','200 ml de agua'],pasos:['Vierte el agua recién hervida sobre las hierbas.','Tapa 5–10 minutos y cuela.','Tómala después de comer.'],consejo:'Es la alternativa que recomendamos en lugar del poleo (en adultos).',conserva:'Recién hecha.'},
 {t:'Infusión ocasional de poleo (solo adultos sanos)',para:'Si aun así quieres tomarlo',ing:['½ cucharadita rasa de poleo seco','150 ml de agua'],pasos:['Vierte el agua recién hervida, tapa 5 minutos y cuela.','Toma una sola taza en el día.','No repitas más de 2–3 días.'],consejo:'Nunca en embarazo, lactancia, niños ni si bebes alcohol o tienes el hígado delicado.',conserva:'Recién hecha.'},
@@ -352,7 +352,7 @@ fuente:'La EMA ha publicado una declaración específica sobre la pulegona y el 
 
 window.REM['valeriana']={
 resumen:'Nervios leves y dificultad para dormir.',
-dosis:{adulto:'Infusión: 1–3 g de raíz seca (½–1 cucharadita) en 150 ml, hasta 3 veces al día; para dormir, una taza 30–60 minutos antes de acostarte.',max:'3 tazas al día.',ninos:'No en menores de 12 años.',duracion:'El efecto sobre el sueño suele notarse al cabo de unos días. Si los nervios o el insomnio siguen o empeoran tras 2 semanas, consulta.',inter:'No conduzcas ni manejes máquinas. No la mezcles con alcohol, sedantes ni somníferos. No en embarazo ni lactancia.'},
+dosis:{adulto:'Infusión: 1–3 g de raíz seca (½–1 cucharadita) en 150 ml, hasta 3 veces al día; para dormir, una taza 30–60 minutos antes de acostarte.',max:'9 g de raíz seca al día (3 tazas de 3 g).',ninos:'No en menores de 12 años.',duracion:'El efecto sobre el sueño suele notarse al cabo de unos días. Si los nervios o el insomnio siguen o empeoran tras 2 semanas, consulta.',inter:'No conduzcas ni manejes máquinas. No la mezcles con alcohol, sedantes ni somníferos. No en embarazo ni lactancia.'},
 recetas:[
 {t:'Infusión para dormir',para:'Insomnio leve y nervios',ing:['½–1 cucharadita de raíz seca troceada','150 ml de agua'],pasos:['Vierte el agua recién hervida sobre la raíz.','Tapa y deja 10–15 minutos.','Cuela y tómala 30–60 minutos antes de acostarte.'],consejo:'Su olor es fuerte: mézclala con tarongina, herba sana o un poco de miel (nunca a menores de 1 año).',conserva:'Recién hecha.'},
 {t:'Maceración en frío',para:'Menos olor y un sabor más suave',ing:['1 cucharadita de raíz seca troceada','200 ml de agua fría'],pasos:['Deja la raíz en el agua fría toda la noche (8–12 horas).','Cuela por la mañana y guárdala en la nevera.','Por la noche, entíbiala y tómala antes de dormir.'],consejo:'Se tolera mejor en el estómago.',conserva:'24 h en la nevera.'},
@@ -364,7 +364,7 @@ fuente:'Según la EMA (HMPC), la raíz de valeriana en infusión es de uso tradi
 
 window.REM['llorer']={
 resumen:'Digestivo y contra los gases después de comer; condimento.',
-dosis:{adulto:'Infusión: 1–2 hojas secas (0,5–1 g) en 200 ml, después de comer, hasta 2 veces al día.',max:'2 tazas al día, de forma ocasional.',ninos:'Como condimento, sí (retirando la hoja). Como remedio, no.',duracion:'Uso puntual. Si las molestias duran más de 2 semanas, consulta.',inter:'No como remedio en embarazo ni lactancia. Antes de nada, comprueba que es laurel y no laurel cerezo ni adelfa.'},
+dosis:{adulto:'Infusión: 1–2 hojas secas (0,5–1 g) en 200 ml, después de comer, hasta 2 veces al día.',max:'2 g de hoja seca al día (2 tazas de 1 g), de forma ocasional.',ninos:'Como condimento, sí (retirando la hoja). Como remedio, no.',duracion:'Uso puntual. Si las molestias duran más de 2 semanas, consulta.',inter:'No como remedio en embarazo ni lactancia. Antes de nada, comprueba que es laurel y no laurel cerezo ni adelfa.'},
 recetas:[
 {t:'Infusión digestiva de laurel',para:'Pesadez y gases tras una comida copiosa',ing:['1–2 hojas secas de laurel','200 ml de agua','Una tira de piel de limón (opcional)'],pasos:['Parte las hojas en trozos y ponlas con la piel de limón.','Vierte el agua recién hervida y tapa 10 minutos.','Cuela y tómala después de comer.'],consejo:'Parte una hoja y huélela antes de usar: debe oler a laurel de cocina, nunca a almendra amarga.',conserva:'Recién hecha.'},
 {t:'Laurel en legumbres y guisos',para:'Cocina más digestiva',ing:['1–2 hojas por olla'],pasos:['Añade las hojas al principio de la cocción.','Retíralas antes de servir.'],consejo:'No te comas la hoja: es dura y puede herir la garganta.',conserva:'Como el guiso.'},
@@ -410,14 +410,14 @@ uses:'Digestiones pesadas y gases; condimento.',
 cult:'Sol, calor, riego regular sin encharcar. Siembra en primavera cuando ya no hiela; muere con el primer frío. Quita las flores para alargar la cosecha.',
 cul:'Es tradición tener una maceta de alfàbrega en la ventana o el balcón en verano: se dice que su olor ahuyenta los mosquitos.',
 prec:'En la cocina, sin problema. Como remedio, solo adultos y de forma ocasional: contiene estragol, por lo que la EMA pide reducir su uso medicinal en niños, embarazo y lactancia. El aceite esencial, nunca por boca.',
-prob:['digestion','gases'],ci:{emb:'x',lact:'x',nin:'x',lab:'x'},
+prob:['digestion','gases'],ci:{emb:'x',lact:'x',nin:'x',ado:'x',lab:'x'},
 tr:{porte:['hierba'],flor:['blanca','rosa'],umb:['no'],hoja:['entera'],olor:['si'],cuad:['si'],def:['no'],hab:['cultivada']}}
 );
 window.PACKS.push({n:10,fecha:'2026-12-11 03:00',titulo:'Del huerto y la terraza',ids:['marialluisa','aloe','alfabrega'],nota:'Tres plantas que no se recogen en el monte sino que se cultivan: la hierba luisa para la digestión y el sueño, el aloe solo por fuera, y la albahaca, más cocina que remedio.'});
 
 window.REM['marialluisa']={
 resumen:'Digestiones pesadas, nervios leves y dificultad para dormir.',
-dosis:{adulto:'Infusión: 1–1,5 g de hoja seca (1–2 cucharaditas) en 150 ml. Para dormir, media hora antes de acostarte; para la digestión, después de comer, hasta 3 al día.',max:'3 tazas al día.',ninos:'No recomendada como remedio en menores de 12 años.',duracion:'Si los síntomas duran más de 2 semanas, consulta.',inter:'Puede dar sueño: si te pasa, no conduzcas. Embarazo y lactancia: no recomendada como remedio por falta de datos.'},
+dosis:{adulto:'Infusión: 1–1,5 g de hoja seca (1–2 cucharaditas) en 150 ml. Para dormir, media hora antes de acostarte; para la digestión, después de comer, hasta 3 al día.',max:'4,5 g de hoja seca al día (3 tazas de 1,5 g).',ninos:'No recomendada como remedio en menores de 12 años.',duracion:'Si los síntomas duran más de 2 semanas, consulta.',inter:'Puede dar sueño: si te pasa, no conduzcas. Embarazo y lactancia: no recomendada como remedio por falta de datos.'},
 recetas:[
 {t:'Infusión de sobremesa',para:'Pesadez y gases',ing:['1–2 cucharaditas de hoja seca (o 6–8 hojas frescas)','150 ml de agua'],pasos:['Vierte el agua recién hervida sobre las hojas.','Tapa y deja 5–10 minutos.','Cuela y tómala después de comer.'],consejo:'Combina muy bien con herba sana o con una rodaja de limón.',conserva:'Recién hecha; fría, 24 h en la nevera.'},
 {t:'Infusión para dormir',para:'Nervios y dificultad para conciliar el sueño',ing:['1 cucharadita de hoja seca','½ cucharadita de tarongina o til·la (opcional)','150 ml de agua'],pasos:['Prepara la infusión tapada 10 minutos.','Cuela.','Tómala media hora antes de acostarte.'],consejo:'Sola ya relaja; con tarongina o tila, un poco más.',conserva:'Recién hecha.'},
@@ -440,7 +440,7 @@ fuente:'Aloe vera para uso externo. El látex (jugo amarillo) es laxante y la UE
 
 window.REM['alfabrega']={
 resumen:'Digestiones pesadas y gases; sobre todo, condimento.',
-dosis:{adulto:'Infusión ocasional: 1 cucharadita de hoja seca (o 6–8 hojas frescas) en 150 ml, después de comer, como mucho 2 al día y unos pocos días.',max:'2 tazas al día, uso ocasional.',ninos:'Como alimento, sí. Como remedio, no (por el estragol).',duracion:'Unos días. Si las molestias duran más de 1 semana, consulta.',inter:'Como remedio, no en embarazo ni lactancia (estragol). Evítala si tienes alergia a las labiadas. El aceite esencial, nunca por boca.'},
+dosis:{adulto:'Infusión ocasional: 1 cucharadita de hoja seca (o 6–8 hojas frescas) en 150 ml, después de comer, como mucho 2 al día y unos pocos días.',max:'2 g de hoja seca al día (2 tazas de 1 g), uso ocasional.',ninos:'Como alimento, sí. Como remedio, no (por el estragol).',duracion:'Unos días. Si las molestias duran más de 1 semana, consulta.',inter:'Como remedio, no en embarazo ni lactancia (estragol). Evítala si tienes alergia a las labiadas. El aceite esencial, nunca por boca.'},
 recetas:[
 {t:'Infusión de sobremesa',para:'Pesadez y gases',ing:['6–8 hojas frescas o 1 cucharadita seca','150 ml de agua'],pasos:['Vierte el agua recién hervida sobre las hojas.','Tapa y deja 5 minutos.','Cuela y tómala después de comer.'],consejo:'Uso ocasional en adultos. Combina con herba sana.',conserva:'Recién hecha.'},
 {t:'Pesto clásico',para:'Cocina',ing:['50 g de hojas frescas','30 g de piñones','1 diente de ajo','50 g de queso parmesano rallado','100 ml de aceite de oliva','Sal'],pasos:['Tritura las hojas con el ajo y los piñones.','Añade el queso y, poco a poco, el aceite.','Sala al gusto.'],consejo:'Guárdalo cubierto de una capa de aceite y en la nevera.',conserva:'3–4 días en la nevera; 3 meses congelado en cubitos.'},
@@ -492,17 +492,17 @@ window.PACKS.push({n:11,fecha:'2026-12-11 03:30',titulo:'Olivo, cardo mariano y 
 
 window.REM['olivera']={
 resumen:'Retención leve de líquidos, después de que el médico haya descartado otras causas.',
-dosis:{adulto:'Decocción: 1 cucharada de hoja seca troceada (unos 3–4 g) en 250 ml, 2–3 veces al día, bebiendo además agua suficiente.',max:'3 tazas al día.',ninos:'Solo adultos.',duracion:'Si la retención dura más de 1 semana o empeora, al médico.',inter:'Puede sumar efecto a la medicación para la tensión y la diabetes. No si te han indicado beber poco (corazón o riñón). No en embarazo ni lactancia.'},
+dosis:{adulto:'Decocción: 1 cucharada de hoja seca troceada (unos 3–4 g) en 250 ml, 2–3 veces al día, bebiendo además agua suficiente.',max:'12 g de hoja seca al día (3 tazas de 4 g).',ninos:'Solo adultos.',duracion:'Si la retención dura más de 1 semana o empeora, al médico.',inter:'Puede sumar efecto a la medicación para la tensión y la diabetes. No si te han indicado beber poco (corazón o riñón). No en embarazo ni lactancia.'},
 recetas:[
 {t:'Decocción de hoja de olivo',para:'Retención leve de líquidos',ing:['1 cucharada de hoja seca troceada','250 ml de agua'],pasos:['Pon la hoja en el agua fría y lleva a ebullición.','Hierve 5–10 minutos a fuego bajo y deja reposar 10 tapado.','Cuela y tómala hasta 3 veces al día.'],consejo:'Es muy amarga. Si tomas pastillas para la tensión, controla la tensión estos días.',conserva:'24 h en la nevera.'},
 {t:'Secar las hojas de la poda',para:'Reserva',ing:['Ramitas de la poda de invierno'],pasos:['Usa solo árboles no tratados con fitosanitarios.','Separa las hojas sanas y sécalas a la sombra en capa fina.','Cuando crujan, trocéalas y guárdalas en tarro.'],consejo:'Lava antes las hojas si hay polvo de camino.',conserva:'12 meses.'}
 ],
-sobre:{hay:'No se han descrito intoxicaciones. Con mucha cantidad o con medicación puede bajar demasiado la tensión o el azúcar.',sintomas:'Mareo al levantarse, debilidad, sudor frío o temblor; molestias de estómago.',consecuencias:'Caídas por mareo; bajada de azúcar en diabéticos medicados.',hacer:['Si hay desmayo, confusión o convulsiones: 112. Si está consciente y es diabético, dale azúcar.','Deja de tomarla y túmbate si te mareas.','Si tomas medicación para la tensión o la diabetes, coméntalo con tu médico.'],frenar:'Suspender; los efectos ceden en horas.'},
+sobre:{hay:'No se han descrito intoxicaciones. Con mucha cantidad o con medicación puede bajar demasiado la tensión o el azúcar.',sintomas:'Mareo al levantarse, debilidad, sudor frío o temblor; molestias de estómago.',consecuencias:'Caídas por mareo; bajada de azúcar en diabéticos medicados.',hacer:['Si hay desmayo, confusión o convulsiones: 112. Si está consciente y es diabético, dale azúcar.','Si el malestar es intenso o se ha tomado mucha cantidad, llama al 91 562 04 20 (Información Toxicológica, 24 h). No provoques el vómito.','Deja de tomarla y túmbate si te mareas.','Si tomas medicación para la tensión o la diabetes, coméntalo con tu médico.'],frenar:'Suspender; los efectos ceden en horas.'},
 fuente:'Según la EMA (HMPC), la hoja de olivo es de uso tradicional para favorecer la eliminación de agua en la retención leve, solo en adultos, tras descartar enfermedades graves y consultando si dura más de 1 semana.'};
 
 window.REM['card-maria']={
 resumen:'Digestiones pesadas y sensación de hartazgo; apoyo a la función del hígado, después de que el médico descarte una enfermedad.',
-dosis:{adulto:'Decocción: 1 cucharadita de semillas recién machacadas (unos 3 g) en 150 ml, 3 veces al día, 30 minutos antes de comer.',max:'3 tazas al día.',ninos:'Solo adultos.',duracion:'Si las molestias duran más de 2 semanas, consulta. Nunca en lugar de un diagnóstico si hay ictericia (piel amarilla), dolor fuerte o fiebre.',inter:'Contraindicado con alergia a las compuestas. No en embarazo ni lactancia. Puede ablandar las heces.'},
+dosis:{adulto:'Decocción: 1 cucharadita de semillas recién machacadas (unos 3 g) en 150 ml, 3 veces al día, 30 minutos antes de comer.',max:'10 g de semillas al día (3 tazas de 3–3,5 g).',ninos:'Solo adultos.',duracion:'Si las molestias duran más de 2 semanas, consulta. Nunca en lugar de un diagnóstico si hay ictericia (piel amarilla), dolor fuerte o fiebre.',inter:'Contraindicado con alergia a las compuestas. No en embarazo ni lactancia. Puede ablandar las heces.'},
 recetas:[
 {t:'Decocción de semillas',para:'Pesadez y digestión lenta',ing:['1 cucharadita de semillas','150 ml de agua'],pasos:['Machaca las semillas en un mortero justo antes.','Hiérvelas en el agua 5 minutos y deja reposar 10 tapado.','Cuela y tómala antes de las comidas.'],consejo:'Sus principios pasan poco al agua: la infusión es suave. Para algo más eficaz, el médico o farmacéutico pueden indicar un preparado estandarizado.',conserva:'Recién hecha.'},
 {t:'Recoger las semillas sin pincharse',para:'Reserva',ing:['Cabezuelas secas de verano','Guantes gruesos','Bolsa de papel'],pasos:['Comprueba la planta: alta, con hojas manchadas de blanco.','Corta las cabezuelas secas y sacúdelas dentro de la bolsa.','Separa las semillas de los pelos con un colador y sécalas unos días.'],consejo:'Nunca recojas raíces de cardos de roseta pegada al suelo: puede ser el cardo de liga, mortal.',conserva:'Enteras, 2 años en tarro.'},
@@ -513,13 +513,13 @@ fuente:'Según la EMA (HMPC), el fruto de cardo mariano es de uso tradicional pa
 
 window.REM['agrimonia']={
 resumen:'Diarrea leve; gargarismos para boca y garganta; compresas para pequeñas heridas y piel irritada.',
-dosis:{adulto:'Infusión: 2–3 g de sumidad seca (1–2 cucharaditas) en 250 ml, hasta 3 veces al día. Gargarismos y compresas: el doble de concentrada.',max:'3 tazas al día.',ninos:'Solo a partir de 12 años.',duracion:'Diarrea: si dura más de 3 días, al médico. Boca, garganta o piel: si dura más de 1 semana, consulta.',inter:'Por sus taninos, tómala separada al menos 1 hora de otros medicamentos. No en embarazo ni lactancia como remedio.'},
+dosis:{adulto:'Infusión: 2–3 g de sumidad seca (1–2 cucharaditas) en 250 ml, hasta 3 veces al día. Gargarismos y compresas: el doble de concentrada.',max:'9 g de sumidad seca al día (3 tazas de 3 g).',ninos:'Solo a partir de 12 años.',duracion:'Diarrea: si dura más de 3 días, al médico. Boca, garganta o piel: si dura más de 1 semana, consulta.',inter:'Por sus taninos, tómala separada al menos 1 hora de otros medicamentos. No en embarazo ni lactancia como remedio.'},
 recetas:[
 {t:'Infusión para la diarrea leve',para:'Diarrea sin fiebre ni sangre',ing:['1–2 cucharaditas de sumidad seca','250 ml de agua'],pasos:['Vierte el agua recién hervida sobre la planta.','Tapa y deja 10 minutos.','Cuela y tómala a sorbos, hasta 3 al día.'],consejo:'Lo más importante en una diarrea es beber: suero oral de farmacia o agua con sales. Si hay fiebre, sangre, mucho decaimiento o dura más de 3 días, al médico.',conserva:'Recién hecha.'},
 {t:'Gargarismos de agrimonia',para:'Garganta irritada, encías, aftas',ing:['1 cucharada de sumidad seca','200 ml de agua'],pasos:['Prepara una infusión concentrada, tapada 10 minutos.','Cuela y deja templar.','Haz gárgaras 3–4 veces al día y escupe.'],consejo:'Es astringente: deja la boca seca un rato, es normal.',conserva:'Del día.'},
 {t:'Compresas para la piel',para:'Pequeñas heridas e irritaciones',ing:['1 cucharada de sumidad seca','200 ml de agua','Gasas limpias'],pasos:['Prepara la infusión concentrada y cuela con filtro fino.','Déjala enfriar.','Aplica una gasa empapada 10 minutos, 2–3 veces al día.'],consejo:'Limpia antes la herida con agua y jabón. No en heridas profundas o infectadas.',conserva:'24 h en la nevera.'}
 ],
-sobre:{hay:'No se han descrito sobredosis ni efectos adversos. En mucha cantidad, los taninos pueden estreñir o irritar el estómago.',sintomas:'Estreñimiento, ardor o náuseas. Si en realidad era eupatori: daño del hígado días o semanas después (cansancio, piel amarilla).',consecuencias:'Leves al dejarla; la confusión con eupatori es seria.',hacer:['Deja de tomarla.','Molestias leves: agua y dieta blanda.','Si sospechas que era eupatori, llama al 91 562 04 20 aunque no haya síntomas.'],frenar:'Suspender.'},
+sobre:{hay:'No se han descrito sobredosis ni efectos adversos. En mucha cantidad, los taninos pueden estreñir o irritar el estómago.',sintomas:'Estreñimiento, ardor o náuseas. Si en realidad era eupatori: daño del hígado días o semanas después (cansancio, piel amarilla).',consecuencias:'Leves al dejarla; la confusión con eupatori es seria.',hacer:['Deja de tomarla.','Si hay hinchazón de cara o dificultad para respirar: 112.','Molestias leves: agua y dieta blanda.','Si sospechas que era eupatori, llama al 91 562 04 20 aunque no haya síntomas.'],frenar:'Suspender.'},
 fuente:'Según la EMA (HMPC), la agrimonia es de uso tradicional por boca para la diarrea leve, en gargarismos para boca y garganta y en la piel para pequeñas heridas, desde 12 años; consultar si la diarrea dura más de 3 días o lo demás más de 1 semana.'};
 
 /* ===== Pack 12: bardana, fumaria, lúpulo ===== */
@@ -546,7 +546,7 @@ uses:'Digestiones pesadas y molestias por mal flujo de la bilis.',
 cult:'Crece sola en huertos; no hace falta cultivarla.',
 cul:'Su nombre (fumus terrae, «humo de la tierra») viene de su color gris azulado y de que, al arrancarla, se decía que olía a humo.',
 prec:'Solo adultos y en curas cortas. No con obstrucción de vías biliares, cálculos o enfermedad del hígado sin consejo médico. No en embarazo ni lactancia. Contiene alcaloides: no superes la dosis.',
-prob:['digestion'],ci:{emb:'x',lact:'x',nin:'x',hig:'x'},
+prob:['digestion'],ci:{emb:'x',lact:'x',nin:'x',ado:'x',hig:'x'},
 tr:{porte:['hierba'],flor:['rosa','lila'],umb:['no'],hoja:['dividida'],olor:['no'],cuad:['no'],def:['no'],hab:['ruderal','cultivada']}},
 {id:'llupol',ca:'Llúpol',es:'Lúpulo',sci:'Humulus lupulus',fam:'Cannabáceas',col:'#c8dc8c',risk:2,tags:['rel'],parts:'Conos (inflorescencias femeninas)',harv:[8,9],flor:[7,8],
 hab:'Trepadora de riberas, setos y bosques de ribera húmedos; también cultivada.',
@@ -565,7 +565,7 @@ window.PACKS.push({n:12,fecha:'2026-12-11 04:00',titulo:'Bardana, fumaria y lúp
 
 window.REM['bardana']={
 resumen:'Falta de apetito; tradicionalmente, como depurativa y para aumentar la orina.',
-dosis:{adulto:'Decocción: 1 cucharadita de raíz seca troceada (2–3 g) en 150 ml, 2–3 veces al día, antes de comer.',max:'3 tazas al día.',ninos:'Solo adultos: la EMA no la recomienda en menores de 18 años.',duracion:'Si los síntomas duran más de 2 semanas, consulta.',inter:'Contraindicada con alergia a las compuestas. No en embarazo ni lactancia. Puede bajar el azúcar.'},
+dosis:{adulto:'Decocción: 1 cucharadita de raíz seca troceada (2–3 g) en 150 ml, 2–3 veces al día, antes de comer.',max:'9 g de raíz seca al día (3 tazas de 3 g).',ninos:'Solo adultos: la EMA no la recomienda en menores de 18 años.',duracion:'Si los síntomas duran más de 2 semanas, consulta.',inter:'Contraindicada con alergia a las compuestas. No en embarazo ni lactancia. Puede bajar el azúcar.'},
 recetas:[
 {t:'Decocción de raíz',para:'Abrir el apetito',ing:['1 cucharadita de raíz seca troceada','150 ml de agua'],pasos:['Pon la raíz en agua fría y lleva a ebullición.','Hierve 10 minutos a fuego bajo y deja reposar 10 tapado.','Cuela y tómala 20–30 minutos antes de comer.'],consejo:'Mejor raíz comprada en herbolario o farmacia que recogida, por el riesgo de mezclarla con belladona.',conserva:'24 h en la nevera.'},
 {t:'Raíz de bardana como verdura',para:'Cocina (como en Japón)',ing:['Raíz fresca de plantas de primer año, bien identificadas','Zanahoria, aceite, salsa de soja'],pasos:['Raspa la piel y corta la raíz en bastoncitos finos; déjalos en agua para que no se oscurezcan.','Saltéalos con la zanahoria 5–8 minutos.','Aliña con un poco de soja.'],consejo:'Solo de rosetas con hojas enormes en forma de corazón y blanquecinas por debajo, en un sitio donde hayas visto bardana con llapassots: el envés blanquecino solo no basta (la dedalera también lo tiene). Nunca raíces sueltas sin la planta.',conserva:'Recién hecha.'},
@@ -586,7 +586,7 @@ fuente:'Según la monografía de la EMA (HMPC) sobre fumaria (revisión de 2023)
 
 window.REM['llupol']={
 resumen:'Nervios leves y dificultad para dormir.',
-dosis:{adulto:'Nervios: 0,5 g (½ cucharadita) en 150 ml, hasta 4 veces al día, sin pasar de 2 g al día. Para dormir: 0,5–1 g, 30–60 minutos antes de acostarte.',max:'3 tazas al día.',ninos:'Solo a partir de 12 años.',duracion:'Si los síntomas duran más de 2 semanas o empeoran, consulta.',inter:'No conduzcas. No con alcohol, sedantes ni somníferos. No en embarazo ni lactancia. Evítalo con enfermedades dependientes de hormonas (efecto parecido a estrógenos).'},
+dosis:{adulto:'Nervios: 0,5 g (½ cucharadita) en 150 ml, hasta 4 veces al día, sin pasar de 2 g al día. Para dormir: 0,5–1 g, 30–60 minutos antes de acostarte.',max:'2 g de conos secos al día (4 tazas de 0,5 g).',ninos:'Solo a partir de 12 años.',duracion:'Si los síntomas duran más de 2 semanas o empeoran, consulta.',inter:'No conduzcas. No con alcohol, sedantes ni somníferos. No en embarazo ni lactancia. Evítalo con enfermedades dependientes de hormonas (efecto parecido a estrógenos).'},
 recetas:[
 {t:'Infusión para dormir',para:'Insomnio leve',ing:['½–1 cucharadita de conos secos','150 ml de agua'],pasos:['Vierte el agua recién hervida sobre los conos.','Tapa y deja 10 minutos.','Cuela y tómala 30–60 minutos antes de acostarte.'],consejo:'Es amarga: combina bien con tarongina, valeriana o miel (nunca a menores de 1 año).',conserva:'Recién hecha.'},
 {t:'Saquito de lúpulo para la almohada',para:'Dormir mejor sin tomar nada',ing:['Un puñado de conos secos','Saquito de tela fina'],pasos:['Llena el saquito con los conos.','Ciérralo bien.','Ponlo dentro de la funda de la almohada; renuévalo cada mes.'],consejo:'Fuera del alcance de perros: el lúpulo es muy tóxico para ellos.',conserva:'1 mes de olor.'},
@@ -638,7 +638,7 @@ window.PACKS.push({n:13,fecha:'2026-12-11 04:30',titulo:'Regaliz, genciana y ár
 
 window.REM['regalessia']={
 resumen:'Ardor y digestión pesada; tos con mucosidad.',
-dosis:{adulto:'Ardor y digestión: 1,5–2 g de raíz troceada (1 cucharadita rasa) en 150 ml, hasta 2–3 veces al día. Tos: 1,5–4,5 g por taza.',max:'No más de 3 tazas al día ni de 4 semanas seguidas.',ninos:'Solo adultos.',duracion:'Máximo 4 semanas. Si la tos dura más de 1 semana o el ardor más de 2, al médico.',inter:'No con tensión alta, enfermedad del corazón, riñón o hígado, potasio bajo, embarazo o lactancia. Interacciona con diuréticos, digoxina, corticoides, laxantes y medicación de la tensión. Cuenta también el regaliz de caramelos, chicles y bebidas. Tampoco si puedes quedarte embarazada y no usas anticonceptivos.'},
+dosis:{adulto:'Ardor y digestión: 1,5–2 g de raíz troceada (1 cucharadita rasa) en 150 ml, 2–3 veces al día, después de comer. Tos: la misma dosis, como mucho 1 semana.',max:'6 g de raíz al día (3 tazas de 2 g), contando también los palitos de regaliz. Nunca más de 4 semanas (tos: 1 semana).',ninos:'Solo adultos.',duracion:'Máximo 4 semanas. Si la tos dura más de 1 semana o el ardor más de 2, al médico.',inter:'No con tensión alta, enfermedad del corazón, riñón o hígado, potasio bajo, embarazo o lactancia. Interacciona con diuréticos, digoxina, corticoides, laxantes y medicación de la tensión. Cuenta también el regaliz de caramelos, chicles y bebidas. Tampoco si puedes quedarte embarazada y no usas anticonceptivos.'},
 recetas:[
 {t:'Decocción para el ardor',para:'Ardor y pesadez de estómago',ing:['1 cucharadita rasa de raíz seca troceada','150 ml de agua'],pasos:['Pon la raíz en agua fría y lleva a ebullición.','Hierve 5 minutos y deja reposar 10 tapado.','Cuela y tómala después de comer.'],consejo:'Si tienes la tensión alta o tomas diuréticos, no la uses. Mídete la tensión si la tomas varios días.',conserva:'24 h en la nevera.'},
 {t:'Infusión para la tos',para:'Tos con flemas',ing:['½ cucharadita de raíz troceada','1 cucharadita de farigola seca','200 ml de agua'],pasos:['Hierve la raíz 5 minutos en el agua.','Apaga, añade la farigola y tapa 10 minutos.','Cuela y tómala caliente, hasta 3 al día.'],consejo:'Solo adultos. Si hay fiebre alta o ahogo, al médico.',conserva:'Recién hecha.'},
@@ -649,7 +649,7 @@ fuente:'Según la monografía de la EMA (HMPC) sobre raíz de regaliz (revisión
 
 window.REM['genciana']={
 resumen:'Falta de apetito y digestión lenta (amargo).',
-dosis:{adulto:'Infusión o maceración: 0,5–1 g de raíz seca (¼–½ cucharadita) en 150 ml, 1–3 veces al día, 30 minutos antes de comer.',max:'3 tomas al día.',ninos:'Solo adultos: la EMA no la recomienda en menores de 18 años.',duracion:'Si la falta de apetito dura más de 2 semanas, al médico.',inter:'No con úlcera de estómago o duodeno ni ardor fuerte. No en embarazo ni lactancia. Usa solo raíz comprada.'},
+dosis:{adulto:'Infusión o maceración: 0,5–1 g de raíz seca (¼–½ cucharadita) en 150 ml, 1–3 veces al día, 30 minutos antes de comer.',max:'3 g de raíz seca al día (3 tomas de 1 g).',ninos:'Solo adultos: la EMA no la recomienda en menores de 18 años.',duracion:'Si la falta de apetito dura más de 2 semanas, al médico.',inter:'No con úlcera de estómago o duodeno ni ardor fuerte. No en embarazo ni lactancia. Usa solo raíz comprada.'},
 recetas:[
 {t:'Maceración en frío',para:'Abrir el apetito',ing:['½ cucharadita rasa de raíz seca troceada (comprada)','150 ml de agua fría'],pasos:['Deja la raíz en el agua fría 8 horas.','Cuela.','Toma un tercio de vaso media hora antes de comer.'],consejo:'Es extremadamente amarga: con muy poca basta.',conserva:'24 h en la nevera.'},
 {t:'Infusión amarga',para:'Digestión lenta',ing:['¼ cucharadita de raíz seca','150 ml de agua'],pasos:['Vierte el agua recién hervida sobre la raíz.','Tapa 5 minutos y cuela.','Tómala antes de comer, a sorbos.'],consejo:'No la endulces mucho: el amargor es el efecto.',conserva:'Recién hecha.'}
@@ -679,8 +679,8 @@ prep:'Jarabe de brotes, infusión y vahos.',
 uses:'Tos y catarros con mucosidad; en fricciones, dolores musculares leves.',
 cult:'No se cultiva para esto: se recoge en el bosque con moderación.',
 cul:'El «xarop de brots de pi» y los caramelos de pino son remedios de toda la vida para la tos en las casas de montaña.',
-prec:'Solo a partir de 12 años como remedio. No en embarazo ni lactancia. Evita vahos e inhalaciones con asma o tos ferina. El aceite esencial y la trementina son tóxicos por boca.',
-prob:['tos','resfriado','musculos'],ci:{emb:'x',lact:'x',nin:'x',asma:'p'},
+prec:'Solo a partir de 12 años como remedio. No en embarazo ni lactancia. Evita vahos e inhalaciones con asma o tos ferina. El aceite esencial y la trementina son tóxicos por boca. Nada de vahos ni pomadas de pino en bebés ni en menores de 3 años.',
+prob:['tos','resfriado','musculos'],ci:{emb:'x',lact:'x',nin:'x',lab:'x',asma:'p'},
 tr:{porte:['arbol'],flor:['ninguna','verde'],umb:['no'],hoja:['lineal'],olor:['si'],cuad:['no'],def:['no'],hab:['bosque','seco']}},
 {id:'ginebre',ca:'Ginebre',es:'Enebro común',sci:'Juniperus communis',fam:'Cupresáceas',col:'#5a6e9e',risk:3,tags:['dig','diu'],parts:'Gálbulos («bayas») maduros',harv:[9,10,11,12],flor:[3,4],
 hab:'Matorrales, pinares claros y pastos de montaña media y alta; también en zonas bajas del interior.',
@@ -704,14 +704,14 @@ uses:'Tos y catarro con mucosidad.',
 cult:'Árbol enorme y que seca el suelo: no se recomienda plantarlo en jardines pequeños.',
 cul:'Se plantó en el siglo XIX para secar zonas pantanosas y obtener madera; las hojas se ponían en agua caliente en los dormitorios de los enfermos.',
 prec:'Nada de eucalipto en menores de 3 años, tampoco hojas humeando en su habitación. La hoja, solo a partir de 12 años. El aceite esencial es MUY tóxico por boca, sobre todo en niños, y nunca debe ponerse en la cara o el pecho de bebés y niños pequeños. No en embarazo ni lactancia como remedio. No con asma sin consejo.',
-prob:['tos','resfriado'],ci:{emb:'x',lact:'x',nin:'x',asma:'p'},
+prob:['tos','resfriado'],ci:{emb:'x',lact:'x',nin:'x',lab:'x',asma:'p'},
 tr:{porte:['arbol'],flor:['blanca'],umb:['no'],hoja:['entera'],olor:['si'],cuad:['no'],def:['no'],hab:['cultivada','ruderal','bosque']}}
 );
 window.PACKS.push({n:14,fecha:'2026-12-11 05:00',titulo:'Resinas y aromas para el pecho',ids:['pi','ginebre','eucaliptus'],nota:'Pino, enebro y eucalipto: tres plantas aromáticas útiles para catarros y digestión, con aceites esenciales muy tóxicos por boca. Y una confusión de las graves: pino con tejo.'});
 
 window.REM['pi']={
 resumen:'Tos y catarros con mucosidad; fricciones para dolores musculares leves.',
-dosis:{adulto:'Infusión: 2–3 g de brotes secos (1 cucharada) en 150 ml, 2–3 veces al día. Jarabe: 1 cucharada sopera 3 veces al día.',max:'3 tomas al día.',ninos:'Solo a partir de 12 años.',duracion:'Si la tos dura más de 1 semana, o hay fiebre alta, ahogo o flemas con sangre, al médico.',inter:'No en embarazo ni lactancia. Con asma, nada de vahos sin consejo. Comprueba que es pino y no tejo.'},
+dosis:{adulto:'Infusión: 2–3 g de brotes secos (1 cucharada) en 150 ml, 2–3 veces al día. Jarabe: 1 cucharada sopera 3 veces al día.',max:'9 g de brotes secos al día (3 tazas de 3 g), o 3 cucharadas soperas de jarabe.',ninos:'Solo a partir de 12 años.',duracion:'Si la tos dura más de 1 semana, o hay fiebre alta, ahogo o flemas con sangre, al médico.',inter:'No en embarazo ni lactancia. Con asma, nada de vahos sin consejo. Comprueba que es pino y no tejo.'},
 recetas:[
 {t:'Jarabe de brotes de pino',para:'Tos de catarro',ing:['100 g de brotes tiernos de primavera','500 ml de agua','400 g de azúcar o miel','Zumo de 1 limón'],pasos:['Lava los brotes, trocéalos y cuécelos en el agua a fuego bajo 30 minutos, tapados.','Cuela apretando bien y vuelve a poner el líquido al fuego con el azúcar hasta que espese un poco (10–15 minutos). Si usas miel, añádela cuando esté tibio.','Añade el limón y envasa en botellas escaldadas. Adultos: 1 cucharada 3 veces al día.'],consejo:'Con miel, nunca a menores de 1 año. Solo a partir de 12 años.',conserva:'Con azúcar, 6 meses cerrado y 1 mes abierto en la nevera. Con miel (sin hervir), siempre en la nevera y como mucho 2 semanas; si fermenta, tíralo.'},
 {t:'Infusión de brotes',para:'Catarro y mucosidad',ing:['1 cucharada de brotes secos','150 ml de agua'],pasos:['Hierve los brotes 3 minutos.','Apaga y deja reposar 10 minutos tapado.','Cuela y tómala caliente, hasta 3 al día.'],consejo:'Endulza con miel si quieres (no a menores de 1 año).',conserva:'Recién hecha.'},
@@ -722,7 +722,7 @@ fuente:'Los brotes de pino no tienen monografía de la EMA; la Comisión E alema
 
 window.REM['ginebre']={
 resumen:'Digestión pesada y gases; aumentar la orina en molestias urinarias leves.',
-dosis:{adulto:'Infusión: 2 g de bayas secas recién machacadas (unas 10–12 bayas) en 150 ml, 2–3 veces al día.',max:'No más de unos 10 g al día ni más de 2 semanas.',ninos:'Solo adultos.',duracion:'Máximo 2 semanas. Si hay fiebre, dolor al orinar o sangre en la orina, al médico.',inter:'Nunca con enfermedad del riñón, embarazo (puede ser abortivo) ni lactancia. No con diuréticos sin consejo. Puede bajar el azúcar.'},
+dosis:{adulto:'Infusión: 2 g de bayas secas recién machacadas (unas 10–12 bayas) en 150 ml, 2–3 veces al día.',max:'Digestión: hasta 10 g de bayas al día. Para orinar más: hasta 6 g al día (3 tazas de 2 g). Nunca más de 2 semanas.',ninos:'Solo adultos.',duracion:'Máximo 2 semanas. Si hay fiebre, dolor al orinar o sangre en la orina, al médico.',inter:'Nunca con enfermedad del riñón, embarazo (puede ser abortivo) ni lactancia. No con diuréticos sin consejo. Puede bajar el azúcar.'},
 recetas:[
 {t:'Infusión de bayas de enebro',para:'Digestión pesada y gases',ing:['10–12 bayas secas','150 ml de agua'],pasos:['Machaca las bayas un poco en un mortero.','Vierte el agua recién hervida y tapa 10 minutos.','Cuela y tómala después de comer.'],consejo:'Bebe además agua suficiente. No más de 2 semanas.',conserva:'Recién hecha.'},
 {t:'Bayas de enebro en la cocina',para:'Carnes de caza, chucrut, adobos',ing:['4–6 bayas por guiso'],pasos:['Aplástalas ligeramente.','Añádelas al adobo o al guiso desde el principio.','Retíralas antes de servir si quieres.'],consejo:'Como condimento, en estas cantidades, no hay problema para adultos sanos.',conserva:'Bayas secas, 2 años.'},
@@ -733,7 +733,7 @@ fuente:'Según la monografía de la EMA (HMPC) sobre gálbulo de enebro: infusi�
 
 window.REM['eucaliptus']={
 resumen:'Tos y catarro con mucosidad.',
-dosis:{adulto:'Infusión: 1,5–3 g de hoja seca troceada (1 cucharadita colmada) en 150 ml, hasta 3 veces al día. Vahos: 1 cucharada de hoja seca troceada (unos 3 g) en agua recién hervida, hasta 3 veces al día.',max:'3 tazas al día.',ninos:'La hoja, solo a partir de 12 años. En menores de 3 años, nada de eucalipto: ni hojas, ni vahos, ni vapores en la habitación, ni aceite esencial o pomadas en la cara o el pecho (puede cerrarles la garganta).',duracion:'Si la tos dura más de 1 semana o hay fiebre alta, ahogo o flemas con sangre, al médico.',inter:'No en embarazo ni lactancia como remedio. Con asma, vahos solo con consejo. El aceite esencial nunca por boca.'},
+dosis:{adulto:'Infusión: 1,5–3 g de hoja seca troceada (1 cucharadita colmada) en 150 ml, hasta 3 veces al día. Vahos: 1 cucharada de hoja seca troceada (unos 3 g) en agua recién hervida, hasta 3 veces al día.',max:'9 g de hoja seca al día (3 tazas de 3 g).',ninos:'La hoja, solo a partir de 12 años. En menores de 3 años, nada de eucalipto: ni hojas, ni vahos, ni vapores en la habitación, ni aceite esencial o pomadas en la cara o el pecho (puede cerrarles la garganta).',duracion:'Si la tos dura más de 1 semana o hay fiebre alta, ahogo o flemas con sangre, al médico.',inter:'No en embarazo ni lactancia como remedio. Con asma, vahos solo con consejo. El aceite esencial nunca por boca.'},
 recetas:[
 {t:'Infusión de eucalipto',para:'Tos con mucosidad',ing:['1 cucharadita colmada de hoja seca troceada','150 ml de agua'],pasos:['Vierte el agua recién hervida sobre la hoja.','Tapa y deja 10 minutos.','Cuela y tómala caliente, con miel si quieres (no a menores de 1 año).'],consejo:'Combina bien con farigola o pino.',conserva:'Recién hecha.'},
 {t:'Vahos de eucalipto',para:'Nariz tapada y catarro',ing:['1 cucharada de hoja seca troceada (unos 3 g)','1 litro de agua recién hervida'],pasos:['Pon las hojas en un bol grande y vierte el agua.','Cúbrete con una toalla y respira el vapor 5–10 minutos.','Hasta 2 veces al día.'],consejo:'Ojos cerrados. No en niños ni con asma sin consejo.',conserva:'En el momento.'},
@@ -785,7 +785,7 @@ window.PACKS.push({n:15,fecha:'2026-12-11 05:30',titulo:'Flores de primavera par
 
 window.REM['violeta']={
 resumen:'Tos seca e irritación de garganta; flores comestibles.',
-dosis:{adulto:'Infusión: 1 cucharadita de flores y hojas secas (1–2 g) en 150 ml, 2–3 veces al día. Jarabe: 1 cucharada 3 veces al día.',max:'3 tomas al día.',ninos:'Sin datos suficientes; mejor a partir de 12 años y nunca jarabe de miel antes de 1 año.',duracion:'Pocos días. Si la tos dura más de 1 semana o hay fiebre alta, ahogo o flemas con sangre, al médico.',inter:'Solo flores y hojas, nunca raíz ni semillas. No en embarazo ni lactancia como remedio.'},
+dosis:{adulto:'Infusión: 1 cucharadita de flores y hojas secas (1–2 g) en 150 ml, 2–3 veces al día. Jarabe: 1 cucharada 3 veces al día.',max:'6 g de flores y hojas secas al día (3 tazas de 2 g), o 3 cucharadas de jarabe.',ninos:'Sin datos suficientes; mejor a partir de 12 años y nunca jarabe de miel antes de 1 año.',duracion:'Pocos días. Si la tos dura más de 1 semana o hay fiebre alta, ahogo o flemas con sangre, al médico.',inter:'Solo flores y hojas, nunca raíz ni semillas. No en embarazo ni lactancia como remedio.'},
 recetas:[
 {t:'Jarabe de violetas',para:'Tos seca y garganta',ing:['Un buen puñado de flores frescas (30 g)','150 ml de agua recién hervida','200 g de azúcar','Unas gotas de limón'],pasos:['Pon las flores en un tarro y vierte el agua caliente (no hirviendo). Tapa y deja 12 horas en la nevera.','Cuela apretando y calienta el líquido con el azúcar a fuego muy bajo hasta disolverlo, sin hervir (se pierde el color).','Añade el limón (vira a rosa) y embotella. Adultos: 1 cucharada 3 veces al día.'],consejo:'También endulza yogures y postres.',conserva:'1 mes en la nevera, en botella escaldada. Si fermenta, hace burbujas o huele raro, tíralo.'},
 {t:'Infusión de violeta',para:'Garganta irritada',ing:['1 cucharadita de flores y hojas secas','150 ml de agua'],pasos:['Vierte el agua recién hervida.','Tapa 10 minutos y cuela.','Tómala tibia con miel (no a menores de 1 año).'],consejo:'Se puede mezclar con malva.',conserva:'Recién hecha.'},
@@ -796,7 +796,7 @@ fuente:'No hay monografía de la EMA para la violeta de olor (sí para el pensam
 
 window.REM['rosella']={
 resumen:'Tos seca y nerviosismo leve (uso tradicional, eficacia no demostrada).',
-dosis:{adulto:'Infusión: 1 cucharadita de pétalos secos (1–1,5 g) en 150 ml, hasta 2–3 veces al día.',max:'3 tazas al día.',ninos:'No: no hay datos de seguridad en niños.',duracion:'Máximo 1 semana. Si la tos o el insomnio duran más, al médico.',inter:'Solo pétalos. No en embarazo ni lactancia. No con alcohol, sedantes ni pastillas para dormir. No conduzcas si te da sueño.'},
+dosis:{adulto:'Infusión: 1 cucharadita de pétalos secos (1–1,5 g) en 150 ml, hasta 2–3 veces al día.',max:'4,5 g de pétalos secos al día (3 tazas de 1,5 g).',ninos:'No: no hay datos de seguridad en niños.',duracion:'Máximo 1 semana. Si la tos o el insomnio duran más, al médico.',inter:'Solo pétalos. No en embarazo ni lactancia. No con alcohol, sedantes ni pastillas para dormir. No conduzcas si te da sueño.'},
 recetas:[
 {t:'Infusión de rosella',para:'Tos seca nocturna',ing:['1 cucharadita de pétalos secos','150 ml de agua'],pasos:['Vierte el agua recién hervida sobre los pétalos.','Tapa 10 minutos y cuela.','Tómala antes de dormir, con miel si quieres.'],consejo:'Queda de color rojo violáceo. Combina bien con malva. La miel, nunca a menores de 1 año.',conserva:'Recién hecha.'},
 {t:'Jarabe de pétalos (adultos)',para:'Tos seca',ing:['30 g de pétalos frescos','200 ml de agua','250 g de azúcar'],pasos:['Vierte el agua recién hervida sobre los pétalos, tapa y deja 12 horas en la nevera.','Cuela apretando y calienta con el azúcar hasta disolverlo.','Embotella. 1 cucharada 2–3 veces al día.'],consejo:'Solo adultos y pocos días.',conserva:'1 mes en la nevera, en botella escaldada. Si fermenta, hace burbujas o huele raro, tíralo.'},
@@ -858,7 +858,7 @@ window.PACKS.push({n:16,fecha:'2026-12-11 08:45',titulo:'Tres suavizantes para l
 
 window.REM['malvi']={
 resumen:'Tos seca e irritación de garganta y boca; ardor de estómago leve.',
-dosis:{adulto:'Macerado en frío: 0,5–3 g de raíz troceada (1 cucharadita) en 150 ml de agua tibia (máximo 40 °C), 30 minutos removiendo; hasta 3 veces al día.',max:'3 tazas al día.',ninos:'Los niños de 3 a 12 años toman dosis menores: consulta antes con el pediatra o el farmacéutico. Con miel, nunca antes de 1 año.',duracion:'Tos o garganta: si dura más de 1 semana, o hay fiebre alta o ahogo, al médico. Estómago: si dura más de 2 semanas, consulta.',inter:'Separa 30–60 minutos de cualquier medicamento: el mucílago retrasa su absorción. Con diabetes, cuidado con los jarabes.'},
+dosis:{adulto:'Macerado en frío: 0,5–3 g de raíz troceada (1 cucharadita) en 150 ml de agua tibia (máximo 40 °C), 30 minutos removiendo; hasta 3 veces al día.',max:'9 g de raíz al día (3 tomas de 3 g).',ninos:'Los niños de 3 a 12 años toman dosis menores: consulta antes con el pediatra o el farmacéutico. Con miel, nunca antes de 1 año.',duracion:'Tos o garganta: si dura más de 1 semana, o hay fiebre alta o ahogo, al médico. Estómago: si dura más de 2 semanas, consulta.',inter:'Separa 30–60 minutos de cualquier medicamento: el mucílago retrasa su absorción. Con diabetes, cuidado con los jarabes.'},
 recetas:[
 {t:'Macerado en frío de raíz',para:'Tos seca y garganta',ing:['1 cucharadita de raíz troceada (2 g)','150 ml de agua tibia (no caliente)'],pasos:['Pon la raíz en una taza con el agua tibia.','Deja 30 minutos removiendo de vez en cuando: se volverá algo espesa.','Cuela y tómala tibia, a sorbos.'],consejo:'No la hiervas: el calor estropea el mucílago y saca el almidón.',conserva:'Recién hecha: se estropea en pocas horas.'},
 {t:'Gárgaras y enjuagues',para:'Boca o garganta irritadas',ing:['2 cucharaditas de raíz','150 ml de agua tibia'],pasos:['Prepara el macerado igual, más concentrado.','Haz gárgaras y enjuagues 3–4 veces al día.','Escupe.'],consejo:'Se puede usar en adultos sin límite estricto; en niños, cuando sepan escupir.',conserva:'Recién hecho.'},
@@ -869,7 +869,7 @@ fuente:'Según la monografía de la EMA (HMPC) sobre raíz de malvavisco: macera
 
 window.REM['trepo']={
 resumen:'Garganta irritada con tos seca en el resfriado.',
-dosis:{adulto:'Infusión: 1,5–2 g de flores secas (1 cucharada) en 150 ml, 3–4 veces al día.',max:'4 tazas al día.',ninos:'Solo a partir de 12 años.',duracion:'Si los síntomas empeoran o duran más de 1 semana, al médico.',inter:'No en embarazo ni lactancia como remedio. Nunca semillas.'},
+dosis:{adulto:'Infusión: 1,5–2 g de flores secas (1 cucharada) en 150 ml, 3–4 veces al día.',max:'8 g de flor seca al día (4 tazas de 2 g).',ninos:'Solo a partir de 12 años.',duracion:'Si los síntomas empeoran o duran más de 1 semana, al médico.',inter:'No en embarazo ni lactancia como remedio. Nunca semillas.'},
 recetas:[
 {t:'Infusión de flores de trepó',para:'Garganta irritada y tos seca',ing:['1 cucharada de flores secas','150 ml de agua'],pasos:['Vierte el agua recién hervida sobre las flores.','Tapa 10 minutos.','Cuela por un trapo fino o un filtro de café (muy importante: los pelillos irritan).'],consejo:'Endulza con miel si quieres (nunca a menores de 1 año).',conserva:'Recién hecha.'},
 {t:'Mezcla pectoral suave',para:'Resfriado con tos seca',ing:['1 cucharadita de flores de trepó','1 cucharadita de flores de malva','½ cucharadita de farigola','200 ml de agua'],pasos:['Vierte el agua recién hervida sobre la mezcla.','Tapa 10 minutos.','Cuela por filtro de papel o tela.'],consejo:'Solo a partir de 12 años (por la farigola y el trepó).',conserva:'Recién hecha.'},
@@ -880,7 +880,7 @@ fuente:'Según la monografía de la EMA (HMPC) sobre flor de gordolobo: uso trad
 
 window.REM['primavera']={
 resumen:'Tos con mucosidad en el resfriado (ayuda a expulsar las flemas).',
-dosis:{adulto:'Infusión: 1 g de flores secas (1 cucharadita rasa) en 150 ml de agua recién hervida, 3 veces al día, mejor después de comer.',max:'3 tazas al día.',ninos:'Solo a partir de 12 años.',duracion:'Si la tos dura más de 1 semana o hay fiebre alta, ahogo o flemas con sangre, al médico.',inter:'Tómala después de comer si tienes el estómago delicado. No en embarazo ni lactancia como remedio.'},
+dosis:{adulto:'Infusión: 1 g de flores secas (1 cucharadita rasa) en 150 ml de agua recién hervida, 3 veces al día, mejor después de comer.',max:'3 g de flor seca al día (3 tazas de 1 g).',ninos:'Solo a partir de 12 años.',duracion:'Si la tos dura más de 1 semana o hay fiebre alta, ahogo o flemas con sangre, al médico.',inter:'Tómala después de comer si tienes el estómago delicado. No en embarazo ni lactancia como remedio.'},
 recetas:[
 {t:'Infusión de prímula',para:'Tos con mucosidad',ing:['1 cucharadita rasa de flores secas con cáliz (1 g)','150 ml de agua'],pasos:['Vierte el agua recién hervida sobre las flores.','Tapa 10 minutos.','Cuela y tómala caliente después de comer.'],consejo:'Puedes endulzarla con miel (no a menores de 1 año).',conserva:'Recién hecha.'},
 {t:'Infusión para el resfriado',para:'Catarro con flemas',ing:['1 cucharadita de prímula','1 cucharadita de flor de saúco','200 ml de agua'],pasos:['Vierte el agua recién hervida.','Tapa 10 minutos y cuela.','Tómala caliente, hasta 3 al día.'],consejo:'Solo adultos y mayores de 12 años.',conserva:'Recién hecha.'},
@@ -924,7 +924,7 @@ prep:'Infusión de hojas, con mucha agua.',
 uses:'Aumentar la orina para «lavar» las vías urinarias en molestias leves.',
 cult:'Árbol de clima fresco; en zonas cálidas sufre.',
 cul:'Su savia de primavera se bebe en países nórdicos; con la corteza se hacía piel de libro y canoas.',
-prec:'Solo a partir de 12 años. NO si te han dicho que bebas poco líquido o tienes edemas por problemas de corazón o riñón. Si hay fiebre, dolor al orinar, sangre en la orina o retención, al médico. Si tienes alergia al polen de abedul, no la tomes.',
+prec:'Solo a partir de 12 años. NO si te han dicho que bebas poco líquido o tienes edemas por problemas de corazón o riñón. Si hay fiebre, dolor al orinar, sangre en la orina o retención, al médico. Si tienes alergia al polen de abedul, no la tomes. No en embarazo ni lactancia como remedio, por falta de datos.',
 prob:['liquidos'],ci:{emb:'p',lact:'p',nin:'x',ren:'x',cor:'p',diur:'p'},
 tr:{porte:['arbol'],flor:['verde','ninguna'],umb:['no'],hoja:['entera'],olor:['no'],cuad:['no'],def:['no'],hab:['bosque','cultivada']}}
 );
@@ -943,7 +943,7 @@ fuente:'La EMA (HMPC) tiene monografías de flor y sumidad de reina de los prado
 
 window.REM['salze']={
 resumen:'Fiebre del resfriado, dolor de cabeza y dolores articulares leves.',
-dosis:{adulto:'Decocción: 1–3 g de corteza troceada (1 cucharadita) en 150 ml, hervir 5 minutos; 2–3 veces al día.',max:'3 tazas al día.',ninos:'Nunca en menores de 18 años (salicilatos).',duracion:'Fiebre: si dura más de 3 días, al médico. Dolor de cabeza: si dura más de 1 día, consulta. Dolor articular: máximo 4 semanas.',inter:'No con aspirina, anticoagulantes, antiinflamatorios ni metotrexato. No con alergia a la aspirina, asma, úlcera, riñón o hígado enfermos, embarazo o lactancia.'},
+dosis:{adulto:'Decocción: 1–3 g de corteza troceada (1 cucharadita) en 150 ml, hervir 5 minutos; 2–3 veces al día.',max:'9 g de corteza al día (3 tazas de 3 g).',ninos:'Nunca en menores de 18 años (salicilatos).',duracion:'Fiebre: si dura más de 3 días, al médico. Dolor de cabeza: si dura más de 1 día, consulta. Dolor articular: máximo 4 semanas.',inter:'No con aspirina, anticoagulantes, antiinflamatorios ni metotrexato. No con alergia a la aspirina, asma, úlcera, riñón o hígado enfermos, embarazo o lactancia.'},
 recetas:[
 {t:'Decocción de corteza de sauce',para:'Fiebre y dolor de cabeza',ing:['1 cucharadita de corteza seca troceada','150 ml de agua'],pasos:['Pon la corteza en agua fría y lleva a hervor.','Hierve 5 minutos a fuego bajo y deja reposar 10.','Cuela y tómala después de comer.'],consejo:'Es muy amarga: puedes añadir un poco de miel (no a menores de 1 año).',conserva:'Recién hecha.'},
 {t:'Infusión mixta para el resfriado',para:'Fiebre y malestar',ing:['½ cucharadita de corteza de sauce','1 cucharadita de flor de saúco','1 cucharadita de tila','250 ml de agua'],pasos:['Hierve la corteza 5 minutos.','Apaga, añade saúco y tila, tapa 10 minutos.','Cuela; hasta 2 al día.'],consejo:'Solo adultos.',conserva:'Recién hecha.'},
@@ -954,7 +954,7 @@ fuente:'Según la monografía de la EMA (HMPC) sobre corteza de sauce: uso tradi
 
 window.REM['bedoll']={
 resumen:'Aumentar la orina para lavar las vías urinarias en molestias leves.',
-dosis:{adulto:'Infusión: 2–3 g de hojas secas (1 cucharada) en 150 ml, 3–4 veces al día, bebiendo además mucha agua (2 litros al día).',max:'4 tazas al día.',ninos:'Solo a partir de 12 años.',duracion:'De 2 a 4 semanas. Si hay fiebre, dolor al orinar, sangre en la orina o retención, al médico.',inter:'No si debes beber poco líquido o tienes edemas por problemas de corazón o riñón. Ojo con los diuréticos.'},
+dosis:{adulto:'Infusión: 2–3 g de hojas secas (1 cucharada) en 150 ml, 3–4 veces al día, bebiendo además mucha agua (2 litros al día).',max:'12 g de hoja seca al día (4 tazas de 3 g).',ninos:'Solo a partir de 12 años.',duracion:'De 2 a 4 semanas. Si hay fiebre, dolor al orinar, sangre en la orina o retención, al médico.',inter:'No si debes beber poco líquido o tienes edemas por problemas de corazón o riñón. Ojo con los diuréticos.'},
 recetas:[
 {t:'Infusión de hojas de abedul',para:'Lavar las vías urinarias',ing:['1 cucharada de hojas secas','150 ml de agua'],pasos:['Vierte el agua recién hervida.','Tapa 10 minutos.','Cuela; tómala entre horas, con un vaso de agua más.'],consejo:'Lo importante es beber mucho líquido durante el tratamiento.',conserva:'Recién hecha.'},
 {t:'Mezcla depurativa suave',para:'Retención leve de líquidos',ing:['1 cucharadita de abedul','1 cucharadita de cola de caballo','200 ml de agua'],pasos:['Vierte el agua recién hervida.','Tapa 10 minutos y cuela.','Hasta 3 al día, con abundante agua.'],consejo:'Solo a partir de 12 años. No más de 4 semanas.',conserva:'Recién hecha.'},
@@ -987,7 +987,7 @@ uses:'Uso tradicional para aumentar la orina en molestias urinarias leves.',
 cult:'Necesita suelo ácido y fresco; muy usada en jardinería.',
 cul:'Da una miel oscura y aromática muy apreciada; sus ramas se usaban para escobas y tejados.',
 prec:'No hay monografía europea propia. Solo adultos y pocos días. No con enfermedad del riñón, edemas por corazón o riñón, embarazo ni lactancia.',
-prob:['liquidos'],ci:{emb:'p',lact:'p',nin:'x',ren:'p'},
+prob:['liquidos'],ci:{emb:'p',lact:'p',nin:'x',ado:'x',ren:'p'},
 tr:{porte:['arbusto'],flor:['rosa','lila'],umb:['no'],hoja:['lineal'],olor:['no'],cuad:['no'],def:['no'],hab:['bosque','seco']}},
 {id:'vara-or',ca:'Vara d\'or',es:'Vara de oro',sci:'Solidago virgaurea',fam:'Asteráceas (compuestas)',col:'#f2c81a',risk:2,tags:['diu'],parts:'Sumidades floridas',harv:[7,8,9],flor:[7,8,9,10],
 hab:'Claros de bosque, márgenes y prados de montaña media y Pirineo.',
@@ -1017,7 +1017,7 @@ fuente:'Según la monografía de la EMA (HMPC) sobre hoja de gayuba: infecciones
 
 window.REM['bruguerola']={
 resumen:'Uso tradicional para aumentar la orina en molestias urinarias leves.',
-dosis:{adulto:'Infusión: 1,5–2 g de sumidades secas (1 cucharadita colmada) en 150 ml, hasta 3 veces al día.',max:'3 tazas al día.',ninos:'No: no hay datos en niños.',duracion:'Máximo 2 semanas. Si hay fiebre, dolor al orinar o sangre en la orina, al médico.',inter:'No con enfermedad del riñón o edemas por corazón o riñón. No en embarazo ni lactancia.'},
+dosis:{adulto:'Infusión: 1,5–2 g de sumidades secas (1 cucharadita colmada) en 150 ml, hasta 3 veces al día.',max:'6 g de sumidad seca al día (3 tazas de 2 g).',ninos:'No: no hay datos en niños.',duracion:'Máximo 2 semanas. Si hay fiebre, dolor al orinar o sangre en la orina, al médico.',inter:'No con enfermedad del riñón o edemas por corazón o riñón. No en embarazo ni lactancia.'},
 recetas:[
 {t:'Infusión de brecina',para:'Molestias urinarias leves',ing:['1 cucharadita colmada de sumidades floridas secas','150 ml de agua'],pasos:['Vierte el agua recién hervida.','Tapa 10 minutos.','Cuela; tómala entre horas con un vaso de agua más.'],consejo:'Lo importante es beber mucha agua.',conserva:'Recién hecha.'},
 {t:'Mezcla urinaria suave',para:'Lavar las vías urinarias',ing:['1 cucharadita de brecina','1 cucharadita de hoja de abedul','200 ml de agua'],pasos:['Vierte el agua recién hervida.','Tapa 10 minutos y cuela.','Hasta 3 al día.'],consejo:'Solo adultos y no más de 2 semanas.',conserva:'Recién hecha.'},
@@ -1028,7 +1028,7 @@ fuente:'No hay monografía de la EMA propia para la brecina (solo aparece en mez
 
 window.REM['vara-or']={
 resumen:'Aumentar la orina para lavar las vías urinarias en molestias leves.',
-dosis:{adulto:'Infusión: 3–5 g de sumidades secas (1 cucharada colmada) en 150 ml, 2–4 veces al día, bebiendo además mucha agua.',max:'4 tazas al día.',ninos:'Solo a partir de 12 años.',duracion:'De 2 a 4 semanas. Si hay fiebre, dolor al orinar o sangre en la orina, al médico.',inter:'No con edemas por problemas de corazón o riñón. No con alergia a las compuestas. Ojo con los diuréticos.'},
+dosis:{adulto:'Infusión: 3–5 g de sumidades secas (1 cucharada colmada) en 150 ml, 2–4 veces al día, bebiendo además mucha agua.',max:'20 g de sumidad seca al día (4 tazas de 5 g).',ninos:'Solo a partir de 12 años.',duracion:'De 2 a 4 semanas. Si hay fiebre, dolor al orinar o sangre en la orina, al médico.',inter:'No con edemas por problemas de corazón o riñón. No con alergia a las compuestas. Ojo con los diuréticos.'},
 recetas:[
 {t:'Infusión de vara de oro',para:'Lavar las vías urinarias',ing:['1 cucharada colmada de sumidades secas','150 ml de agua'],pasos:['Vierte el agua recién hervida.','Tapa 10 minutos.','Cuela; tómala entre horas con un vaso de agua más.'],consejo:'Bebe unos 2 litros de líquido al día durante el tratamiento.',conserva:'Recién hecha.'},
 {t:'Mezcla depurativa',para:'Retención leve de líquidos',ing:['1 cucharadita de vara de oro','1 cucharadita de abedul','1 cucharadita de cola de caballo','250 ml de agua'],pasos:['Vierte el agua recién hervida.','Tapa 10 minutos y cuela.','Hasta 3 al día.'],consejo:'A partir de 12 años; máximo 4 semanas. Cola de caballo comprada en herbolario (la de pantano es tóxica).',conserva:'Recién hecha.'},
@@ -1049,7 +1049,7 @@ uses:'Calambres leves de la regla, inflamación leve de boca y garganta (enjuagu
 cult:'Media sombra, suelo fresco y ácido; se multiplica por hijuelos.',
 cul:'En la tradición popular inglesa, el «té de hoja de frambueso» se daba al final del embarazo; hoy no se recomienda sin consejo médico.',
 prec:'Solo adultos. NO en embarazo (sin consejo médico) ni lactancia. Diarrea: si dura más de 3 días, hay fiebre o sangre, al médico.',
-prob:['diarrea','boca','garganta'],ci:{emb:'x',lact:'p',nin:'x',ado:'x'},
+prob:['diarrea','boca','garganta'],ci:{emb:'x',lact:'x',nin:'x',ado:'x'},
 tr:{porte:['arbusto','arbol'],flor:['blanca'],umb:['no'],hoja:['compuesta'],olor:['no'],cuad:['no'],def:['espinas'],hab:['bosque','cultivada']}},
 {id:'esbarzer',ca:'Esbarzer',es:'Zarzamora',sci:'Rubus ulmifolius, R. fruticosus',fam:'Rosáceas',col:'#f2c8d8',risk:1,tags:['dig','coc'],parts:'Hojas (y moras para comer)',harv:[4,5,6],flor:[5,6,7],
 hab:'Setos, márgenes de caminos, riberas y solares de toda Cataluña.',
@@ -1061,7 +1061,7 @@ uses:'Diarrea leve; enjuagues y gárgaras para boca y garganta irritadas (astrin
 cult:'No hace falta: invade sola. Hay variedades sin espinas para huerto.',
 cul:'Las moras de final de verano son una tradición de excursión; con sus tallos se ataban gavillas.',
 prec:'No hay monografía europea propia para la hoja. Solo adultos como remedio. Diarrea: si dura más de 3 días o hay fiebre o sangre, al médico.',
-prob:['diarrea','boca','garganta'],ci:{emb:'p',lact:'p',nin:'x'},
+prob:['diarrea','boca','garganta'],ci:{emb:'p',lact:'p',nin:'x',ado:'x'},
 tr:{porte:['arbusto','arbol'],flor:['blanca','rosa'],umb:['no'],hoja:['compuesta'],olor:['no'],cuad:['no'],def:['espinas'],hab:['ruderal','bosque']}},
 {id:'maduixera',ca:'Maduixera',es:'Fresa silvestre',sci:'Fragaria vesca',fam:'Rosáceas',col:'#f6f2ea',risk:1,tags:['dig','diu','coc'],parts:'Hojas (y fresas para comer)',harv:[4,5,6,7],flor:[4,5,6],
 hab:'Claros y márgenes de bosques frescos, taludes y prados de montaña media.',
@@ -1073,7 +1073,7 @@ uses:'Diarrea leve; molestias urinarias leves (aumenta la orina).',
 cult:'Media sombra, suelo fresco y rico; se multiplica por estolones.',
 cul:'La fresa silvestre ya se cultivaba en los jardines medievales; las fresas grandes de hoy son un híbrido americano.',
 prec:'Solo a partir de 12 años. Alergia a las fresas: no. Diarrea más de 3 días o molestias urinarias más de 2 semanas, al médico.',
-prob:['diarrea','liquidos'],ci:{nin:'x',emb:'p',lact:'p',cor:'p',ren:'p'},
+prob:['diarrea','liquidos'],ci:{nin:'x',emb:'p',lact:'p',cor:'x',ren:'x'},
 tr:{porte:['roseta','hierba'],flor:['blanca'],umb:['no'],hoja:['compuesta'],olor:['no'],cuad:['no'],def:['no'],hab:['bosque','cultivada']}}
 );
 window.PACKS.push({n:19,fecha:'2026-12-11 09:40',titulo:'Hojas astringentes de frutos del bosque',ids:['gerdera','esbarzer','maduixera'],nota:'Frambueso, zarzamora y fresa silvestre: hojas para la diarrea leve y la boca, y frutos para comer. Ojo al coger moras: la hierba carmín, de bayas negras tóxicas, crece en los mismos márgenes.'});
@@ -1093,8 +1093,8 @@ window.REM['esbarzer']={
 resumen:'Diarrea leve; enjuagues y gárgaras para boca y garganta irritadas.',
 dosis:{adulto:'Infusión: 1,5 g de hojas secas (1 cucharadita colmada) en 150 ml, hasta 3 veces al día.',max:'3 tazas y 4,5 g de hoja al día.',ninos:'Como remedio, solo adultos.',duracion:'Diarrea: si dura más de 3 días, o hay fiebre o sangre, al médico. Boca: si dura más de 1 semana, consulta.',inter:'Los taninos pueden reducir la absorción del hierro: sepáralo 2 horas de suplementos de hierro.'},
 recetas:[
-{t:'Infusión de hoja de zarza',para:'Diarrea leve',ing:['1 cucharada de hojas secas','150 ml de agua'],pasos:['Vierte el agua recién hervida.','Tapa 10 minutos.','Cuela; tómala a sorbos, hasta 3 al día.'],consejo:'Bebe además mucha agua o suero oral.',conserva:'Recién hecha.'},
-{t:'Gárgaras de zarza',para:'Garganta o encías irritadas',ing:['2 cucharadas de hojas','200 ml de agua'],pasos:['Hierve 5 minutos.','Deja templar y cuela.','Gárgaras 3–4 veces al día; escupe.'],consejo:'Un poco de miel suaviza (nunca a menores de 1 año).',conserva:'Recién hecho.'},
+{t:'Infusión de hoja de zarza',para:'Diarrea leve',ing:['1 cucharadita colmada (1,5 g) de hojas secas','150 ml de agua'],pasos:['Vierte el agua recién hervida.','Tapa 10 minutos.','Cuela; tómala a sorbos, hasta 3 al día.'],consejo:'Bebe además mucha agua o suero oral.',conserva:'Recién hecha.'},
+{t:'Gárgaras de zarza',para:'Garganta o encías irritadas',ing:['2 cucharaditas colmadas (3 g) de hojas','200 ml de agua'],pasos:['Hierve 5 minutos.','Deja templar y cuela.','Gárgaras 3–4 veces al día; escupe.'],consejo:'Un poco de miel suaviza (nunca a menores de 1 año).',conserva:'Recién hecho.'},
 {t:'Mermelada de moras',para:'Cocina',ing:['1 kg de moras maduras','600 g de azúcar','Zumo de 1 limón'],pasos:['Lava las moras y cuécelas con el azúcar y el limón 20–30 minutos, removiendo.','Pasa por un colador si no quieres semillas.','Envasa en tarros escaldados, cierra y ponlos boca abajo 10 minutos.'],consejo:'Recoge lejos de carreteras y comprueba que no hay hierba carmín cerca.',conserva:'1 año cerrada; 1 mes abierta en nevera.'}
 ],
 sobre:{hay:'La hoja: no hay intoxicaciones descritas. El riesgo real es confundir las moras con las bayas de hierba carmín.',sintomas:'Hoja: estreñimiento o molestias de estómago. Hierba carmín: vómitos, diarrea fuerte, dolor de barriga, mareo; en niños puede ser grave.',consecuencias:'Hoja, leves. Hierba carmín: deshidratación y, en raras ocasiones, problemas graves.',hacer:['Si un niño ha comido bayas negras de racimo (hierba carmín) o hay vómitos intensos: 112 o 91 562 04 20.','Con la hoja, suspende si hay molestias.','No provoques el vómito sin consejo.'],frenar:'Hierba carmín: tratamiento en el hospital (sueros).'},
@@ -1167,7 +1167,7 @@ window.REM['tormentilla']={
 resumen:'Diarrea leve; aftas e inflamación leve de la boca.',
 dosis:{adulto:'Decocción: 2 g de rizoma seco troceado (1 cucharadita rasa) en 150 ml, hasta 3 veces al día (máximo 6 g al día). Enjuagues: 1–3 g por cada 100 ml, varias veces al día, sin tragar.',max:'6 g de rizoma al día.',ninos:'Solo adultos.',duracion:'Diarrea: si dura más de 3 días o empeora, al médico. Boca: si dura más de 1 semana, consulta.',inter:'Taninos: separa 2 horas de otros medicamentos y del hierro.'},
 recetas:[
-{t:'Decocción de tormentila',para:'Diarrea leve',ing:['1 cucharadita colmada de rizoma seco troceado','150 ml de agua'],pasos:['Pon el rizoma en agua fría y lleva a ebullición.','Hierve suave 10 minutos.','Cuela y tómala templada, hasta 3 al día.'],consejo:'Tómala después de comer si te molesta el estómago.',conserva:'Recién hecha.'},
+{t:'Decocción de tormentila',para:'Diarrea leve',ing:['1 cucharadita rasa (2 g) de rizoma seco troceado','150 ml de agua'],pasos:['Pon el rizoma en agua fría y lleva a ebullición.','Hierve suave 10 minutos.','Cuela y tómala templada, hasta 3 al día.'],consejo:'Tómala después de comer si te molesta el estómago.',conserva:'Recién hecha.'},
 {t:'Enjuague para aftas',para:'Aftas e inflamación de la boca',ing:['2 cucharaditas de rizoma','200 ml de agua'],pasos:['Hierve 10 minutos.','Deja templar y cuela.','Enjuaga 3–4 veces al día, sin tragar.'],consejo:'Puedes mojar un bastoncillo y aplicarlo sobre el afta.',conserva:'En nevera, 1 día.'},
 {t:'Tintura casera para la boca',para:'Pincelar aftas',ing:['20 g de rizoma seco troceado','100 ml de alcohol de 40–50°'],pasos:['Mete el rizoma y el alcohol en un tarro cerrado.','Deja 2 semanas a oscuras, agitando a diario.','Filtra; diluye 1 cucharadita en medio vaso de agua para enjuagar.'],consejo:'Nunca sin diluir. Lleva alcohol: no para niños.',conserva:'1 año en frasco oscuro.'}
 ],
@@ -1176,7 +1176,7 @@ fuente:'Según la monografía de la EMA (HMPC) sobre rizoma de tormentila: uso t
 
 window.REM['sarronets']={
 resumen:'Reducir la regla abundante en mujeres con ciclos regulares, solo después de que el médico descarte causas serias.',
-dosis:{adulto:'Infusión: 1–3 g de planta seca (1 cucharada rasa) en 150 ml, hasta 3 veces al día, los días de regla.',max:'3 tazas al día.',ninos:'No en menores de 18.',duracion:'Solo durante la regla. Si no mejora en 2–3 ciclos, o empeora, vuelve al médico.',inter:'Con anticoagulantes, problemas de coagulación o medicación para el tiroides, consulta antes.'},
+dosis:{adulto:'Infusión: 1–3 g de planta seca (1 cucharada rasa) en 150 ml, hasta 3 veces al día, los días de regla.',max:'3 tazas al día.',ninos:'No en menores de 18.',duracion:'Desde 3–5 días antes de la regla y durante el sangrado. Si no mejora en 2–3 ciclos, o empeora, vuelve al médico.',inter:'Con anticoagulantes, problemas de coagulación o medicación para el tiroides, consulta antes.'},
 recetas:[
 {t:'Infusión de bolsa de pastor',para:'Regla abundante (con revisión médica)',ing:['1 cucharada rasa de planta seca','150 ml de agua'],pasos:['Vierte el agua recién hervida.','Tapa 10 minutos y cuela.','Tómala hasta 3 veces al día, solo los días de regla.'],consejo:'Usa planta seca de menos de 1 año: pierde efecto.',conserva:'Recién hecha.'},
 {t:'Hojas tiernas en ensalada',para:'Cocina',ing:['Un puñado de rosetas tiernas','Aceite, sal y vinagre'],pasos:['Coge rosetas jóvenes antes de florecer, en lugares limpios.','Lávalas bien.','Alíñalas como cualquier ensalada.'],consejo:'Saben a col suave; en Asia se usan en sopas.',conserva:'Mismo día.'},
@@ -1228,7 +1228,7 @@ window.PACKS.push({n:21,fecha:'2026-12-11 09:50',titulo:'Árboles y matas del bo
 
 window.REM['noguer']={
 resumen:'Solo uso externo: inflamación leve de la piel y sudor excesivo de manos y pies.',
-dosis:{adulto:'Decocción: 3–6 g de hoja seca (2–3 cucharadas) en 200 ml de agua, para compresas, lavados o baño de manos o pies, 2–3 veces al día.',max:'—',ninos:'Solo adultos.',duracion:'Máximo 1 semana. Si no mejora, al médico.',inter:'NO se bebe. No sobre heridas abiertas ni zonas grandes de piel dañada.'},
+dosis:{adulto:'Decocción: 3–6 g de hoja seca (2–3 cucharadas) en 200 ml de agua, para compresas, lavados o baño de manos o pies, 2–3 veces al día.',max:'3 aplicaciones al día; no más de 1 semana.',ninos:'Solo adultos.',duracion:'Máximo 1 semana. Si no mejora, al médico.',inter:'NO se bebe. No sobre heridas abiertas ni zonas grandes de piel dañada.'},
 recetas:[
 {t:'Baño de pies o manos',para:'Sudor excesivo de pies o manos',ing:['3 cucharadas de hoja seca','1 litro de agua'],pasos:['Hierve las hojas 15 minutos.','Cuela y deja templar.','Mete manos o pies 10–15 minutos; sécalos bien.'],consejo:'Mancha de marrón la piel y las uñas: usa un barreño viejo.',conserva:'Recién hecho.'},
 {t:'Compresas de nogal',para:'Piel irritada leve (sin heridas)',ing:['2 cucharadas de hoja seca','200 ml de agua'],pasos:['Hierve 10 minutos, cuela y deja enfriar.','Moja una gasa limpia y escúrrela.','Ponla 10 minutos sobre la zona, 2–3 veces al día.'],consejo:'Prueba antes en un trocito de piel.',conserva:'En nevera, 1 día.'},
@@ -1271,7 +1271,7 @@ uses:'Digestiones pesadas y nerviosismo leve (uso popular); por fuera, golpes y 
 cult:'Sol y cualquier suelo; se resiembra sola.',
 cul:'Planta de la noche de San Juan en la tradición catalana: no falta en los ramilletes de Sant Joan, junto con el hipérico.',
 prec:'No hay monografía europea: uso popular con dosis prudentes. Solo adultos. NO en embarazo (estimula el útero) ni lactancia.',
-prob:['digestion','nervios','golpes'],ci:{emb:'x',lact:'p',nin:'x',ado:'x'},
+prob:['digestion','nervios','golpes'],ci:{emb:'x',lact:'x',nin:'x',ado:'x'},
 tr:{porte:['hierba'],flor:['lila'],umb:['no'],hoja:['dividida','lobulada'],olor:['no'],cuad:['si'],def:['no'],hab:['ruderal']}},
 {id:'xicoira',ca:'Xicoira',es:'Achicoria',sci:'Cichorium intybus',fam:'Compuestas',col:'#dfe6f6',risk:1,tags:['dig','coc'],parts:'Raíz (y hojas tiernas para comer)',harv:[9,10,11,3],flor:[6,7,8,9,10],
 hab:'Cunetas, márgenes de caminos, barbechos y prados secos de toda Cataluña.',
@@ -1369,7 +1369,7 @@ uses:'Falta de apetito y digestiones pesadas (uso tradicional). Hay alternativas
 cult:'Sol, suelo seco; repele insectos en el huerto, pero frena a las plantas vecinas.',
 cul:'Es la planta de la absenta, el licor prohibido en muchos países durante el siglo XX por la tuyona.',
 prec:'Contiene TUYONA, tóxica para el sistema nervioso (convulsiones). Solo adultos, máximo 1 g por taza y 2 tazas al día, y no más de 1 semana. NUNCA en embarazo, lactancia, niños, epilepsia ni con enfermedad del hígado o de las vías biliares. Nunca el aceite esencial ni licores caseros.',
-prob:[],ci:{emb:'x',lact:'x',nin:'x',ado:'x',epi:'x',hig:'x',comp:'x'},
+prob:[],ci:{emb:'x',lact:'x',nin:'x',ado:'x',epi:'x',hig:'x',comp:'x',med:'p'},
 tr:{porte:['arbusto','hierba'],flor:['amarilla','verde'],umb:['no'],hoja:['dividida'],olor:['si'],cuad:['no'],def:['no'],hab:['ruderal','cultivada']}}
 );
 window.PACKS.push({n:23,fecha:'2026-12-11 10:20',titulo:'Compuestas aromáticas: dos amables y una peligrosa',ids:['camamilla-romana','sempreviva','donzell'],nota:'Manzanilla romana para los gases, siempreviva de las garrigas para tos y digestión, y el ajenjo, con tuyona, que mejor no usar (y si se usa, con dosis muy limitadas).'});
@@ -1379,8 +1379,7 @@ resumen:'Molestias digestivas leves con espasmos, hinchazón y gases.',
 dosis:{adulto:'Infusión: 1,5–3 g de cabezuelas secas (1–2 cucharaditas) en 150 ml, hasta 3 veces al día, después de comer.',max:'3 tazas al día.',ninos:'Solo a partir de 12 años.',duracion:'Si dura más de 2 semanas, al médico.',inter:'Alergia a las compuestas: no. No en embarazo.'},
 recetas:[
 {t:'Infusión de manzanilla romana',para:'Gases e hinchazón',ing:['1–2 cucharaditas de cabezuelas secas','150 ml de agua'],pasos:['Vierte el agua recién hervida.','Tapa 5–10 minutos (tapada no pierde aroma).','Cuela y tómala después de comer.'],consejo:'Es más amarga que la manzanilla común: añade una rodaja de limón.',conserva:'Recién hecha.'},
-{t:'Infusión digestiva suave',para:'Pesadez tras las comidas',ing:['1 cucharadita de manzanilla romana','1 cucharadita de hinojo','200 ml de agua'],pasos:['Machaca un poco el hinojo.','Vierte el agua recién hervida y tapa 10 minutos.','Cuela y tómala tibia.'],consejo:'Si hay reflujo, mejor solo manzanilla.',conserva:'Recién hecha.'},
-{t:'Infusión después de comer',para:'Pesadez y gases',ing:['1 cucharadita de cabezuelas secas','150 ml de agua'],pasos:['Vierte el agua recién hervida.','Tapa 5–10 minutos y cuela.','Tómala templada entre horas o después de comer, hasta 3 al día.'],consejo:'No la uses en los ojos: una infusión casera no es estéril.',conserva:'Recién hecha.'}
+{t:'Infusión digestiva suave',para:'Pesadez tras las comidas',ing:['1 cucharadita de manzanilla romana','1 cucharadita de hinojo','200 ml de agua'],pasos:['Machaca un poco el hinojo.','Vierte el agua recién hervida y tapa 10 minutos.','Cuela y tómala tibia.'],consejo:'Si hay reflujo, mejor solo manzanilla.',conserva:'Recién hecha.'}
 ],
 sobre:{hay:'No se han descrito intoxicaciones. Puede dar alergia en personas sensibles a las compuestas; en dosis altas, vómitos.',sintomas:'Picor, ronchas, náuseas.',consecuencias:'Leves, salvo alergia fuerte.',hacer:['Si hay ahogo o hinchazón de cara: 112.','Suspende.','Ante cualquier duda: 91 562 04 20.'],frenar:'Suspender.'},
 fuente:'Según la monografía de la EMA (HMPC) sobre flor de manzanilla romana: uso tradicional para molestias digestivas leves con espasmos, hinchazón y gases; dosis prudentes.'};
@@ -1419,7 +1418,7 @@ uses:'Ayuda en los síntomas del resfriado; como complemento de una vida sana pa
 cult:'Planta los dientes en otoño, a pleno sol, en suelo suelto.',
 cul:'El allioli catalán (ajo y aceite, sin huevo) es su uso más querido.',
 prec:'En cantidades de comida, seguro. En dosis medicinales: cuidado con anticoagulantes, antes de una operación (deja de tomarlo 1 semana antes) y con algunos antivirales. Crudo en exceso irrita el estómago; sobre la piel puede quemar.',
-prob:['resfriado'],ci:{antic:'p',med:'p',emb:'p',lact:'p',nin:'p',refl:'p'},
+prob:['resfriado'],ci:{antic:'p',med:'p',emb:'p',lact:'p',nin:'p',ado:'p',refl:'p'},
 tr:{porte:['hierba'],flor:['blanca','rosa'],umb:['si'],hoja:['lineal'],olor:['si'],cuad:['no'],def:['no'],hab:['cultivada']}},
 {id:'nabiu',ca:'Nabiu',es:'Arándano',sci:'Vaccinium myrtillus',fam:'Ericáceas',col:'#dde0f0',risk:1,tags:['dig','coc'],parts:'Fruto seco',harv:[7,8,9],flor:[4,5,6],
 hab:'Sotobosque de pinares y abetales y landas de suelo ácido del Pirineo y Prepirineo.',
@@ -1504,8 +1503,8 @@ prep:'Extractos de farmacia por boca; geles o cremas por fuera.',
 uses:'Piernas pesadas, hinchadas y varices leves (insuficiencia venosa); por fuera, moretones e hinchazón de golpes.',
 cult:'Árbol de parque; necesita espacio y riego.',
 cul:'Los niños las coleccionan en otoño: enséñales que NO se comen.',
-prec:'Solo adultos (por fuera, también adolescentes para golpes). NUNCA semillas crudas ni preparados caseros. Con anticoagulantes o problemas de riñón, consulta. Una pierna hinchada, roja, caliente o dolorosa es URGENCIA.',
-prob:['golpes'],ci:{nin:'x',ado:'p',emb:'p',lact:'p',antic:'p',ren:'p'},
+prec:'Solo adultos. NUNCA semillas crudas ni preparados caseros. Con anticoagulantes o problemas de riñón, consulta. Una pierna hinchada, roja, caliente o dolorosa es URGENCIA.',
+prob:['golpes'],ci:{nin:'x',ado:'x',emb:'p',lact:'p',antic:'p',ren:'p'},
 tr:{porte:['arbol'],flor:['blanca'],umb:['no'],hoja:['compuesta'],olor:['no'],cuad:['no'],def:['espinas','no'],hab:['cultivada']}},
 {id:'panis',ca:'Panís, blat de moro (barbes)',es:'Barbas de maíz',sci:'Zea mays',fam:'Gramíneas',col:'#f2ecc8',risk:1,tags:['diu'],parts:'Estigmas («barbas» de la mazorca)',harv:[7,8,9],flor:[7,8],
 hab:'Cultivado en huertos y campos de regadío.',
@@ -1516,8 +1515,8 @@ prep:'Infusión o decocción breve.',
 uses:'Aumentar la orina en molestias urinarias leves (uso tradicional).',
 cult:'Sol, riego y suelo rico; se siembra en primavera.',
 cul:'Las barbas se guardaban secas en las masías para las «aguas» del riñón.',
-prec:'Solo adultos. NO con hinchazones por problemas de corazón o riñón. Si hay fiebre, sangre en la orina, dolor al orinar que no mejora o dolor de riñón, al médico. Bebe agua abundante.',
-prob:['liquidos'],ci:{nin:'x',ren:'x',cor:'p',emb:'p',lact:'p',diur:'p'},
+prec:'Solo adultos. NO con hinchazones por problemas de corazón o riñón. Si hay fiebre, sangre en la orina, dolor al orinar que no mejora o dolor de riñón, al médico. Bebe agua abundante. No en embarazo ni lactancia (no hay datos de seguridad).',
+prob:['liquidos'],ci:{nin:'x',ado:'x',ren:'x',cor:'x',emb:'x',lact:'x',diur:'p'},
 tr:{porte:['hierba'],flor:['verde','ninguna'],umb:['no'],hoja:['lineal'],olor:['no'],cuad:['no'],def:['no'],hab:['cultivada']}}
 );
 window.PACKS.push({n:25,fecha:'2026-12-11 11:00',titulo:'Para piernas cansadas y para orinar',ids:['vinya','castanyer-india','panis'],nota:'Hoja roja de vid y castaño de Indias para la circulación de las piernas (el castaño, solo de farmacia: sus semillas crudas son tóxicas), y barbas de maíz para orinar.'});
@@ -1535,7 +1534,7 @@ fuente:'Según la monografía de la EMA (HMPC) sobre hoja de vid: extractos para
 
 window.REM['castanyer-india']={
 resumen:'Piernas pesadas, hinchadas y varices leves; por fuera, moretones. SOLO preparados de farmacia.',
-dosis:{adulto:'Por boca: extracto estandarizado de farmacia según el prospecto (habitualmente unos 50 mg de escina 2 veces al día). Por fuera: gel o crema según el prospecto.',max:'La del prospecto.',ninos:'Por boca, solo adultos. Gel para golpes: también adolescentes.',duracion:'Insuficiencia venosa: al menos 4 semanas para notar efecto. Pesadez leve: si no mejora en 2 semanas, consulta. Golpes: si duran más de 5 días, consulta.',inter:'NUNCA semillas crudas ni preparados caseros. Con anticoagulantes o problemas de riñón, consulta.'},
+dosis:{adulto:'Por boca: extracto estandarizado de farmacia según el prospecto (habitualmente unos 50 mg de escina 2 veces al día). Por fuera: gel o crema según el prospecto.',max:'La del prospecto.',ninos:'Solo adultos, tanto por boca como el gel.',duracion:'Insuficiencia venosa: al menos 4 semanas para notar efecto. Pesadez leve: si no mejora en 2 semanas, consulta. Golpes: si duran más de 5 días, consulta.',inter:'NUNCA semillas crudas ni preparados caseros. Con anticoagulantes o problemas de riñón, consulta.'},
 recetas:[
 {t:'Cómo tomar el extracto',para:'Piernas pesadas',ing:['Comprimidos o cápsulas de castaño de Indias de farmacia'],pasos:['Respeta la dosis del prospecto.','Tómalo con comida para evitar molestias de estómago.','Valora el efecto tras 4 semanas.'],consejo:'Úsalo junto con medias de compresión si te las han indicado.',conserva:'Según el envase.'},
 {t:'Gel para golpes',para:'Moretones e hinchazón de golpes',ing:['Gel de castaño de Indias de farmacia'],pasos:['Aplícalo sobre piel SANA (sin heridas).','Masajea suavemente hacia arriba.','Repite 2–3 veces al día.'],consejo:'Si aparece rojez o picor, deja de usarlo.',conserva:'Según el envase.'},
@@ -1571,7 +1570,7 @@ prob:['digestion','gases','tos'],ci:{nin:'x',emb:'x',lact:'x'},
 tr:{porte:['hierba'],flor:['blanca'],umb:['si'],hoja:['dividida','lobulada'],olor:['si'],cuad:['no'],def:['no'],hab:['cultivada']}},
 {id:'comi',ca:'Comí de prat, carvi',es:'Alcaravea',sci:'Carum carvi',fam:'Umbelíferas',col:'#f0ece0',risk:2,tags:['dig'],parts:'Frutos («semillas»), comprados',harv:[7,8],flor:[5,6,7],
 hab:'Prados de montaña del Pirineo; también cultivado. Para uso, cómpralo.',
-keys:['Hierba bienal de 30–80 cm, de tallo hueco y estriado','Hojas divididas muy finamente; en la base de las hojas, segmentos en cruz','Umbelas de flores blancas o rosadas','Frutos alargados, curvados, pardos, con 5 costillas claras; olor a alcaravea (como el pan de centeno)'],
+keys:['Hierba bienal de 30–80 cm, de tallo hueco y estriado','Hojas divididas muy finamente; en la base de las hojas, segmentos en cruz','Umbelas de flores blancas o rosadas','Frutos alargados, curvados, pardos, con 5 costillas claras; olor a alcaravea (como el pan de centeno); el olor solo no basta para descartar umbelíferas tóxicas'],
 conf:'PELIGRO: en los prados de montaña crecen umbelíferas MORTALES de flor blanca (cicuta, enante, Aethusa). No recojas comino de prado silvestre si no eres experto: cómpralo. No confundir con el comino de cocina (Cuminum cyminum), otra planta.',
 rec:'Compra los frutos enteros; machácalos justo antes de usarlos.',
 prep:'Infusión de frutos machacados.',
@@ -1583,15 +1582,15 @@ prob:['gases','digestion'],ci:{nin:'x',emb:'p',lact:'p'},
 tr:{porte:['hierba'],flor:['blanca','rosa'],umb:['si'],hoja:['dividida'],olor:['si'],cuad:['no'],def:['no'],hab:['humedo','cultivada']}},
 {id:'julivert',ca:'Julivert',es:'Perejil',sci:'Petroselinum crispum',fam:'Umbelíferas',col:'#e2eed8',risk:2,tags:['diu','coc'],parts:'Hojas (y raíz)',harv:[3,4,5,6,7,8,9,10],flor:[6,7],
 hab:'Cultivado en huertos y macetas; a veces asilvestrado en muros y huertos abandonados.',
-keys:['Hojas brillantes, divididas en folíolos triangulares dentados (perejil liso) o rizados (perejil rizado)','Olor inconfundible a perejil al estrujarlo','El segundo año, tallo floral con umbelas de flores amarillo verdosas','Raíz blanca, fina o gruesa (perejil de raíz)'],
-conf:'PELIGRO: el perejil de perro (Aethusa cynapium, «julivert de gos»), MORTAL, crece en huertos y se confunde con el perejil liso. Sus hojas son de un verde más OSCURO y brillante por debajo, huelen MAL (a ratón) al estrujarlas, y sus umbelas blancas llevan unas brácteas largas colgando como una barba. La cicuta también se le parece. Usa perejil comprado o sembrado por ti, mejor rizado, y estruja siempre una hoja.',
-rec:'De tu huerto o maceta, sembrado por ti: corta las hojas exteriores.',
+keys:['Hojas brillantes, divididas en folíolos triangulares dentados (perejil liso) o rizados (perejil rizado)','Olor a perejil al estrujarlo (el olor solo no basta: el nabo del diablo, mortal, huele parecido)','El segundo año, tallo floral con umbelas de flores amarillo verdosas','Raíz blanca, fina o gruesa (perejil de raíz)'],
+conf:'PELIGRO MORTAL: el perejil de perro (Aethusa cynapium, «julivert de gos») nace como MALA HIERBA en huertos y bancales, a menudo entre el perejil sembrado; la cicuta (Conium maculatum) también se le parece. El OLOR NO sirve para aceptar la planta: el del perejil de perro puede ser débil y tus manos huelen a perejil después de tocar el bueno. Rasgos del perejil de perro: hojas de un verde más oscuro y BRILLANTE por debajo; flores BLANCAS (las del perejil son amarillo verdosas); y bajo cada umbelita, 3 brácteas largas y estrechas que cuelgan hacia FUERA, como una barba. La cicuta tiene el tallo con MANCHAS púrpura. Usa perejil comprado o de una maceta con tierra nueva sembrada por ti; arranca toda planta que no hayas sembrado, y si dudas de una sola, tira el manojo. El perejil rizado es el más difícil de confundir.',
+rec:'Solo de una maceta o bancal sembrado por ti, cortando las hojas exteriores de las matas que sembraste; nunca plantas que hayan nacido solas entre ellas. Si no estás seguro, cómpralo.',
 prep:'En la comida; infusión suave de hojas.',
 uses:'Uso tradicional para aumentar la orina en molestias urinarias leves; condimento rico en vitamina C.',
 cult:'Siembra en primavera; tarda en germinar (2–4 semanas). Media sombra en verano.',
 cul:'La picada catalana lleva ajo y perejil machacados en el mortero.',
 prec:'En la comida, seguro. Como remedio: NO en embarazo (en dosis altas, y sobre todo las semillas y el aceite, pueden provocar contracciones), ni con inflamación del riñón. Nunca semillas ni aceite esencial. Rico en vitamina K: con anticoagulantes, no cambies de golpe lo que comes.',
-prob:['liquidos'],ci:{emb:'x',lact:'p',nin:'x',ren:'x',antic:'p'},
+prob:['liquidos'],ci:{emb:'x',lact:'p',nin:'x',ado:'x',ren:'x',antic:'p'},
 tr:{porte:['hierba'],flor:['amarilla','verde'],umb:['si'],hoja:['compuesta','dividida'],olor:['si'],cuad:['no'],def:['no'],hab:['cultivada']}}
 );
 window.PACKS.push({n:26,fecha:'2026-12-11 12:40',titulo:'Umbelíferas de la cocina: compradas, no recogidas',ids:['anis','comi','julivert'],nota:'Anís y alcaravea para los gases, y el perejil. Las tres son umbelíferas, la familia de la cicuta: cómpralas o siémbralas, no las recojas en el campo.'});
@@ -1658,14 +1657,14 @@ tr:{porte:['hierba'],flor:['naranja','amarilla'],umb:['no'],hoja:['dividida'],ol
 {id:'civada',ca:'Civada',es:'Avena',sci:'Avena sativa',fam:'Gramíneas',col:'#eef0d8',risk:1,tags:['rel','coc'],parts:'Planta verde antes de florecer (y el grano)',harv:[4,5],flor:[5,6],
 hab:'Cultivada en campos de secano; las avenas silvestres (A. sterilis, A. fatua) son muy comunes en márgenes y campos.',
 keys:['Gramínea de 50–120 cm con hojas planas como cintas','Espigas en PANÍCULA abierta: espiguillas colgantes repartidas en ramitas','Espiguillas grandes, con 2–3 granos','Lígula membranosa (una laminita blanca donde la hoja se une al tallo)'],
-conf:'La cizaña (Lolium temulentum), mala hierba de los cereales, puede llevar un hongo tóxico: tiene una espiga PLANA y estrecha, con las espiguillas pegadas al eje, no colgantes. Las avenas silvestres son inofensivas, pero recoge solo de campos sin tratar.',
+conf:'La cizaña (Lolium temulentum), mala hierba de los cereales, puede llevar un hongo tóxico: tiene una espiga PLANA y estrecha, con las espiguillas pegadas al eje, no colgantes. Las avenas silvestres son inofensivas, pero recoge solo de campos sin tratar. En cualquier espiga, granos sustituidos por espolones negros o morados (cornezuelo) son tóxicos: tira toda la planta.',
 rec:'Planta verde antes de que espigue, de campos sin herbicidas; o compra «avena verde» en herbolario.',
 prep:'Infusión de planta verde seca; copos de avena en la comida.',
 uses:'Estrés y nerviosismo leves; ayuda a dormir (planta verde). Copos: desayuno nutritivo.',
 cult:'Siembra en otoño en secano.',
 cul:'En la Cataluña de montaña se daba la avena a los caballos y se hacían farinetes con su harina.',
-prec:'A partir de 12 años como remedio. Con celiaquía, consulta antes de tomar avena verde o copos (pueden llevar gluten). Si los síntomas siguen, al médico.',
-prob:['nervios','sueno'],ci:{nin:'x'},
+prec:'A partir de 12 años como remedio. Con celiaquía, consulta antes de tomar avena verde o copos (pueden llevar gluten). Si los síntomas siguen, al médico. En embarazo o lactancia, consulta antes de usarla como remedio (en la comida, sin problema).',
+prob:['nervios','sueno'],ci:{nin:'x',emb:'p',lact:'p'},
 tr:{porte:['hierba'],flor:['verde','ninguna'],umb:['no'],hoja:['lineal'],olor:['no'],cuad:['no'],def:['no'],hab:['cultivada','ruderal']}}
 );
 window.PACKS.push({n:27,fecha:'2026-12-11 13:00',titulo:'Para el sueño y los nervios',ids:['passiflora','escolzia','civada'],nota:'Pasiflora, amapola de California y avena verde para el nerviosismo leve y el sueño. Ojo: la pasionaria azul de jardín no es la medicinal, y la celidonia (tóxica) se parece a la amapola de California.'});
@@ -1683,7 +1682,7 @@ fuente:'Según la monografía de la EMA (HMPC) sobre pasiflora: uso tradicional 
 
 window.REM['escolzia']={
 resumen:'Nerviosismo y estrés leves; ayuda a dormir (solo adultos).',
-dosis:{adulto:'Mejor cápsulas de farmacia con polvo de la planta, según el prospecto (unos 480–600 mg por toma). Infusión casera: 1 g de planta seca (1 cucharadita rasa) en 150 ml, 1–2 veces al día.',max:'2 tazas al día.',ninos:'Solo adultos.',duracion:'Si dura más de 2 semanas, al médico.',inter:'Da sueño: no la mezcles con alcohol, sedantes, pastillas para dormir ni antidepresivos. No conduzcas tras tomarla.'},
+dosis:{adulto:'Cápsulas de farmacia con polvo de la planta: 480–600 mg por toma, una con la cena y otra 30–60 minutos antes de acostarte. La infusión casera no tiene dosis validada; si aun así la usas: 1 g de planta seca (1 cucharadita rasa) en 150 ml, 1–2 veces al día, y nunca junto con las cápsulas.',max:'Cápsulas: 1.500 mg de polvo al día. Infusión: 2 tazas al día.',ninos:'Solo adultos.',duracion:'Si dura más de 2 semanas, al médico.',inter:'Da sueño: no la mezcles con alcohol, sedantes, pastillas para dormir ni antidepresivos. No conduzcas tras tomarla.'},
 recetas:[
 {t:'Infusión de amapola de California',para:'Insomnio leve (adultos)',ing:['1 cucharadita rasa de planta seca','150 ml de agua'],pasos:['Vierte el agua recién hervida.','Tapa 10 minutos y cuela.','Tómala media hora antes de acostarte.'],consejo:'Empieza por la dosis baja.',conserva:'Recién hecha.'},
 {t:'Infusión relajante de tarde',para:'Nervios (adultos)',ing:['1/2 cucharadita de amapola de California','1 cucharadita de melisa','200 ml de agua'],pasos:['Vierte el agua recién hervida.','Tapa 10 minutos.','Cuela y tómala por la tarde.'],consejo:'No antes de conducir.',conserva:'Recién hecha.'},
@@ -1726,8 +1725,8 @@ prep:'Decocción para lavados y compresas (uso externo); agua de hamamelis.',
 uses:'Inflamación leve y sequedad de la piel; picor y escozor de hemorroides; enjuagues para encías.',
 cult:'Media sombra, suelo ácido y fresco.',
 cul:'El agua de hamamelis es un clásico tónico para la piel desde el siglo XIX.',
-prec:'Uso EXTERNO. No sobre heridas abiertas ni en los ojos. Para la piel, desde los 6 años; enjuagues de boca, desde los 12; hemorroides, solo adultos. Hemorroides que sangran: al médico.',
-prob:['piel','boca'],ci:{nin:'p'},
+prec:'Uso EXTERNO. No sobre heridas abiertas ni en los ojos. Para la piel, desde los 6 años; enjuagues de boca, solo adultos; hemorroides, solo adultos. Hemorroides que sangran: al médico.',
+prob:['piel','boca'],ci:{nin:'p',ado:'p'},
 tr:{porte:['arbusto'],flor:['amarilla'],umb:['no'],hoja:['entera'],olor:['no'],cuad:['no'],def:['no'],hab:['cultivada']}},
 {id:'consolda',ca:'Consolda',es:'Consuelda',sci:'Symphytum officinale',fam:'Boragináceas',col:'#e6d8ee',risk:3,tags:['piel'],parts:'Raíz (SOLO pomadas de farmacia, por fuera)',harv:[],flor:[5,6,7],
 hab:'Prados húmedos, orillas de ríos y acequias, sobre todo en el norte de Cataluña; también cultivada.',
@@ -1746,7 +1745,7 @@ window.PACKS.push({n:28,fecha:'2026-12-11 13:20',titulo:'Defensas y piel: dos de
 
 window.REM['equinacia']={
 resumen:'Prevención y tratamiento de corta duración del resfriado común.',
-dosis:{adulto:'Zumo de la planta fresca (de farmacia): 6–9 ml al día repartidos en 2–4 tomas, o comprimidos según el prospecto. Empieza a los primeros síntomas.',max:'9 ml de zumo al día.',ninos:'Solo a partir de 12 años (nunca en menores de 1 año).',duracion:'Máximo 10 días seguidos. Si el resfriado dura más, al médico.',inter:'NO con enfermedades autoinmunes, tuberculosis, VIH, leucemia ni inmunosupresores. NO con alergia a las compuestas.'},
+dosis:{adulto:'Zumo de la planta fresca (de farmacia): 6–9 ml al día repartidos en 2–4 tomas, o comprimidos según el prospecto. Empieza a los primeros síntomas.',max:'9 ml de zumo al día.',ninos:'Solo a partir de 12 años.',duracion:'Máximo 10 días seguidos. Si el resfriado dura más, al médico.',inter:'NO con enfermedades autoinmunes, tuberculosis, VIH, leucemia ni inmunosupresores. NO con alergia a las compuestas.'},
 recetas:[
 {t:'Cómo tomarla',para:'Resfriado',ing:['Zumo o comprimidos de equinácea de farmacia'],pasos:['Empieza en cuanto notes los primeros síntomas.','Toma la dosis del prospecto repartida en el día.','Para a los 10 días como mucho.'],consejo:'Tomarla siempre «para prevenir» no tiene sentido y puede dar alergias.',conserva:'Según el envase.'},
 {t:'Caldo reconfortante para el resfriado',para:'Acompañar el resfriado',ing:['1 litro de caldo de pollo o verduras','2 dientes de ajo','1 trocito de jengibre','Perejil'],pasos:['Calienta el caldo con el ajo y el jengibre en láminas.','Hierve 10 minutos.','Sirve con perejil picado.'],consejo:'Beber líquidos calientes alivia la congestión.',conserva:'2 días en nevera.'},
@@ -1757,7 +1756,7 @@ fuente:'Según la monografía de la EMA (HMPC) sobre equinácea (zumo de la plan
 
 window.REM['hamamelis']={
 resumen:'Por fuera: inflamación leve y sequedad de la piel; picor de hemorroides; enjuagues de encías.',
-dosis:{adulto:'Decocción: 5–10 g de hoja o corteza (2 cucharadas) en 250 ml, para compresas o lavados 2–3 veces al día. Agua de hamamelis de farmacia: sin diluir o diluida, según el envase.',max:'—',ninos:'Piel: desde los 6 años. Enjuagues: desde los 12. Hemorroides: solo adultos.',duracion:'Piel y boca: si no mejora en 1 semana, consulta. Hemorroides: si no mejora en 2 semanas, al médico.',inter:'Solo uso externo. No en heridas abiertas ni en los ojos.'},
+dosis:{adulto:'Decocción: 5–10 g de hoja o corteza (2 cucharadas) en 250 ml, para compresas o lavados 2–3 veces al día. Agua de hamamelis de farmacia: sin diluir o diluida, según el envase.',max:'3 aplicaciones al día.',ninos:'Piel (compresas o agua de hamamelis): desde los 6 años. Enjuagues de boca y hemorroides: solo adultos.',duracion:'Piel y boca: si no mejora en 1 semana, consulta. Hemorroides: si no mejora en 2 semanas, al médico.',inter:'Solo uso externo. No en heridas abiertas ni en los ojos.'},
 recetas:[
 {t:'Compresas de hamamelis',para:'Piel irritada o enrojecida',ing:['2 cucharadas de hoja seca','250 ml de agua'],pasos:['Hierve 10 minutos y cuela.','Deja enfriar del todo.','Aplica con una gasa 10 minutos, 2–3 veces al día.'],consejo:'Fría alivia más.',conserva:'En nevera, 2 días.'},
 {t:'Tónico de agua de hamamelis',para:'Piel grasa o irritada',ing:['Agua de hamamelis de farmacia','Algodón'],pasos:['Empapa un algodón.','Pásalo por la piel limpia.','Deja secar.'],consejo:'Prueba antes en un trocito de piel.',conserva:'Según el envase.'},
@@ -1862,8 +1861,8 @@ prep:'Infusión o decocción del rizoma.',
 uses:'Aumentar la orina para lavar las vías urinarias en molestias urinarias leves.',
 cult:'Mala hierba invasora: no la plantes.',
 cul:'Los perros y gatos mastican sus hojas cuando tienen el estómago revuelto.',
-prec:'Solo adultos. Bebe mucha agua. NO con hinchazones por problemas de corazón o riñón. Si hay fiebre, sangre en la orina, dolor al orinar o espasmos, al médico.',
-prob:['liquidos'],ci:{nin:'x',ado:'x',cor:'x',ren:'x'},
+prec:'Solo adultos. Bebe mucha agua. NO con hinchazones por problemas de corazón o riñón. Si hay fiebre, sangre en la orina, dolor al orinar o espasmos, al médico. No en embarazo ni lactancia (no hay datos de seguridad).',
+prob:['liquidos'],ci:{nin:'x',ado:'x',cor:'x',ren:'x',emb:'x',lact:'x'},
 tr:{porte:['hierba'],flor:['verde','ninguna'],umb:['no'],hoja:['lineal'],olor:['no'],cuad:['no'],def:['no'],hab:['ruderal','cultivada']}},
 {id:'gavo',ca:'Gavó, ruca',es:'Gatuña, uña de gato',sci:'Ononis spinosa',fam:'Leguminosas',col:'#f6d8e4',risk:1,tags:['diu'],parts:'Raíz',harv:[9,10,3],flor:[6,7,8,9],
 hab:'Prados secos, márgenes de caminos y pastos, sobre todo en el interior y la montaña media.',
@@ -1874,8 +1873,8 @@ prep:'Decocción de la raíz.',
 uses:'Aumentar la orina para lavar las vías urinarias en molestias leves.',
 cult:'No se cultiva.',
 cul:'Su raíz frenaba los arados: de ahí nombres como «detiene-bueyes».',
-prec:'A partir de 12 años. Con mucha agua. NO con hinchazones por problemas de corazón o riñón. Si dura más de 1 semana o empeora, al médico.',
-prob:['liquidos'],ci:{nin:'x',cor:'x',ren:'x'},
+prec:'A partir de 12 años. Con mucha agua. NO con hinchazones por problemas de corazón o riñón. Si dura más de 1 semana o empeora, al médico. No en embarazo ni lactancia (no hay datos de seguridad).',
+prob:['liquidos'],ci:{nin:'x',cor:'x',ren:'x',emb:'x',lact:'x'},
 tr:{porte:['arbusto'],flor:['rosa'],umb:['no'],hoja:['compuesta','entera'],olor:['no'],cuad:['no'],def:['espinas'],hab:['seco','ruderal']}},
 {id:'herniaria',ca:'Herniària, trencapedra',es:'Herniaria, quebrantapiedras',sci:'Herniaria glabra',fam:'Cariofiláceas',col:'#e4ecd4',risk:2,tags:['diu'],parts:'Planta entera florida',harv:[6,7,8],flor:[5,6,7,8,9],
 hab:'Suelos arenosos y pisoteados, caminos, eras y bordes de campos.',
@@ -1936,8 +1935,8 @@ prep:'Jarabes, gotas o comprimidos de farmacia.',
 uses:'Tos con mucosidad (ayuda a expulsar las flemas).',
 cult:'Sombra o sol; muy resistente. Cuidado con niños y mascotas por las bayas.',
 cul:'Símbolo de fidelidad y de Baco: las coronas de hiedra acompañaban al dios del vino.',
-prec:'Solo preparados de farmacia. NUNCA en menores de 2 años. De 2 a 4 años, solo si el médico ha visto la tos. Si hay ahogo, fiebre o flemas con pus, o la tos dura más de 1 semana, al médico. Las bayas, fuera del alcance de los niños. No en embarazo ni lactancia (no hay datos de seguridad).',
-prob:['tos'],ci:{nin:'p',emb:'x',lact:'x'},
+prec:'Solo preparados de farmacia. NUNCA en menores de 2 años. De 2 a 4 años, solo si el médico ha visto la tos. Si hay ahogo, fiebre o flemas con pus, o la tos dura más de 1 semana, al médico. Las bayas, fuera del alcance de los niños. No en embarazo ni lactancia (no hay datos de seguridad). Con gastritis o úlcera de estómago, consulta antes.',
+prob:['tos'],ci:{nin:'p',emb:'x',lact:'x',refl:'p'},
 tr:{porte:['arbusto'],flor:['verde','amarilla'],umb:['si'],hoja:['lobulada','entera'],olor:['no'],cuad:['no'],def:['no'],hab:['bosque','ruderal']}},
 {id:'serpol',ca:'Serpoll, farigola de muntanya',es:'Serpol',sci:'Thymus serpyllum, T. praecox y afines',fam:'Lamiáceas',col:'#ecd6ec',risk:1,tags:['resp','coc'],parts:'Sumidades floridas',harv:[6,7,8],flor:[6,7,8],
 hab:'Pastos y roquedos de montaña del Pirineo y Prepirineo, formando cojines rastreros.',
@@ -1968,7 +1967,7 @@ window.PACKS.push({n:31,fecha:'2026-12-11 14:20',titulo:'Para la tos con flemas'
 
 window.REM['heura']={
 resumen:'Tos con mucosidad. Solo preparados de farmacia.',
-dosis:{adulto:'Jarabe, gotas o comprimidos de extracto de hoja de hiedra según el prospecto.',max:'La del prospecto.',ninos:'NUNCA en menores de 2 años. De 2 a 4 años, solo si el médico ha visto la tos. Desde los 4 años, la dosis infantil del prospecto.',duracion:'Si dura más de 1 semana o empeora, al médico.',inter:'No la mezcles con jarabes que cortan la tos. No prepares la planta en casa.'},
+dosis:{adulto:'Jarabe, gotas o comprimidos de extracto de hoja de hiedra según el prospecto.',max:'La del prospecto.',ninos:'NUNCA en menores de 2 años. De 2 a 4 años, solo si el médico ha visto la tos. Desde los 4 años, la dosis infantil del prospecto.',duracion:'Si dura más de 1 semana o empeora, al médico.',inter:'Con gastritis o úlcera de estómago, consulta antes. No la mezcles con jarabes que cortan la tos sin consejo médico. No prepares la planta en casa.'},
 recetas:[
 {t:'Cómo tomar el jarabe',para:'Tos con flemas',ing:['Jarabe de hiedra de farmacia'],pasos:['Usa la cuchara o jeringa dosificadora del envase.','Respeta la dosis según la edad.','Bebe agua abundante: ayuda a soltar las flemas.'],consejo:'No lo combines con jarabes que cortan la tos.',conserva:'Según el envase.'},
 {t:'Vahos de agua caliente',para:'Congestión',ing:['Agua caliente','Una toalla'],pasos:['Pon agua caliente (no hirviendo) en un bol.','Respira el vapor tapado con la toalla 5–10 minutos.','Hazlo 2 veces al día.'],consejo:'No en niños pequeños: riesgo de quemaduras. No añadas aceites esenciales.',conserva:'—'},
@@ -2034,8 +2033,8 @@ prep:'Infusión.',
 uses:'Dolores articulares leves; aumentar la orina en molestias urinarias leves.',
 cult:'Árbol de ribera; necesita suelo fresco.',
 cul:'Con su madera, flexible y fuerte, se hacían mangos de herramientas y horcas.',
-prec:'Solo adultos. NO con hinchazones por problemas de corazón o riñón. Dolor articular con hinchazón, rojez o fiebre: al médico.',
-prob:['liquidos','musculos'],ci:{nin:'x',ado:'x',cor:'x',ren:'x'},
+prec:'Solo adultos. NO con hinchazones por problemas de corazón o riñón. Dolor articular con hinchazón, rojez o fiebre: al médico. No en embarazo ni lactancia (no hay datos de seguridad).',
+prob:['liquidos','musculos'],ci:{nin:'x',ado:'x',cor:'x',ren:'x',emb:'x',lact:'x'},
 tr:{porte:['arbol'],flor:['verde','ninguna'],umb:['no'],hoja:['compuesta'],olor:['no'],cuad:['no'],def:['no'],hab:['humedo','bosque']}}
 );
 window.PACKS.push({n:32,fecha:'2026-12-11 14:40',titulo:'Circulación, ribera y articulaciones',ids:['melilot','salicaria','freixe'],nota:'Meliloto para las piernas pesadas, salicaria de las orillas y hoja de fresno para las articulaciones. Ojo: el meliloto enmohecido es peligroso, y la dedalera se parece de lejos a la salicaria.'});
@@ -2084,8 +2083,8 @@ prep:'Preparado de farmacia o tisana de farmacia, por la noche.',
 uses:'Estreñimiento ocasional, uso corto.',
 cult:'No se cultiva para uso doméstico.',
 cul:'Su carbón, muy fino, se usaba para fabricar pólvora.',
-prec:'Laxante estimulante: máximo 1 semana. NO en menores de 12 años, embarazo ni lactancia. NO con obstrucción intestinal, apendicitis, enfermedad inflamatoria intestinal, dolor de barriga sin causa conocida ni deshidratación. Cuidado con diuréticos, corticoides y medicamentos del corazón (pérdida de potasio). Nunca corteza fresca ni frutos.',
-prob:['estrenimiento'],ci:{emb:'x',lact:'x',nin:'x',diur:'p',cor:'p',med:'p'},
+prec:'Laxante estimulante: máximo 1 semana. NO en menores de 12 años, embarazo ni lactancia. NO con obstrucción intestinal, apendicitis, enfermedad inflamatoria intestinal, dolor de barriga sin causa conocida ni deshidratación. Cuidado con diuréticos, corticoides y medicamentos del corazón (pérdida de potasio). Con enfermedad del riñón, consulta antes. Nunca corteza fresca ni frutos.',
+prob:['estrenimiento'],ci:{emb:'x',lact:'x',nin:'x',diur:'p',cor:'p',med:'p',ren:'p'},
 tr:{porte:['arbusto'],flor:['verde'],umb:['no'],hoja:['entera'],olor:['no'],cuad:['no'],def:['no'],hab:['humedo','bosque']}},
 {id:'fenigrec',ca:'Fenigrec',es:'Fenogreco, alholva',sci:'Trigonella foenum-graecum',fam:'Leguminosas',col:'#f0e4c0',risk:2,tags:['dig','piel','coc'],parts:'Semillas (compradas)',harv:[],flor:[4,5,6],
 hab:'Cultivada; a veces escapada en márgenes de campos. Las semillas se compran en herbolarios y tiendas de especias.',
@@ -2158,8 +2157,8 @@ prep:'Infusión.',
 uses:'Digestiones pesadas y gases.',
 cult:'Muy fácil en maceta: invade, mejor sola. Se multiplica por esquejes o trozos de estolón.',
 cul:'Se seleccionó en Inglaterra en el siglo XVII; es la menta del chicle y la pasta de dientes.',
-prec:'Puede empeorar el ardor de estómago (reflujo). Cuidado con piedras en la vesícula. El ACEITE ESENCIAL nunca en la cara ni cerca de la nariz de bebés y niños pequeños: puede cortarles la respiración. No con alergia a las labiadas.',
-prob:['digestion','gases'],ci:{nin:'p',refl:'p',hig:'p',lab:'x'},
+prec:'Puede empeorar el ardor de estómago (reflujo). Cuidado con piedras en la vesícula. El ACEITE ESENCIAL nunca en la cara ni cerca de la nariz de bebés y niños pequeños: puede cortarles la respiración. No con alergia a las labiadas. En embarazo o lactancia, consulta antes de usarla como remedio (en la comida, sin problema).',
+prob:['digestion','gases'],ci:{nin:'p',refl:'p',hig:'p',lab:'x',emb:'p',lact:'p'},
 tr:{porte:['hierba'],flor:['lila'],umb:['no'],hoja:['entera'],olor:['si'],cuad:['si'],def:['no'],hab:['cultivada','humedo']}},
 {id:'taronger',ca:'Taronger amarg (flor de taronger)',es:'Naranjo amargo (flor de azahar)',sci:'Citrus aurantium',fam:'Rutáceas',col:'#fbf6ec',risk:1,tags:['rel','coc'],parts:'Flores (azahar)',harv:[3,4,5],flor:[3,4,5],
 hab:'Cultivado como árbol ornamental en calles y patios, sobre todo en el litoral.',
@@ -2232,8 +2231,8 @@ prep:'Infusión.',
 uses:'Dolores articulares leves; aumentar la orina en molestias urinarias leves.',
 cult:'Suelo fresco y algo de sombra; poda las ramas viejas en invierno.',
 cul:'Sus bayas, riquísimas en vitamina C, dan el licor de cassis de Dijon.',
-prec:'Solo adultos. NO con hinchazones por problemas de corazón o riñón. Dolor articular con hinchazón, rojez o fiebre: al médico.',
-prob:['liquidos','musculos'],ci:{nin:'x',ado:'x',cor:'x',ren:'x'},
+prec:'Solo adultos. NO con hinchazones por problemas de corazón o riñón. Dolor articular con hinchazón, rojez o fiebre: al médico. No en embarazo ni lactancia (no hay datos de seguridad).',
+prob:['liquidos','musculos'],ci:{nin:'x',ado:'x',cor:'x',ren:'x',emb:'x',lact:'x'},
 tr:{porte:['arbusto'],flor:['verde','rosa'],umb:['no'],hoja:['lobulada'],olor:['si'],cuad:['no'],def:['no'],hab:['cultivada']}},
 {id:'centinodia',ca:'Centinodia, passacamins',es:'Centinodia, sanguinaria',sci:'Polygonum aviculare',fam:'Poligonáceas',col:'#ecdde0',risk:1,tags:['resp','diu'],parts:'Parte aérea florida',harv:[6,7,8,9],flor:[5,6,7,8,9,10],
 hab:'Caminos pisoteados, entre adoquines, eras y solares: aguanta el pisoteo.',
@@ -2244,8 +2243,8 @@ prep:'Infusión; gárgaras.',
 uses:'Síntomas del resfriado; inflamación leve de boca y garganta; molestias urinarias leves.',
 cult:'Crece sola; no se cultiva.',
 cul:'«Centinodia» significa «cien nudos».',
-prec:'Solo adultos y mayores de 12 años. NO con hinchazones por problemas de corazón o riñón.',
-prob:['resfriado','garganta','boca','liquidos'],ci:{nin:'x',cor:'x',ren:'x'},
+prec:'A partir de 12 años. NO con hinchazones por problemas de corazón o riñón. No en embarazo ni lactancia (no hay datos de seguridad).',
+prob:['resfriado','garganta','boca','liquidos'],ci:{nin:'x',cor:'x',ren:'x',emb:'x',lact:'x'},
 tr:{porte:['hierba'],flor:['blanca','rosa'],umb:['no'],hoja:['entera'],olor:['no'],cuad:['no'],def:['no'],hab:['ruderal']}},
 {id:'ruda',ca:'Ruda',es:'Ruda',sci:'Ruta graveolens, R. chalepensis, R. angustifolia',fam:'Rutáceas',col:'#e4ecd0',risk:3,tags:[],parts:'NINGUNA: ficha para reconocerla y NO usarla',harv:[],flor:[5,6,7,8],
 hab:'Matorrales secos, roquedos y márgenes calcáreos (R. chalepensis y R. angustifolia); la R. graveolens se cultiva en huertos y patios.',
@@ -2338,7 +2337,7 @@ window.PACKS.push({n:36,fecha:'2026-12-11 17:30',titulo:'Regla, orina y piel',id
 
 window.REM['aloc']={
 resumen:'Molestias leves de los días antes de la regla, con preparados de farmacia.',
-dosis:{adulto:'Polvo de fruto en cápsulas de farmacia: 400 mg, 2 veces al día (o la dosis del prospecto del extracto).',max:'800 mg de polvo al día.',ninos:'No en menores de 18 años.',duracion:'Varios ciclos seguidos; si no mejora o empeora, al médico.',inter:'Consulta si tomas anticonceptivos, hormonas, medicamentos para el párkinson o antipsicóticos.'},
+dosis:{adulto:'Polvo de fruto en cápsulas de farmacia: 400 mg, 2 veces al día (o la dosis del prospecto del extracto).',max:'800 mg de polvo al día.',ninos:'No en menores de 18 años.',duracion:'Todos los días, de forma continuada; el efecto se valora a los 3 meses. Si no mejora en 3 meses o empeora, al médico.',inter:'Consulta si tomas anticonceptivos, hormonas, medicamentos para el párkinson o antipsicóticos.'},
 recetas:[
 {t:'Cómo tomar el sauzgatillo',para:'Molestias antes de la regla',ing:['Cápsulas de sauzgatillo de farmacia'],pasos:['Tómalas cada día, no solo los días malos.','Sigue la dosis del prospecto.','Valora el efecto tras 2–3 ciclos.'],consejo:'Apunta los síntomas en un calendario para ver si mejoran.',conserva:'Según el envase.'},
 {t:'Hábitos que ayudan',para:'Síndrome premenstrual',ing:['Ejercicio','Sueño regular','Menos sal, café y alcohol'],pasos:['Camina o haz ejercicio suave a diario.','Reduce sal y café la semana antes.','Duerme a horas regulares.'],consejo:'Si las molestias te impiden hacer vida normal, consulta.',conserva:'—'},
@@ -2457,8 +2456,8 @@ prep:'Cruda, en ensalada. Lávala hoja a hoja con agua abundante.',
 uses:'Verdura de hoja con mucha agua, fibra y vitaminas.',
 cult:'Ver la pestaña Huerto.',
 cul:'Los romanos la tomaban por la noche porque el látex de la lechuga espigada daba sueño.',
-prec:'Lávala bien, hoja a hoja (tierra, babosas, huevos de insectos). Si se ha espigado y amarga, ya no está buena.',
-prob:[],ci:{},
+prec:'Lávala bien, hoja a hoja (tierra, babosas, huevos de insectos). Si se ha espigado y amarga, ya no está buena. Las lechugas de hoja verde oscura (romana, hoja de roble) aportan bastante vitamina K: si tomas Sintrom (acenocumarol) u otro anticoagulante de ese tipo, no las evites, pero toma cantidades parecidas cada semana y consulta a tu médico.',
+prob:[],ci:{antic:'p'},
 tr:{porte:['roseta','hierba'],flor:['amarilla'],umb:['no'],hoja:['entera'],olor:['no'],cuad:['no'],def:['no'],hab:['cultivada']},
 huerto:{semillero:[1,2,3,4,5,6,7,8,9,10,11],siembra:[2,3,4,9,10],trasplante:[2,3,4,5,6,7,8,9,10,11],cosecha:[1,2,3,4,5,6,7,8,9,10,11,12],
 sol:'Sol suave; en verano, media sombra (junto a tomateras o maíz).',suelo:'Suelto y fresco, con compost bien hecho.',
@@ -2943,7 +2942,7 @@ prep:'Hervida o asada entera con piel (para que no pierda color), en ensaladas, 
 uses:'Hortaliza dulce con ácido fólico, potasio y fibra.',
 cult:'Ver la pestaña Huerto.',
 cul:'Sus hermanas son la acelga y la remolacha azucarera, de la que se saca el azúcar en Europa.',
-prec:'Puede teñir de rojo la orina y las heces: no es sangre y no es grave. Las hojas tienen oxalatos, como las acelgas: con piedras de riñón de oxalato, con moderación. Las hojas son como las acelgas: a menores de 1 año no se las des (si van en un puré, menos de la quinta parte); de 1 a 3 años, no más de una ración al día, y a ningún niño con una infección de estómago. Tienen mucha vitamina K: con Sintrom o similares, cantidades parecidas cada semana y consulta a tu médico.',
+prec:'Puede teñir de rojo la orina y las heces: no es sangre y no es grave. Las hojas tienen oxalatos, como las acelgas: con piedras de riñón de oxalato, con moderación. Las hojas tienen nitratos, como las acelgas: a menores de 1 año no se las des (si van en un puré, menos de la quinta parte); de 1 a 3 años, no más de una ración al día, y a ningún niño con una infección de estómago. Tienen mucha vitamina K: con Sintrom o similares, cantidades parecidas cada semana y consulta a tu médico.',
 prob:[],ci:{ren:'p',antic:'p'},
 tr:{porte:['roseta','hierba'],flor:['verde'],umb:['no'],hoja:['entera'],olor:['no'],cuad:['no'],def:['no'],hab:['cultivada']},
 huerto:{siembra:[2,3,4,5,6,7,8,9],cosecha:[5,6,7,8,9,10,11,12],

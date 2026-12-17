@@ -671,7 +671,7 @@ prec:'La infusión es segura en dosis moderadas en adultos; no en menores de 12 
 {id:'te-roca',ca:'Te de roca',es:'Té de roca',sci:'Chiliadenus glutinosus (Jasonia glutinosa)',fam:'Asteráceas',col:'#e3c23d',risk:1,tags:['dig'],parts:'Tallos floridos',harv:[7,8,9],flor:[7,8,9],
 hab:'Grietas y repisas de roquedos calcáreos, de la montaña baja al Prepirineo. Crece despacio y en poca cantidad.',
 keys:['Mata pequeña de 10–30 cm que sale de las grietas de las rocas','Hojas pequeñas, estrechas y pegajosas al tacto','Cabezuelas amarillas sin pétalos, solo el botón central','Olor aromático y resinoso'],
-conf:'Otras compuestas amarillas de roquedo no son pegajosas ni tan aromáticas. Si no se pega a los dedos, no es.',
+conf:'Otras compuestas amarillas de roquedo no son pegajosas ni tan aromáticas. La olivarda (Dittrichia viscosa) sí es pegajosa y huele fuerte, pero es una mata alta (hasta 1 m) de cunetas y solares, con cabezuelas que SÍ tienen lígulas (pétalos) amarillas; el té de roca es pequeño, crece en grietas de roca y sus cabezuelas no tienen pétalos. Si dudas, no la recojas.',
 rec:'Corta solo algunos tallos de cada mata: arrancarla de la grieta la mata y tarda años en volver. Respeta las zonas protegidas.',
 prep:'Infusión: 3–4 tallos por taza, 5 min. Se toma después de comer.',
 uses:'Digestiva de sobremesa, sobre todo tras comidas pesadas.',
@@ -875,12 +875,12 @@ const CI={emb:'Embarazo',lact:'Lactancia',nin:'Es para un niño (menor de 12 añ
 const EXTRA={
 romani:{prob:['digestion','gases','musculos','frio'],ci:{emb:'x',lact:'x',nin:'x',epi:'p',hig:'p',lab:'x',cor:'p'}},
 farigola:{prob:['tos','garganta','resfriado','digestion','boca'],ci:{emb:'x',lact:'x',nin:'x',lab:'x',asma:'p'}},
-sajolida:{prob:['digestion','gases'],ci:{emb:'x',lact:'x',nin:'x',lab:'x'}},
-orenga:{prob:['digestion','resfriado','tos'],ci:{emb:'x',lact:'x',nin:'x',lab:'x'}},
+sajolida:{prob:['digestion','gases'],ci:{emb:'x',lact:'x',nin:'x',ado:'x',lab:'x'}},
+orenga:{prob:['digestion','resfriado','tos'],ci:{emb:'x',lact:'x',nin:'x',ado:'x',lab:'x'}},
 salvia:{prob:['digestion','garganta','boca'],ci:{emb:'x',lact:'x',nin:'x',epi:'x',diab:'p',lab:'x',ado:'x'}},
 espigol:{prob:['nervios','sueno','picaduras','quemaduras'],ci:{emb:'x',lact:'x',nin:'x',sed:'p',lab:'x'}},
-'te-roca':{prob:['digestion'],ci:{emb:'x',lact:'x',nin:'x',comp:'x'}},
-poliol:{prob:['digestion','gases'],ci:{emb:'x',lact:'x',nin:'x',hig:'x',ren:'p',lab:'x',med:'x'}},
+'te-roca':{prob:['digestion'],ci:{emb:'x',lact:'x',nin:'x',ado:'x',comp:'x'}},
+poliol:{prob:['digestion','gases'],ci:{emb:'x',lact:'x',nin:'x',ado:'x',hig:'x',ren:'p',lab:'x',med:'x',epi:'p'}},
 'herba-sana':{prob:['digestion','gases'],ci:{nin:'p',refl:'p',hig:'p',lab:'x',emb:'p',lact:'p'}},
 tarongina:{prob:['nervios','sueno','digestion'],ci:{emb:'x',lact:'x',nin:'x',sed:'p',tir:'p',lab:'x'}},
 camamilla:{prob:['digestion','gases','nervios','resfriado','boca','piel','heridas'],ci:{nin:'p',antic:'p',comp:'x'}},
@@ -890,7 +890,7 @@ malva:{prob:['tos','garganta','estrenimiento','piel'],ci:{med:'p',nin:'p',emb:'x
 ortiga:{prob:['liquidos'],ci:{diur:'p',ren:'x',cor:'p',antic:'p',nin:'x',emb:'x',lact:'x'}},
 plantatge:{prob:['tos','garganta','picaduras','heridas'],ci:{med:'p',nin:'x',emb:'x',lact:'x'}},
 'dent-lleo':{prob:['digestion','liquidos'],ci:{hig:'x',comp:'x',diur:'x',ren:'p',emb:'x',lact:'x',nin:'x'}},
-fonoll:{prob:['gases','digestion'],ci:{emb:'x',lact:'x',nin:'p',comp:'p'}},
+fonoll:{prob:['gases','digestion'],ci:{emb:'x',lact:'x',nin:'x',comp:'p'}},
 sauc:{prob:['resfriado','liquidos'],ci:{emb:'x',lact:'x',nin:'x',diur:'p'}},
 tiller:{prob:['nervios','sueno','resfriado'],ci:{sed:'p',nin:'p',emb:'x',lact:'x'}},
 'arc-blanc':{prob:['nervios'],ci:{cor:'x',emb:'x',lact:'x',nin:'x',sed:'p',med:'p'}},
@@ -1029,7 +1029,7 @@ function renderFicha(p){
   if(!panes[tab]||!T.some(t=>t[0]===tab))tab='id';
   const sq=encodeURIComponent(p.sci.split(/[,(]/)[0].trim());
   $('v-ficha').innerHTML='<a class="back" href="#plantas">← Todas las plantas</a><div class="fhead"><div><h2>'+esc(p.ca)+'</h2><p class="es">'+esc(p.es)+'</p><p class="sci">'+esc(p.sci)+' · '+esc(p.fam)+'</p></div><span class="swatch" style="background:'+p.col+'" title="Color de la flor"></span></div>'+
-  '<div class="fbody"><div>'+strip(p)+banner(p)+'<div class="prec'+(p.risk===3?' r3':'')+'"><b>'+RISK[p.risk]+'</b>'+esc(p.prec)+((p.risk>=2||/112/.test((p.huerto&&p.huerto.toxico)||''))?' <a class="sos-link" href="#emergencia-'+esc(p.id)+'">¿Alguien se la ha comido? Qué hacer</a>':'')+'</div><div class="tabs" role="tablist">'+T.map(([k,v])=>'<button type="button" role="tab" data-tab="'+k+'" aria-selected="'+(tab===k)+'">'+v+'</button>').join('')+'</div><div class="pane" role="tabpanel">'+panes[tab]+'</div></div>'+
+  '<div class="fbody"><div>'+strip(p)+banner(p)+'<div class="prec'+(p.risk===3?' r3':'')+'"><b>'+RISK[p.risk]+'</b>'+esc(p.prec)+((p.risk>=2||/PELIGRO|MORTAL/.test(p.conf||'')||/112/.test((p.huerto&&p.huerto.toxico)||''))?' <a class="sos-link" href="#emergencia-'+esc(p.id)+'">¿Alguien se la ha comido? Qué hacer</a>':'')+'</div><div class="tabs" role="tablist">'+T.map(([k,v])=>'<button type="button" role="tab" data-tab="'+k+'" aria-selected="'+(tab===k)+'">'+v+'</button>').join('')+'</div><div class="pane" role="tabpanel">'+panes[tab]+'</div></div>'+
   '<div class="side"><div class="panel"><h2 style="font-size:22px">Mi herbario</h2><form id="rf"><label class="opt" style="margin:0;color:var(--ink);font-size:16px"><input type="checkbox" id="f-known"'+(r.known?' checked':'')+'> La he conocido</label><label for="f-date">Fecha</label><input type="date" id="f-date" value="'+esc(r.date||'')+'"><label for="f-place">Lugar</label><input type="text" id="f-place" placeholder="Ej.: Montsant, camino de la ermita" value="'+esc(r.place||'')+'"><label for="f-notes">Notas</label><textarea id="f-notes" rows="3">'+esc(r.notes||'')+'</textarea><p><button class="btn" type="submit">Guardar</button></p><p class="msg" id="fmsg" aria-live="polite"></p></form></div>'+
   photoPanel(p)+'<div class="panel"><h2 style="font-size:22px">Ver más</h2><p><a class="pill" href="#despensa" data-dpre="'+p.id+'">Añadir a mi despensa</a></p><div class="links"><a class="pill" href="https://www.google.com/search?tbm=isch&q='+sq+'" target="_blank" rel="noopener">Fotos para identificarla</a><a class="pill" href="https://es.wikipedia.org/w/index.php?search='+sq+'" target="_blank" rel="noopener">Wikipedia</a></div></div></div></div>';
 }
