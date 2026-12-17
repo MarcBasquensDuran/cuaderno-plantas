@@ -184,6 +184,7 @@ main{padding:22px 0 60px}
 @media(max-width:820px){.key{grid-template-columns:minmax(0,1fr)}}
 .qq{border-top:1px solid var(--line);padding:12px 0}
 .qq h3{font-size:19px;margin-bottom:8px}
+.fuentes{margin-top:18px;border-top:1px solid var(--line);padding-top:10px}.fuentes summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}.fuentes ul{padding-left:20px}.fuentes li{margin:6px 0;overflow-wrap:anywhere}.fuentes .src{font-size:14px;color:var(--mute)}
 .pill.pdang{border-color:var(--dang);color:var(--dang);font-weight:600}
 .pel-h{border-left:6px solid var(--dang);padding-left:12px;margin:8px 0 14px}
 .pel-h h2{margin:0}.pel-h .sci{font-style:italic;color:var(--mute);margin:2px 0}
@@ -609,6 +610,7 @@ main{padding:22px 0 60px}
 <div class="lb" id="lb" hidden><img id="lbimg" alt="Foto ampliada"><button type="button" id="lbx" aria-label="Cerrar">✕</button></div>
 <script src="packs.js"></script>
 <script src="confus.js"></script>
+<script src="fuentes.js"></script>
 <script src="ilus/index.js"></script>
 <script>
 {
@@ -1041,7 +1043,7 @@ function renderFicha(p){
   if(!panes[tab]||!T.some(t=>t[0]===tab))tab='id';
   const sq=encodeURIComponent(p.sci.split(/[,(]/)[0].trim());
   $('v-ficha').innerHTML='<a class="back" href="#plantas">← Todas las plantas</a><div class="fhead"><div><h2>'+esc(p.ca)+'</h2><p class="es">'+esc(p.es)+'</p><p class="sci">'+esc(p.sci)+' · '+esc(p.fam)+'</p></div><span class="swatch" style="background:'+p.col+'" title="Color de la flor"></span></div>'+
-  '<div class="fbody"><div>'+strip(p)+banner(p)+'<div class="prec'+(p.risk===3?' r3':'')+'"><b>'+RISK[p.risk]+'</b>'+esc(p.prec)+((p.risk>=2||/PELIGRO|MORTAL/.test(p.conf||'')||/112/.test((p.huerto&&p.huerto.toxico)||''))?' <a class="sos-link" href="#emergencia-'+esc(p.id)+'">¿Alguien se la ha comido? Qué hacer</a>':'')+'</div><div class="tabs" role="tablist">'+T.map(([k,v])=>'<button type="button" role="tab" data-tab="'+k+'" aria-selected="'+(tab===k)+'">'+v+'</button>').join('')+'</div><div class="pane" role="tabpanel">'+panes[tab]+'</div></div>'+
+  '<div class="fbody"><div>'+strip(p)+banner(p)+'<div class="prec'+(p.risk===3?' r3':'')+'"><b>'+RISK[p.risk]+'</b>'+esc(p.prec)+((p.risk>=2||/PELIGRO|MORTAL/.test(p.conf||'')||/112/.test((p.huerto&&p.huerto.toxico)||''))?' <a class="sos-link" href="#emergencia-'+esc(p.id)+'">¿Alguien se la ha comido? Qué hacer</a>':'')+'</div><div class="tabs" role="tablist">'+T.map(([k,v])=>'<button type="button" role="tab" data-tab="'+k+'" aria-selected="'+(tab===k)+'">'+v+'</button>').join('')+'</div><div class="pane" role="tabpanel">'+panes[tab]+'</div>'+fuentesHTML(p)+'</div>'+
   '<div class="side"><div class="panel"><h2 style="font-size:22px">Mi herbario</h2><form id="rf"><label class="opt" style="margin:0;color:var(--ink);font-size:16px"><input type="checkbox" id="f-known"'+(r.known?' checked':'')+'> La he conocido</label><label for="f-date">Fecha</label><input type="date" id="f-date" value="'+esc(r.date||'')+'"><label for="f-place">Lugar</label><input type="text" id="f-place" placeholder="Ej.: Montsant, camino de la ermita" value="'+esc(r.place||'')+'"><label for="f-notes">Notas</label><textarea id="f-notes" rows="3">'+esc(r.notes||'')+'</textarea><p><button class="btn" type="submit">Guardar</button></p><p class="msg" id="fmsg" aria-live="polite"></p></form></div>'+
   photoPanel(p)+'<div class="panel"><h2 style="font-size:22px">Ver más</h2><p><a class="pill" href="#despensa" data-dpre="'+p.id+'">Añadir a mi despensa</a></p><div class="links"><a class="pill" href="https://www.google.com/search?tbm=isch&q='+sq+'" target="_blank" rel="noopener">Fotos para identificarla</a><a class="pill" href="https://es.wikipedia.org/w/index.php?search='+sq+'" target="_blank" rel="noopener">Wikipedia</a></div></div></div></div>';
 }
@@ -1080,6 +1082,13 @@ function buildConf(){
     for(const [k,r] of prx)if(r.test(t1)){add(p.id,'d',k);add('#'+k,'f',p.id)}
     for(const [id,r] of nrx)if(id!==p.id&&!EXC.has(p.id+'|'+id)&&r.test(p.conf||'')){add(p.id,'f',id);add(id,'f',p.id)}}
 }
+function fuentesHTML(p){const F=window.FUENTES||{},G=window.FUENTES_GEN||{};const own=F[p.id]||[];
+  const tox=p.risk>=2||/PELIGRO|MORTAL|TÓXIC/.test(p.conf||'')||/91 562/.test((p.huerto&&p.huerto.toxico)||'');
+  const gen=[].concat(REM[p.id]?(G.med||[]):[],tox?(G.tox||[]):[],G.all||[]);
+  const li=([t,u])=>'<li><a href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(t)+'</a></li>';
+  return '<details class="fuentes"><summary>Fuentes</summary>'+(REM[p.id]&&REM[p.id].fuente?'<p><b>Dosis y avisos de los remedios:</b> '+esc(REM[p.id].fuente)+'</p>':'')+
+  (own.length?'<p><b>Sobre esta planta</b></p><ul>'+own.map(li).join('')+'</ul>':'')+'<p><b>Fuentes generales</b></p><ul>'+gen.map(li).join('')+'</ul>'+
+  '<p class="src">Las fichas se han contrastado con estas fuentes y con revisiones expertas. Son información general: esta app no sustituye al médico, al farmacéutico ni al Servicio de Información Toxicológica.</p></details>'}
 window.confDump=()=>{if(!CONF)buildConf();const o={};for(const k in CONF)o[k]={d:[...CONF[k].d],f:[...CONF[k].f]};return o};
 function confHTML(p){if(!CONF)buildConf();const c=CONF[p.id];if(!c)return '';
   const d=[...c.d].map(k=>PELK[k]).sort((a,b)=>b.nivel-a.nivel).map(x=>'<a class="pill pdang" href="#peligro-'+x.k+'">⚠ '+esc(x.es)+'</a>').join('');
@@ -1308,8 +1317,8 @@ async function buildOffline(){
   if(html.includes(ltag)){let lj='';try{const r0=await fetch('ilus/index.js',{cache:'no-store'});if(r0.ok){lj+=await r0.text();const ids=[];(new Function('window',lj))({set LAM_IDS(v){ids.push(...v)}});
       for(const id of ids){const r1=await fetch('ilus/'+encodeURIComponent(id)+'.js',{cache:'no-store'});if(r1.ok)lj+='\n'+(await r1.text())}}}catch(e){}
     html=html.split(ltag).join('<script>'+lj.replace(/<\/script/gi,'<\\/script')+'</'+'script>')}
-  const ctag='<script src="confus.js"></'+'script>';
-  if(html.includes(ctag)){let cj='';try{const r2=await fetch('confus.js',{cache:'no-store'});if(r2.ok)cj=await r2.text()}catch(e){}html=html.split(ctag).join('<script>'+cj.replace(/<\/script/gi,'<\\/script')+'</'+'script>')}
+  for(const fn of ['confus.js','fuentes.js']){const ctag='<script src="'+fn+'"></'+'script>';
+  if(html.includes(ctag)){let cj='';try{const r2=await fetch(fn,{cache:'no-store'});if(r2.ok)cj=await r2.text()}catch(e){}html=html.split(ctag).join('<script>'+cj.replace(/<\/script/gi,'<\\/script')+'</'+'script>')}}
   html=html.replace('<title>Cuaderno de plantas medicinales</title>','<title>Cuaderno de plantas medicinales (sin conexión)</title>');
   return html;
 }
