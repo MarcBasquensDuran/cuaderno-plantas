@@ -5285,3 +5285,74 @@ recetas:[
 sobre:{hay:'No es tóxico cocinado. Riesgos: nitratos en bebés y confusión con la hierba mora o el estramonio.',sintomas:'Bebés (nitratos): color azulado de labios y piel, cansancio. Hierba mora: vómitos, diarrea, somnolencia. Estramonio: boca seca, pupilas dilatadas, delirio.',consecuencias:'Metahemoglobinemia en bebés y estramonio pueden ser graves.',hacer:['Bebé azulado o niño con delirio: 112.','Ante cualquier duda: 91 562 04 20.','Guarda la planta para identificarla.'],frenar:'Hospital.'},
 fuente:'Uso alimentario tradicional; el riesgo de nitratos en verduras de hoja para bebés lo recoge la AESAN.'};
 window.PACKS.push({n:73,fecha:'2026-12-18 12:25',titulo:'Silvestres 2: colleja, acedera y bledo',ids:['colitxos','vinagrella','blet'],nota:'Más verduras del campo: la colleja (sin látex), la acedera (ácida, con oxalato; ojo con el aro) y el bledo (cocinado; no a bebés).'});
+
+/* ===== TANDA 5 · AROMÁTICAS 2 · Pack 74: coriandre, estrago, anet ===== */
+window.NEWPL.push(
+{id:'coriandre',ca:'Coriandre',es:'Cilantro (coriandro)',sci:'Coriandrum sativum',fam:'Umbelíferas (Apiáceas)',col:'#f4e8f0',risk:2,tags:['dig','coc'],parts:'Hojas frescas y frutos secos («semillas»)',harv:[3,4,5,6,9,10,11],flor:[5,6,7],
+hab:'Cultivado en huertos y macetas; a veces escapa de cultivo cerca de casas. No lo recojas «silvestre».',
+keys:['Hierba anual de 30–60 cm, lisa y de olor muy fuerte (a muchos les recuerda al jabón o a chinche)','Hojas de ABAJO anchas, divididas en lóbulos REDONDEADOS y dentados, como de perejil liso; las de ARRIBA, muy finas y recortadas','Sombrillas pequeñas de flores BLANCAS o rosadas; las florecillas del borde tienen los pétalos de fuera MÁS GRANDES','Frutos REDONDOS como bolitas de 3–5 mm, que secos huelen a naranja y especia'],
+conf:'PELIGRO MORTAL: el PEREJIL DE PERRO (Aethusa cynapium) y la CICUTA (Conium) nacen como malas hierbas en huertos y bancales. El perejil de perro tiene hojas verde oscuro, BRILLANTES por debajo, y bajo cada sombrillita tres «barbas» largas que cuelgan hacia fuera; la cicuta, tallo con MANCHAS PÚRPURA y olor a ratón. Sus frutos no son bolitas. El olor no sirve para aceptar la planta. Siembra el cilantro en un sitio limpio y marcado y no cojas plantas que hayan nacido solas.',
+rec:'Hojas de plantas sembradas, antes de que espiguen. Frutos cuando estén pardos y secos (verano).',
+prep:'Hojas frescas al final de la cocción o crudas (guacamole, ceviche, sopas, mojo verde canario). Frutos enteros o molidos en guisos, encurtidos, panes y currys; ligeramente tostados.',
+uses:'Condimento; los frutos, tradicionalmente para digestiones pesadas y gases.',
+cult:'Siembra directa en primavera u otoño (se espiga enseguida con calor); semi-sombra en verano; siembra cada 3 semanas para tener hojas.',
+cul:'Es una de las especias más antiguas: se han encontrado frutos en la tumba de Tutankamón. Que su hoja sepa a jabón a algunas personas tiene que ver con la genética.',
+prec:'Asegúrate de que es cilantro sembrado: confusión mortal con umbelíferas silvestres. Puede dar alergia (sobre todo a quien la tiene al apio o a otras umbelíferas). Como remedio, solo adultos y máximo 2 semanas.',
+prob:['digestion','gases'],ci:{nin:'p',emb:'p',lact:'p'},
+tr:{porte:['hierba'],flor:['blanca','rosa'],umb:['si'],hoja:['dividida','lobulada'],olor:['si'],cuad:['no'],def:['no'],hab:['cultivada']}},
+{id:'estrago',ca:'Estragó',es:'Estragón',sci:'Artemisia dracunculus',fam:'Compuestas',col:'#e8e8b0',risk:2,tags:['dig','coc'],parts:'Hojas (como condimento)',harv:[5,6,7,8,9],flor:[8,9],
+hab:'Cultivado en huertos y macetas; no es silvestre en Cataluña.',
+keys:['Mata perenne de 60–120 cm, de tallos finos y ramosos','Hojas LARGAS y ESTRECHAS (lineales o lanceoladas), ENTERAS, verde brillante, sin divisiones','Al estrujarlas huelen a ANÍS y a regaliz','Flores diminutas en bolitas amarillo verdosas; el estragón francés casi no florece y no da semillas'],
+conf:'No tiene confusiones peligrosas si es de vivero. Otras artemisias (ajenjo, Artemisia absinthium; artemisa) tienen hojas DIVIDIDAS, grises o plateadas y olor amargo, y son mucho más fuertes (tuyona). El estragón «ruso» (de semilla) es más basto y casi no huele.',
+rec:'Corta puntas de ramas en verano; úsalo fresco o sécalo a la sombra (pierde mucho aroma).',
+prep:'Como condimento: salsa bearnesa, vinagre de estragón, pollo, pescado, huevos, mostaza. En vinagre conserva bien su aroma.',
+uses:'Condimento de sabor anisado.',
+cult:'El estragón francés se planta por esquejes o divisiones de mata, a pleno sol y en suelo bien drenado; se seca en invierno y rebrota.',
+cul:'Su nombre viene del árabe tarkhun y del latín dracunculus, «dragoncillo», por la forma de sus raíces o porque se creía que curaba mordeduras de serpiente.',
+prec:'Contiene ESTRAGOL, una sustancia que en dosis altas y continuadas es dañina: úsalo SOLO como condimento. NO tomes infusiones concentradas ni el aceite esencial; en embarazo, lactancia y niños, solo en las cantidades de una receta. Alergia a las compuestas: precaución.',
+prob:[],ci:{emb:'p',lact:'p',nin:'p',comp:'p'},
+tr:{porte:['hierba'],flor:['amarilla','verde'],umb:['no'],hoja:['lineal','entera'],olor:['si'],cuad:['no'],def:['no'],hab:['cultivada']}},
+{id:'anet',ca:'Anet',es:'Eneldo',sci:'Anethum graveolens',fam:'Umbelíferas (Apiáceas)',col:'#f2d21a',risk:2,tags:['dig','coc'],parts:'Hojas frescas y frutos secos',harv:[5,6,7,8],flor:[6,7,8],
+hab:'Cultivado en huertos y macetas; a veces se asilvestra cerca de cultivos.',
+keys:['Hierba ANUAL de 50–120 cm, de un solo tallo, liso y verde azulado con rayas','Hojas divididas en segmentos FINOS COMO PELOS, verde azulados, como plumas','Sombrillas grandes de flores AMARILLAS, sin brácteas debajo','Frutos ovalados y aplanados, con un ala clara en el borde; huele a eneldo (anisado y fresco)'],
+conf:'PELIGRO MORTAL: la CICUTA (Conium) y el perejil de perro (Aethusa) son umbelíferas de flor BLANCA y hojas de segmentos planos (no finos como pelos); la cicuta tiene manchas púrpura en el tallo. El eneldo tiene flores amarillas y hojas como plumas, como el hinojo, que es perenne y huele a anís dulce. No cojas umbelíferas que hayan nacido solas.',
+rec:'Hojas tiernas antes de la flor; sombrillas con frutos cuando estén pardos.',
+prep:'Hojas frescas con pescado (salmón marinado), patatas, yogur (tzatziki), pepinillos en vinagre. Frutos en encurtidos y panes.',
+uses:'Condimento; los frutos, tradicionalmente para gases y digestiones pesadas.',
+cult:'Siembra directa en primavera (no le gusta el trasplante), a pleno sol; no lo pongas junto al hinojo (se cruzan).',
+cul:'Los pepinillos en vinagre con eneldo son típicos del norte y del este de Europa. Su nombre inglés, dill, viene de una palabra nórdica que significa «calmar».',
+prec:'Asegúrate de que es eneldo sembrado: confusión mortal con umbelíferas silvestres de flor blanca. Puede dar alergia (sobre todo a quien la tiene al apio o a otras umbelíferas). NO des agua de eneldo a bebés para los cólicos. Como remedio, solo adultos y máximo 2 semanas.',
+prob:['gases','digestion'],ci:{nin:'x',emb:'p',lact:'p'},
+tr:{porte:['hierba'],flor:['amarilla'],umb:['si'],hoja:['dividida'],olor:['si'],cuad:['no'],def:['no'],hab:['cultivada']}}
+);
+window.REM['coriandre']={
+resumen:'Digestiones pesadas y gases (frutos); la hoja, como condimento.',
+dosis:{adulto:'Infusión: 1 g de frutos machacados (media cucharadita) en 150 ml, hasta 3 veces al día después de comer.',max:'3 g de frutos al día.',ninos:'Como remedio, solo adultos; en la comida, sin problema.',duracion:'Máximo 2 semanas. Si no mejora, consulta.',inter:'Embarazo y lactancia: solo como condimento.'},
+recetas:[
+{t:'Infusión de frutos de cilantro',para:'Digestión pesada y gases',ing:['Media cucharadita (1 g) de frutos','150 ml de agua'],pasos:['Machaca un poco los frutos en el mortero.','Vierte el agua recién hervida y tapa 10 minutos.','Cuela; tómala después de comer.'],consejo:'Se puede mezclar con anís o hinojo.',conserva:'Recién hecha.'},
+{t:'Mojo verde',para:'Cocina',ing:['Un manojo de hojas de cilantro','2 dientes de ajo','1 cucharadita de comino','Aceite, vinagre y sal'],pasos:['Machaca el ajo con el comino y la sal.','Añade el cilantro y tritura.','Añade aceite y un chorrito de vinagre hasta que quede una salsa.'],consejo:'Típico de Canarias, con papas arrugadas.',conserva:'En nevera, 3–4 días.'},
+{t:'Encurtido con coriandro',para:'Cocina',ing:['Zanahorias o pepinos','Vinagre, agua, sal y azúcar','1 cucharadita de frutos de cilantro'],pasos:['Corta las verduras y ponlas en un tarro.','Hierve el vinagre con agua, sal, azúcar y los frutos.','Cúbrelas con el líquido caliente y cierra.'],consejo:'Listo en 2 días.',conserva:'En nevera, 1 mes.'}
+],
+sobre:{hay:'El cilantro no es tóxico. El peligro grave es confundirlo con perejil de perro o cicuta.',sintomas:'Umbelíferas tóxicas: ardor en la boca, vómitos, temblores, debilidad, dificultad para respirar.',consecuencias:'Pueden ser mortales.',hacer:['Si sospechas cicuta o perejil de perro: 112 enseguida.','Ante cualquier duda: 91 562 04 20.','Guarda la planta para identificarla.'],frenar:'Hospital.'},
+fuente:'La Comisión E alemana aprobó el fruto de cilantro para molestias digestivas (dosis de 3 g al día). No hay monografía de la EMA para la hoja.'};
+window.REM['estrago']={
+resumen:'Condimento de cocina. No como remedio.',
+dosis:{adulto:'Como condimento: unas ramitas o 1–2 cucharaditas de hojas picadas por receta.',max:'Cantidades de cocina.',ninos:'Solo en cantidades de receta.',duracion:'Sin límite como condimento normal; no lo tomes en infusión a diario.',inter:'Embarazo, lactancia y niños: solo en recetas. Nunca el aceite esencial.'},
+recetas:[
+{t:'Vinagre de estragón',para:'Cocina',ing:['3–4 ramitas de estragón fresco','500 ml de vinagre de vino blanco'],pasos:['Lava y seca bien las ramitas.','Mételas en la botella de vinagre.','Deja reposar 2 semanas a oscuras.'],consejo:'Para vinagretas y salsa bearnesa.',conserva:'1 año.'},
+{t:'Salsa de mostaza y estragón',para:'Cocina',ing:['2 cucharadas de mostaza','1 cucharada de estragón picado','100 ml de nata o yogur'],pasos:['Mezcla todo.','Calienta suavemente si es con nata.','Sirve con pollo o pescado.'],consejo:'Recuerda que la mostaza es alérgeno.',conserva:'En nevera, 2 días.'},
+{t:'Pollo al estragón',para:'Cocina',ing:['4 muslos de pollo','2 ramitas de estragón','1 chalota','Vino blanco, nata, sal'],pasos:['Dora el pollo y retíralo.','Pocha la chalota, moja con vino y añade el estragón.','Vuelve a poner el pollo, cuece 25 minutos y añade un poco de nata.'],consejo:'Clásico francés.',conserva:'En nevera, 2 días.'}
+],
+sobre:{hay:'Como condimento, no. El estragol en dosis altas y continuadas (aceites esenciales, extractos) es dañino para el hígado en experimentos con animales.',sintomas:'Aceite esencial: náuseas, mareo, irritación.',consecuencias:'Uso prolongado de concentrados: posible daño hepático.',hacer:['Si un niño ha tomado aceite esencial: 112 o 91 562 04 20.','No provoques el vómito.','Suspende cualquier uso que no sea de cocina.'],frenar:'Suspender.'},
+fuente:'La EMA recomienda reducir la exposición al estragol (presente en estragón, albahaca, hinojo, anís) en embarazo, lactancia y niños; el uso culinario normal se considera aceptable.'};
+window.REM['anet']={
+resumen:'Gases y digestiones pesadas (frutos); la hoja, como condimento.',
+dosis:{adulto:'Infusión: 1 g de frutos machacados (media cucharadita) en 150 ml, hasta 3 veces al día después de comer.',max:'3 g de frutos al día.',ninos:'Como remedio, NO a bebés ni niños; en la comida, sin problema.',duracion:'Máximo 2 semanas. Si no mejora, consulta.',inter:'Embarazo y lactancia: solo como condimento.'},
+recetas:[
+{t:'Infusión de frutos de eneldo',para:'Gases e hinchazón',ing:['Media cucharadita (1 g) de frutos','150 ml de agua'],pasos:['Machaca los frutos.','Vierte el agua recién hervida y tapa 10 minutos.','Cuela; tómala después de comer.'],consejo:'Se mezcla bien con comino o hinojo.',conserva:'Recién hecha.'},
+{t:'Salsa de yogur y eneldo',para:'Cocina',ing:['1 yogur griego','1 pepino pequeño rallado y escurrido','1 cucharada de eneldo picado','1 diente de ajo, sal, aceite'],pasos:['Mezcla el yogur con el pepino y el ajo picado.','Añade el eneldo, la sal y un chorrito de aceite.','Deja reposar 30 minutos en la nevera.'],consejo:'Tzatziki para carnes y verduras.',conserva:'En nevera, 2 días.'},
+{t:'Salmón marinado con eneldo',para:'Cocina',ing:['500 g de salmón CONGELADO antes (5 días a –20 °C, por el anisakis)','2 cucharadas de sal gorda','2 cucharadas de azúcar','Un manojo de eneldo'],pasos:['Descongela el salmón en la nevera.','Cúbrelo con la mezcla de sal, azúcar y eneldo picado.','Déjalo 24–36 horas en la nevera, lávalo y córtalo fino.'],consejo:'Congela siempre antes el pescado crudo (anisakis).',conserva:'En nevera, 3–4 días.'}
+],
+sobre:{hay:'El eneldo no es tóxico. El peligro grave es confundirlo con cicuta o perejil de perro.',sintomas:'Umbelíferas tóxicas: ardor en la boca, vómitos, temblores, debilidad, dificultad para respirar.',consecuencias:'Pueden ser mortales.',hacer:['Si sospechas cicuta: 112 enseguida.','Ante cualquier duda: 91 562 04 20.','Guarda la planta para identificarla.'],frenar:'Hospital.'},
+fuente:'La Comisión E alemana aprobó el fruto de eneldo para molestias digestivas (dosis de 3 g al día). No hay monografía de la EMA.'};
+window.PACKS.push({n:74,fecha:'2026-12-18 12:30',titulo:'Aromáticas 2: cilantro, estragón y eneldo',ids:['coriandre','estrago','anet'],nota:'Tres aromáticas de cocina: cilantro y eneldo (umbelíferas: solo sembrados, ojo con la cicuta y el perejil de perro) y el estragón, solo como condimento.'});
