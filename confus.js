@@ -187,7 +187,7 @@ window.PELIGRO = [
  efecto:'Vómitos, pulso lento y bajada de tensión.',
  rasgos:['Arbusto de hojas duras con el envés oxidado','Flores rosa intenso en ramilletes'],
  hab:'Pirineo, por encima de 1.500 m.'},
-{k:'boj',es:'Boj',ca:'Boix',sci:'Buxus sempervirens',fam:'Buxáceas',nivel:1,rx:'\\bboj\\b|Buxus',
+{k:'boj',ficha:'boix',es:'Boj',ca:'Boix',sci:'Buxus sempervirens',fam:'Buxáceas',nivel:1,rx:'\\bboj\\b|Buxus',
  partes:'Hojas.',
  efecto:'Vómitos, diarrea; en cantidad, convulsiones.',
  rasgos:['Arbusto de hojas pequeñas OPUESTAS, con una muesca en la punta','Olor fuerte'],
