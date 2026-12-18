@@ -5214,3 +5214,74 @@ recetas:[
 sobre:{hay:'No es tóxica. El peligro es confundirla con lechetreznas (látex irritante) o con la lechuga venenosa (Lactuca virosa).',sintomas:'Lechetreznas: ardor en la boca, vómitos, diarrea. Lechuga venenosa: somnolencia, mareo, náuseas.',consecuencias:'Normalmente leves o moderadas.',hacer:['Ante una ingestión dudosa: 91 562 04 20.','Si hay mucha afectación o un niño está adormilado: 112.','Enjuaga la boca si arde.'],frenar:'Tratamiento de los síntomas.'},
 fuente:'Uso alimentario tradicional en todo el Mediterráneo; no hay monografía de la EMA.'};
 window.PACKS.push({n:72,fecha:'2026-12-18 12:20',titulo:'Silvestres 1: borraja, hinojo marino y cerraja',ids:['borratja','fonoll-mari','lletso'],nota:'Verduras silvestres: la borraja (de vez en cuando y cocinada; ojo con la dedalera), el hinojo marino de las rocas y la cerraja, con látex pero sin pinchos.'});
+
+/* ===== TANDA 5 · SILVESTRES 2 · Pack 73: colitxos, vinagrella, blet ===== */
+window.NEWPL.push(
+{id:'colitxos',ca:'Colitxos (esclafidors)',es:'Colleja',sci:'Silene vulgaris',fam:'Cariofiláceas',col:'#f8f6ee',risk:1,tags:['coc'],parts:'Brotes y hojas tiernas',harv:[2,3,4,5],flor:[4,5,6,7,8],
+hab:'Márgenes de campos y caminos, barbechos, prados secos y pedregales de toda Cataluña, desde la costa hasta la alta montaña.',
+keys:['Planta de 20–60 cm, de tallos que se tumban y luego suben, LISA y de color verde AZULADO (glauca)','Hojas OPUESTAS (de dos en dos), lanceoladas, enteras, sin rabillo','Flores BLANCAS de 5 pétalos partidos en dos, en primavera–verano','El cáliz es un GLOBO hinchado, con nervios en red, que «explota» si lo aprietas (esclafidor)'],
+conf:'PELIGRO: algunas lechetreznas (Euphorbia) de márgenes también son glaucas y de hojas lanceoladas, pero tienen las hojas ALTERNAS (de una en una) o en espiral y sueltan LÁTEX BLANCO, irritante, al romper un tallo. La colleja no tiene látex. La jabonera (Saponaria), también de hojas opuestas, tiene 3 nervios marcados y flores rosadas sin globo.',
+rec:'Brotes tiernos de 5–10 cm en invierno y primavera, antes de la flor, cortando con tijera. De márgenes sin herbicidas.',
+prep:'Escaldados o salteados: en tortilla, con huevos revueltos, en arroces y potajes (son típicos de la cocina valenciana y manchega).',
+uses:'Verdura silvestre de primavera, de sabor suave.',
+cult:'Se puede sembrar en un margen soleado; rebrota cada año.',
+cul:'Los niños hacían explotar los cálices hinchados contra la frente: de ahí «esclafidors» o «petacorretjas». En la Mancha las gachas y la tortilla de collejas son platos clásicos.',
+prec:'Tiene algo de saponinas: mejor cocinada y en cantidades normales de verdura. Rompe un tallo: si sale látex blanco, no es colleja.',
+prob:[],ci:{},
+tr:{porte:['hierba'],flor:['blanca'],umb:['no'],hoja:['entera','lineal'],olor:['no'],cuad:['no'],def:['no'],hab:['seco','ruderal']}},
+{id:'vinagrella',ca:'Vinagrella (agrella)',es:'Acedera',sci:'Rumex acetosa (y R. acetosella)',fam:'Poligonáceas',col:'#b8504a',risk:2,tags:['coc'],parts:'Hojas tiernas',harv:[3,4,5,9,10],flor:[5,6,7],
+hab:'Prados húmedos, márgenes y claros de bosque de la montaña media y alta (Pirineo, Montseny); la acederilla (R. acetosella), en suelos ácidos y arenosos.',
+keys:['Hojas en forma de PUNTA DE FLECHA, con dos orejitas en la base que apuntan HACIA ABAJO','Hojas finas y mates, con una VAINITA membranosa (ócrea) donde el rabillo se une al tallo','Sabor muy ÁCIDO, como de limón, al masticar una hoja','Espigas de florecillas rojizas en verano; frutitos con 3 alas'],
+conf:'PELIGRO: las hojas jóvenes de ARO (Arum italicum), muy comunes en sombras húmedas, también tienen forma de flecha, pero son GRUESAS, BRILLANTES, a menudo con nervios blancos o manchas, salen directamente del suelo y no tienen vainita; si se mastican QUEMAN la boca y la garganta (agujas de oxalato). No pruebes nunca una hoja de flecha que no hayas identificado. La roseta de la dedalera, de hojas suaves y peludas, no es de flecha.',
+rec:'Hojas tiernas en primavera y otoño, antes de la flor, de prados limpios (sin ganado ni perros).',
+prep:'Crudas, unas pocas hojas en ensalada; cocinada, en sopa, salsa verde para pescado o con espinacas (se pone de color verde oliva). Mejor hervida y tirando el agua si se come en cantidad.',
+uses:'Verdura y condimento ácido.',
+cult:'Se cultiva en huertos (variedades de hoja grande); perenne, a media sombra y suelo fresco.',
+cul:'En Francia la sopa de acedera (soupe à l\'oseille) es clásica. Su nombre catalán, vinagrella, viene de su sabor a vinagre.',
+prec:'Tiene mucho ÁCIDO OXÁLICO: en cantidad puede irritar y favorecer piedras de riñón. NO con piedras de riñón, enfermedad renal, gota o artritis reumatoide; tampoco a niños pequeños en cantidad. No la cocines en ollas de aluminio.',
+prob:[],ci:{ren:'x',nin:'p',emb:'p'},
+tr:{porte:['hierba','roseta'],flor:['roja','verde'],umb:['no'],hoja:['entera'],olor:['no'],cuad:['no'],def:['no'],hab:['humedo','bosque']}},
+{id:'blet',ca:'Blet',es:'Bledo',sci:'Amaranthus retroflexus, A. blitum y otros',fam:'Amarantáceas',col:'#a8b070',risk:1,tags:['coc'],parts:'Hojas y brotes tiernos',harv:[6,7,8,9,10],flor:[7,8,9,10],
+hab:'Mala hierba de huertos, campos de regadío, solares y estercoleros de toda Cataluña en verano.',
+keys:['Hierba de 20–100 cm, de tallo grueso, a veces rojizo, con pelillos arriba (A. retroflexus) o lisa y tumbada (A. blitum)','Hojas alternas, ovaladas o en rombo, de borde entero, con rabillo largo; las de A. blitum con una muesca en la punta','Flores diminutas verdes en ESPIGAS densas y ásperas al tacto','Semillas negras brillantes, muy pequeñas'],
+conf:'PELIGRO: en el mismo huerto nace la HIERBA MORA (Solanum nigrum), tóxica, de hojas parecidas pero más blandas y con el borde ondulado; se distingue por sus flores BLANCAS en estrella con centro amarillo y sus racimos de bayas negras. El estramonio (Datura), mortal, también nace entre los cultivos en verano. El cenizo (Chenopodium album), de hojas harinosas, también es comestible cocinado.',
+rec:'Hojas y puntas tiernas antes de la flor, de huertos sin herbicidas y NO de estercoleros ni campos muy abonados con nitrógeno.',
+prep:'Siempre COCINADO, como las espinacas: hervido (tira el agua), salteado con ajo, en tortilla o en potajes.',
+uses:'Verdura de verano rica en hierro y calcio.',
+cult:'Nace solo en el huerto; algunas especies (amaranto) se cultivan por su grano o sus hojas.',
+cul:'Los amarantos de grano (Amaranthus caudatus, A. cruentus) eran cultivos sagrados de aztecas e incas. Las semillas de bledo se pueden tostar como palomitas.',
+prec:'Acumula NITRATOS (en suelos muy abonados o estercoleros) y oxalatos: siempre cocinado y tirando el agua. NO lo des a bebés menores de 1 año (los nitratos pueden darles metahemoglobinemia, como con espinaca y acelga). Con piedras de riñón, poca cantidad.',
+prob:[],ci:{nin:'p',ren:'p'},
+tr:{porte:['hierba'],flor:['verde'],umb:['no'],hoja:['entera'],olor:['no'],cuad:['no'],def:['no'],hab:['ruderal','cultivada']}}
+);
+window.REM['colitxos']={
+resumen:'Verdura silvestre de primavera, cocinada.',
+dosis:{adulto:'Como verdura: una ración normal.',max:'Cantidades de cocina.',ninos:'Bien cocinada, en cantidades de cocina.',duracion:'Sin límite como alimento.',inter:'Ninguna conocida.'},
+recetas:[
+{t:'Tortilla de collejas',para:'Cocina',ing:['2 puñados de brotes tiernos','4 huevos','1 diente de ajo','Aceite y sal'],pasos:['Lava y pica los brotes.','Saltéalos con el ajo 5 minutos.','Añade los huevos batidos y cuaja la tortilla.'],consejo:'Recógelas antes de que florezcan.',conserva:'Recién hecha.'},
+{t:'Arroz con collejas',para:'Cocina',ing:['200 g de arroz','2 puñados de collejas','1 tomate rallado','Ajo, aceite, sal','Caldo de verduras'],pasos:['Sofríe el ajo y el tomate.','Añade las collejas picadas y el arroz.','Moja con el doble de caldo y cuece 18 minutos.'],consejo:'Plato tradicional valenciano de primavera.',conserva:'Recién hecho.'},
+{t:'Huevos revueltos con collejas',para:'Cocina',ing:['Un puñado de collejas','2 huevos','Aceite'],pasos:['Escalda las collejas 2 minutos y escúrrelas.','Saltéalas y añade los huevos.','Remueve hasta que cuajen.'],consejo:'Puedes añadir patata frita.',conserva:'Recién hecho.'}
+],
+sobre:{hay:'No es tóxica. El peligro es confundirla con lechetreznas (látex irritante).',sintomas:'Lechetreznas: ardor en la boca, vómitos, diarrea.',consecuencias:'Normalmente leves o moderadas.',hacer:['Ante una ingestión dudosa: 91 562 04 20.','Si hay mucha afectación: 112.','Enjuaga la boca si arde.'],frenar:'Tratamiento de los síntomas.'},
+fuente:'Uso alimentario tradicional en España (inventario español de conocimientos tradicionales); no hay monografía de la EMA.'};
+window.REM['vinagrella']={
+resumen:'Verdura y condimento ácido, en cantidades pequeñas.',
+dosis:{adulto:'Unas hojas crudas en ensalada o una ración pequeña cocinada (unos 50–100 g), de vez en cuando.',max:'Uso ocasional.',ninos:'Poca cantidad, cocinada.',duracion:'No la comas a diario en cantidad.',inter:'NO con piedras de riñón, enfermedad renal o gota.'},
+recetas:[
+{t:'Sopa de acedera',para:'Cocina',ing:['2 puñados de hojas','1 patata','1 cebolla','750 ml de caldo','Un chorrito de nata (opcional)'],pasos:['Sofríe la cebolla, añade la patata y el caldo y cuece 20 minutos.','Añade la acedera picada y cuece 2 minutos más.','Tritura y añade la nata.'],consejo:'Pierde el color verde intenso al cocerse: es normal.',conserva:'En nevera, 1 día.'},
+{t:'Salsa verde de acedera para pescado',para:'Cocina',ing:['Un puñado de hojas','Mantequilla o aceite','Un chorrito de nata o caldo'],pasos:['Funde la mantequilla y añade la acedera picada.','Remueve 2 minutos hasta que se deshaga.','Añade la nata y sirve con pescado.'],consejo:'Sustituye al limón.',conserva:'Recién hecha.'},
+{t:'Ensalada con unas hojas de acedera',para:'Cocina',ing:['Lechuga','Unas pocas hojas de acedera tierna','Aceite y sal'],pasos:['Lava las hojas.','Trocea unas pocas hojas de acedera entre la lechuga.','Aliña con aceite y sal (no hace falta vinagre).'],consejo:'Poca cantidad: es muy ácida.',conserva:'Recién hecha.'}
+],
+sobre:{hay:'En gran cantidad, por el ácido oxálico. Y el peligro de confundirla con hojas de aro, que queman la boca.',sintomas:'Acedera en exceso: náuseas, vómitos, diarrea; en personas predispuestas, piedras de riñón. Aro: ardor intenso, hinchazón de boca y garganta, babeo.',consecuencias:'Aro: la hinchazón de la garganta puede dificultar la respiración.',hacer:['Si cuesta respirar o tragar tras masticar una hoja: 112.','Ante cualquier duda: 91 562 04 20.','Enjuaga la boca con agua fría; no provoques el vómito.'],frenar:'Hospital si hay hinchazón de garganta.'},
+fuente:'Uso alimentario tradicional; oxalatos documentados. No hay monografía de la EMA.'};
+window.REM['blet']={
+resumen:'Verdura de verano, siempre cocinada.',
+dosis:{adulto:'Como verdura cocinada: una ración normal (unos 150 g).',max:'Cantidades de cocina.',ninos:'Bien cocinado; NO a bebés menores de 1 año.',duracion:'Sin límite como alimento.',inter:'Con piedras de riñón, poca cantidad.'},
+recetas:[
+{t:'Bledos salteados con ajo',para:'Cocina',ing:['500 g de hojas y puntas tiernas','2 dientes de ajo','Aceite','Sal'],pasos:['Hierve las hojas 5 minutos y TIRA el agua.','Dora el ajo en aceite.','Saltea los bledos 3 minutos y sala.'],consejo:'Como unas espinacas.',conserva:'En nevera, 1 día.'},
+{t:'Potaje con bledos',para:'Cocina',ing:['Garbanzos cocidos','Un puñado grande de bledos','Sofrito de cebolla y tomate','Pimentón'],pasos:['Escalda los bledos y tira el agua.','Añádelos al sofrito con los garbanzos y un poco de caldo.','Cuece 10 minutos.'],consejo:'Plato humilde de verano.',conserva:'En nevera, 2 días.'},
+{t:'Tortilla de bledos',para:'Cocina',ing:['Un puñado de bledos','3 huevos','Aceite y sal'],pasos:['Escalda y pica los bledos.','Mézclalos con los huevos batidos.','Cuaja la tortilla.'],consejo:'Recógelos tiernos, antes de la espiga.',conserva:'Recién hecha.'}
+],
+sobre:{hay:'No es tóxico cocinado. Riesgos: nitratos en bebés y confusión con la hierba mora o el estramonio.',sintomas:'Bebés (nitratos): color azulado de labios y piel, cansancio. Hierba mora: vómitos, diarrea, somnolencia. Estramonio: boca seca, pupilas dilatadas, delirio.',consecuencias:'Metahemoglobinemia en bebés y estramonio pueden ser graves.',hacer:['Bebé azulado o niño con delirio: 112.','Ante cualquier duda: 91 562 04 20.','Guarda la planta para identificarla.'],frenar:'Hospital.'},
+fuente:'Uso alimentario tradicional; el riesgo de nitratos en verduras de hoja para bebés lo recoge la AESAN.'};
+window.PACKS.push({n:73,fecha:'2026-12-18 12:25',titulo:'Silvestres 2: colleja, acedera y bledo',ids:['colitxos','vinagrella','blet'],nota:'Más verduras del campo: la colleja (sin látex), la acedera (ácida, con oxalato; ojo con el aro) y el bledo (cocinado; no a bebés).'});
