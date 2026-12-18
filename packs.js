@@ -5320,7 +5320,7 @@ rec:'Hojas tiernas antes de la flor; sombrillas con frutos cuando estén pardos.
 prep:'Hojas frescas con pescado (salmón marinado), patatas, yogur (tzatziki), pepinillos en vinagre. Frutos en encurtidos y panes.',
 uses:'Condimento; los frutos, tradicionalmente para gases y digestiones pesadas.',
 cult:'Siembra directa en primavera (no le gusta el trasplante), a pleno sol; no lo pongas junto al hinojo (se cruzan).',
-cul:'Los pepinillos en vinagre con eneldo son típicos del norte y del este de Europa. Su nombre inglés, dill, viene de una palabra nórdica que significa «calmar».',
+cul:'Los pepinillos en vinagre con eneldo son típicos del norte y del este de Europa.',
 prec:'Asegúrate de que es eneldo sembrado: confusión mortal con umbelíferas silvestres de flor blanca. Puede dar alergia (sobre todo a quien la tiene al apio o a otras umbelíferas). NO des agua de eneldo a bebés para los cólicos. Como remedio, solo adultos y máximo 2 semanas.',
 prob:['gases','digestion'],ci:{nin:'x',emb:'p',lact:'p'},
 tr:{porte:['hierba'],flor:['amarilla'],umb:['si'],hoja:['dividida'],olor:['si'],cuad:['no'],def:['no'],hab:['cultivada']}}
@@ -5367,7 +5367,7 @@ rec:'Botones florales recién abiertos en junio–julio, cortando el tallo; séc
 prep:'Infusión suave de los botones; ramitas secas en saquitos contra la polilla de la ropa.',
 uses:'Uso popular: digestiones pesadas y dolor de estómago leve; antipolillas.',
 cult:'Pleno sol, suelo pobre y bien drenado, sin riego una vez arraigada; recórtala después de florecer para que no se abra.',
-cul:'En Menorca la «camamil·la» se recoge por la Mare de Déu de Gràcia y se toma tras las comidas; también da nombre a un licor de hierbas. En otros sitios la llaman abrótano hembra.',
+cul:'En Baleares se la llama «camamil·la» y también «herba de Sant Joan»; en Menorca su infusión se toma tradicionalmente tras las comidas. En otros sitios la llaman abrótano hembra.',
 prec:'Su aceite esencial contiene alcanfor y otras sustancias fuertes: solo infusiones suaves, poco tiempo y nunca el aceite esencial por boca. NO en embarazo, lactancia, niños ni con epilepsia. Alergia a las compuestas: no.',
 prob:['digestion'],ci:{emb:'x',lact:'x',nin:'x',epi:'x',comp:'x'},
 tr:{porte:['arbusto'],flor:['amarilla'],umb:['no'],hoja:['lineal'],olor:['si'],cuad:['no'],def:['no'],hab:['seco','cultivada']}},
@@ -5380,7 +5380,7 @@ prep:'Condimento de carnes, salsas de tomate, sopas, embutidos y legumbres; seca
 uses:'Condimento; uso popular para digestiones pesadas y gases.',
 cult:'Pleno sol, suelo ligero y bien drenado; teme las heladas fuertes (en el interior, en maceta y a cubierto en invierno).',
 cul:'Para los griegos y romanos era la planta de la felicidad: se coronaba con ella a los recién casados. «Marduix» viene del árabe marddaqúx.',
-prec:'Como condimento, sin problema. En infusión, solo de vez en cuando: la hierba tiene pequeñas cantidades de arbutina e hidroquinona, por lo que no se recomienda tomarla a diario durante mucho tiempo ni darla a niños. Nunca el aceite esencial por boca.',
+prec:'Como condimento, sin problema. Como remedio, solo adultos y máximo 2 semanas (EMA): la hierba tiene pequeñas cantidades de arbutina e hidroquinona, así que no la tomes a diario durante mucho tiempo. Nunca el aceite esencial por boca.',
 prob:['digestion','gases'],ci:{nin:'p',emb:'p',lact:'p'},
 tr:{porte:['hierba','arbusto'],flor:['blanca','rosa'],umb:['no'],hoja:['entera'],olor:['si'],cuad:['si'],def:['no'],hab:['cultivada']}},
 {id:'saponaria',ca:'Sabonera',es:'Jabonera',sci:'Saponaria officinalis',fam:'Cariofiláceas',col:'#f4c8d8',risk:1,tags:['toxica'],parts:'Ninguna por boca: raíz y hojas solo para lavar',harv:[],flor:[6,7,8,9],
@@ -5416,12 +5416,12 @@ sobre:{hay:'En dosis altas o con el aceite esencial: el alcanfor y otros compone
 fuente:'No hay monografía de la EMA ni de la Comisión E. Uso popular documentado en Cataluña y Baleares (inventario español de conocimientos tradicionales); dosis prudentes.'};
 window.REM['marduix']={
 resumen:'Condimento; uso popular para digestiones pesadas y gases.',
-dosis:{adulto:'Infusión: 1 cucharadita (1 g) de hojas secas en 150 ml, hasta 2 veces al día, de vez en cuando.',max:'2 tazas al día.',ninos:'Como remedio, no; en la comida, sin problema.',duracion:'Máximo 1 semana seguida.',inter:'Embarazo y lactancia: solo como condimento.'},
+dosis:{adulto:'Infusión: 1 cucharadita (1 g) de hojas secas en 150 ml, hasta 2 veces al día.',max:'2 tazas al día.',ninos:'Como remedio, solo adultos; en la comida, sin problema.',duracion:'Máximo 2 semanas; si los síntomas duran más o empeoran, al médico.',inter:'Embarazo y lactancia: solo como condimento.'},
 recetas:[
 {t:'Infusión de mejorana',para:'Digestión pesada y gases',ing:['1 cucharadita (1 g) de hojas secas','150 ml de agua'],pasos:['Vierte el agua recién hervida.','Tapa 10 minutos.','Cuela y tómala después de comer.'],consejo:'Solo de vez en cuando, no a diario.',conserva:'Recién hecha.'},
 {t:'Salsa de tomate con mejorana',para:'Cocina',ing:['500 g de tomate triturado','1 cebolla','1 cucharadita de mejorana seca','Aceite y sal'],pasos:['Pocha la cebolla.','Añade el tomate y cuece 20 minutos.','Añade la mejorana al final.'],consejo:'Más suave que el orégano.',conserva:'En nevera, 4 días.'},
 {t:'Aceite aromatizado (para cocinar)',para:'Cocina',ing:['Ramitas SECAS de mejorana','250 ml de aceite de oliva'],pasos:['Usa la planta bien SECA (con hierba fresca hay riesgo de botulismo).','Mete las ramitas en el aceite.','Guárdalo en la nevera y úsalo en 1 mes.'],consejo:'Nunca con hierbas frescas ni ajo crudo a temperatura ambiente.',conserva:'En nevera, 1 mes.'}
 ],
 sobre:{hay:'Como condimento, no. Uso prolongado en infusión: arbutina e hidroquinona en pequeñas cantidades.',sintomas:'Náuseas o molestias de estómago.',consecuencias:'Leves.',hacer:['Suspende.','Si un niño ha tomado aceite esencial: 112 o 91 562 04 20.','No provoques el vómito.'],frenar:'Suspender.'},
-fuente:'La Comisión E alemana no aprobó la mejorana como remedio (por la arbutina e hidroquinona de la hierba) y desaconsejó su uso prolongado; el uso como condimento es seguro.'};
+fuente:'La EMA (HMPC) reconoce el uso tradicional de la mejorana en infusión para digestiones pesadas con hinchazón y gases, solo en adultos y como máximo 2 semanas. La hierba tiene pequeñas cantidades de arbutina e hidroquinona: mejor no tomarla a diario durante mucho tiempo. Como condimento es segura.'};
 window.PACKS.push({n:75,fecha:'2026-12-18 12:35',titulo:'Medicinales 6: santolina, mejorana y jabonera',ids:['espernallac','marduix','saponaria'],nota:'La santolina (camamil·la de Maó; infusiones suaves y cortas), la mejorana (mejor como condimento) y la jabonera, para lavar y nunca por boca.'});
