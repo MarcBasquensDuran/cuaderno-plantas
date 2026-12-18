@@ -2,7 +2,7 @@
    rx: cómo se nombran en los textos de las fichas, para enlazarlas en las dos direcciones.
    nivel: 3 = puede matar; 2 = intoxicación grave; 1 = tóxica o irritante. */
 window.PELIGRO = [
-{k:'cicuta',es:'Cicuta',ca:'Cicuta',sci:'Conium maculatum',fam:'Umbelíferas',nivel:3,rx:'cicuta|Conium',
+{k:'cicuta',ficha:'cicuta',es:'Cicuta',ca:'Cicuta',sci:'Conium maculatum',fam:'Umbelíferas',nivel:3,rx:'cicuta|Conium',
  partes:'Toda la planta, sobre todo frutos y hojas.',
  efecto:'Parálisis que avanza desde las piernas y puede parar la respiración.',
  rasgos:['Tallo hueco y liso, con MANCHAS PÚRPURA, sobre todo abajo (a veces pocas)','Hojas muy divididas, como de perejil fino, sin pelos','Olor desagradable, a ratón, al frotarla (el olor no sirve para aceptar otras umbelíferas)','Planta alta (hasta 2 m) con umbelas de flores blancas'],
@@ -52,7 +52,7 @@ window.PELIGRO = [
  efecto:'Purgante violento: diarrea con sangre y deshidratación.',
  rasgos:['Rastrera, con hojas muy recortadas como las de la sandía','Frutos PEQUEÑOS como una naranja, rayados o amarillos','Pulpa muy AMARGA'],
  hab:'Arenales del sureste peninsular.'},
-{k:'dedalera',es:'Dedalera (digital)',ca:'Didalera',sci:'Digitalis purpurea y otras',fam:'Plantagináceas',nivel:3,rx:'dedalera|Digitalis|\\bdigital\\b',
+{k:'dedalera',ficha:'didalera',es:'Dedalera (digital)',ca:'Didalera',sci:'Digitalis purpurea y otras',fam:'Plantagináceas',nivel:3,rx:'dedalera|Digitalis|\\bdigital\\b',
  partes:'Toda la planta.',
  efecto:'Altera el ritmo del corazón; puede matar.',
  rasgos:['El primer año, roseta de hojas ATERCIOPELADAS y con el borde festoneado','Después, espiga alta de flores en tubo, púrpura (o amarillas) con manchas dentro','Se ha confundido con consuelda, borraja y llantén'],
@@ -152,7 +152,7 @@ window.PELIGRO = [
  efecto:'Sedante: mareo, somnolencia, náuseas.',
  rasgos:['Hojas con espinitas en el nervio de debajo','Látex blanco y amargo','Tallo alto con florecillas amarillas'],
  hab:'Márgenes y solares.'},
-{k:'aconito',es:'Acónito',ca:'Tora blava',sci:'Aconitum',fam:'Ranunculáceas',nivel:3,rx:'acónito|Aconitum',
+{k:'aconito',ficha:'aconit',es:'Acónito',ca:'Tora blava',sci:'Aconitum',fam:'Ranunculáceas',nivel:3,rx:'acónito|Aconitum',
  partes:'Toda la planta, incluso al tocarla mucho.',
  efecto:'Hormigueo, arritmias graves; puede matar.',
  rasgos:['Hojas profundamente divididas en mano','Flores azul violeta (o amarillas) con forma de casco'],
