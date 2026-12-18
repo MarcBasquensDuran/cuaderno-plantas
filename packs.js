@@ -5143,3 +5143,74 @@ polinizacion:'Autofértil: un solo árbol da fruto.',
 anosfruto:'3–4 años injertado.'}}
 );
 window.PACKS.push({n:71,fecha:'2026-12-18 12:05',titulo:'Frutos silvestres 2: arrayán, grosellero y níspero europeo',ids:['murta','groseller','nespler'],nota:'El arrayán (que no sea boj), el grosellero rojo (ojo con las bayas rojas tóxicas) y el níspero europeo, que se come pasado.'});
+
+/* ===== TANDA 5 · SILVESTRES 1 · Pack 72: borratja, fonoll-mari, lletso ===== */
+window.NEWPL.push(
+{id:'borratja',ca:'Borratja',es:'Borraja',sci:'Borago officinalis',fam:'Boragináceas',col:'#5a7ae0',risk:2,tags:['coc'],parts:'Hojas y tallos tiernos (cocinados, de vez en cuando) y flores',harv:[1,2,3,4,5,10,11,12],flor:[3,4,5,6],
+hab:'Márgenes de huertos, campos, solares y caminos de tierras bajas de toda Cataluña; también cultivada (en Aragón y Navarra es verdura de huerta).',
+keys:['Planta robusta de 30–70 cm, toda cubierta de PELOS ÁSPEROS y punzantes, como de cerdas','Hojas grandes, ovaladas y arrugadas, ásperas al tacto, las de abajo con rabillo','Flores en ESTRELLA de 5 pétalos AZUL intenso (a veces blancas), con un cono NEGRO de anteras en el centro, colgantes','Huele y sabe a pepino al estrujarla'],
+conf:'PELIGRO MORTAL: antes de florecer, la roseta de la DEDALERA (Digitalis purpurea), de montaña y bosques ácidos, puede parecerse: sus hojas son SUAVES como terciopelo, finamente dentadas y con fieltro blanquecino debajo, no ásperas ni punzantes, y no huelen a pepino. La consuelda (Symphytum), también áspera, es tóxica por boca. Recoge borraja solo con la flor azul en estrella a la vista o de cultivo.',
+rec:'Hojas tiernas y tallos de plantas jóvenes, con guantes (los pelos pican). Flores abiertas, en primavera.',
+prep:'Hojas y tallos siempre COCINADOS: hervidos y pelados los tallos (quita los pelos con un cuchillo), con patatas y aceite; rebozados; en tortilla. Las flores, crudas, para adornar ensaladas y postres, o en cubitos de hielo.',
+uses:'Verdura de invierno y primavera; flor decorativa.',
+cult:'Siembra directa en primavera u otoño; se resiembra sola. En Aragón se cultivan variedades de pocos pelos.',
+cul:'La borraja con patatas es un plato clásico de Aragón y Navarra. Plinio decía que el vino con borraja alegraba el ánimo.',
+prec:'Contiene ALCALOIDES PIRROLIZIDÍNICOS, que en uso frecuente dañan el hígado: cómela solo DE VEZ EN CUANDO, cocinada, y no la tomes en infusión ni en zumo como remedio. NO en embarazo, lactancia, niños pequeños ni con enfermedad del hígado. El aceite de semilla de borraja de farmacia es otra cosa (debe venir garantizado sin estos alcaloides).',
+prob:[],ci:{emb:'x',lact:'x',nin:'x',hig:'x'},
+tr:{porte:['hierba'],flor:['lila'],umb:['no'],hoja:['entera'],olor:['si'],cuad:['no'],def:['pica'],hab:['ruderal','cultivada']}},
+{id:'fonoll-mari',ca:'Fonoll marí',es:'Hinojo marino',sci:'Crithmum maritimum',fam:'Umbelíferas (Apiáceas)',col:'#e8e8a0',risk:1,tags:['dig','coc'],parts:'Hojas y brotes tiernos',harv:[4,5,6,7],flor:[7,8,9,10],
+hab:'Rocas y acantilados de la costa, en la zona que salpica el mar: Costa Brava, Cap de Creus, Garraf, Tarragona, Baleares. Solo vive junto al mar.',
+keys:['Mata de 20–50 cm que crece en GRIETAS de rocas junto al mar','Hojas divididas en segmentos CARNOSOS, gruesos y cilíndricos o algo planos, verde azulados','Huele fuerte al estrujarla, entre hinojo, limón y algo a petróleo','Flores en SOMBRILLAS de florecillas amarillo verdosas en verano–otoño; frutos ovalados y esponjosos'],
+conf:'Es una UMBELÍFERA, familia de plantas mortales (cicuta, nabo del diablo): recógela SOLO en rocas salpicadas por el mar y si tiene las hojas CARNOSAS y el olor característico. Lejos del mar, cualquier umbelífera de hojas divididas, no. El hinojo común tiene hojas finas como pelos, no carnosas.',
+rec:'Brotes y hojas tiernas en primavera y principios de verano, antes de la flor, cortando con tijera sin arrancar la mata. Lejos de puertos, desagües y playas urbanas. En parques naturales (Cap de Creus, Montgrí) mira si está regulado.',
+prep:'Encurtido en vinagre (como las alcaparras), en ensaladas con tomate, con pescado o en tortilla. Escaldado 1 minuto pierde algo de fuerza.',
+uses:'Condimento y encurtido aromático; da sabor a mar.',
+cult:'Se puede cultivar en maceta con arena y grava, muy drenado y a pleno sol; riego escaso.',
+cul:'Los marineros lo llevaban en vinagre contra el escorbuto por su vitamina C. En Menorca y Mallorca el «fonoll marí» en vinagre es un clásico.',
+prec:'Asegúrate de que es fonoll marí (hojas carnosas, roca junto al mar). Recoge poca cantidad de cada mata: crece despacio.',
+prob:['digestion'],ci:{emb:'p',lact:'p'},
+tr:{porte:['hierba'],flor:['amarilla','verde'],umb:['si'],hoja:['dividida'],olor:['si'],cuad:['no'],def:['no'],hab:['seco']}},
+{id:'lletso',ca:'Lletsó',es:'Cerraja',sci:'Sonchus oleraceus (y S. asper, S. tenerrimus)',fam:'Compuestas',col:'#f2d21a',risk:1,tags:['coc'],parts:'Hojas tiernas y brotes',harv:[1,2,3,4,10,11,12],flor:[1,2,3,4,5,6,7,8,9,10,11,12],
+hab:'Huertos, campos, márgenes, solares y grietas de muros de toda Cataluña, casi todo el año.',
+keys:['Hierba de 20–100 cm, de tallo HUECO y blando que suelta LÁTEX BLANCO al romperlo','Hojas lisas, algo recortadas, de borde con dientecillos BLANDOS (no pinchan), que ABRAZAN el tallo con dos orejitas puntiagudas','Varias cabezuelas AMARILLAS como de diente de león pequeño, en la punta de cada tallo','Frutos con vilano blanco de pelos (como «abuelitos»)'],
+conf:'PELIGRO: las lechetreznas (Euphorbia) también sueltan látex blanco, pero no tienen cabezuelas amarillas de diente de león y su látex es muy irritante: el látex solo no sirve para identificar. La lechuga silvestre (Lactuca serriola, L. virosa) tiene una FILA DE PINCHOS debajo del nervio central de la hoja; la virosa es tóxica. La cerraja áspera (Sonchus asper), de hojas con pinchos en el borde, se come cocinada.',
+rec:'Hojas tiernas de plantas jóvenes, antes de la flor, de huertos sin herbicidas y lejos de caminos con perros.',
+prep:'Las tiernas, crudas en ensalada (algo amargas); las mayores, hervidas, salteadas con ajo o en tortilla y en potajes.',
+uses:'Verdura silvestre de todo el año.',
+cult:'Nace sola en el huerto: deja algunas.',
+cul:'En la posguerra fue una de las verduras silvestres más comidas. Su nombre catalán viene de la leche (llet) que suelta.',
+prec:'Asegúrate de que es cerraja: cabezuelas amarillas, hojas que abrazan el tallo y sin fila de pinchos bajo el nervio. Puede acumular nitratos en suelos muy abonados.',
+prob:[],ci:{comp:'p'},
+tr:{porte:['hierba','roseta'],flor:['amarilla'],umb:['no'],hoja:['lobulada','dividida'],olor:['no'],cuad:['no'],def:['no'],hab:['ruderal','cultivada']}}
+);
+window.REM['borratja']={
+resumen:'Verdura de temporada para comer de vez en cuando, siempre cocinada; flores para adornar. No como remedio.',
+dosis:{adulto:'Como verdura: una ración normal (unos 150 g) de vez en cuando (no más de 1–2 veces por semana). No en infusiones ni zumos como remedio.',max:'Uso ocasional.',ninos:'No a niños pequeños.',duracion:'No la tomes de forma continuada.',inter:'NO en embarazo, lactancia ni con enfermedad del hígado (alcaloides pirrolizidínicos).'},
+recetas:[
+{t:'Borraja con patatas',para:'Cocina',ing:['500 g de tallos y hojas tiernas de borraja','2 patatas','Aceite de oliva','Sal'],pasos:['Con guantes, pela los tallos con un cuchillo para quitar los pelos y trocéalos.','Hiérvelos con las patatas troceadas 20 minutos.','Escurre (tira el agua) y aliña con aceite y sal.'],consejo:'Plato de vez en cuando, no a diario.',conserva:'En nevera, 1–2 días.'},
+{t:'Flores de borraja en la ensalada',para:'Cocina',ing:['Un puñado de flores azules recién abiertas'],pasos:['Quita el cáliz peludo tirando de la flor.','Añádelas a la ensalada justo antes de servir.'],consejo:'Solo como adorno, en poca cantidad.',conserva:'Recién cogidas.'},
+{t:'Buñuelos de borraja',para:'Cocina',ing:['Hojas tiernas de borraja','Harina, agua y una pizca de sal','Aceite para freír'],pasos:['Escalda las hojas 1 minuto y sécalas.','Pásalas por una masa de harina y agua.','Fríelas en aceite caliente y escúrrelas.'],consejo:'Algunas recetas las endulzan con miel.',conserva:'Recién hechos.'}
+],
+sobre:{hay:'Sí, en uso frecuente: los alcaloides pirrolizidínicos dañan el hígado poco a poco. El peligro inmediato es confundirla con la DEDALERA.',sintomas:'Dedalera: náuseas, vómitos, visión amarilla o borrosa, pulso lento o irregular. Uso prolongado de borraja: daño del hígado sin síntomas al principio.',consecuencias:'Dedalera: arritmias graves, puede ser mortal. Borraja en exceso: enfermedad del hígado.',hacer:['Si sospechas que era dedalera o hay vómitos y pulso raro: 112.','Ante cualquier duda: 91 562 04 20.','No provoques el vómito sin consejo.'],frenar:'Dejar de tomarla; con dedalera, tratamiento en el hospital.'},
+fuente:'La EMA desaconseja productos con alcaloides pirrolizidínicos por boca y fija límites muy bajos; la borraja los contiene en hojas y flores. Uso alimentario tradicional ocasional, siempre cocinada.'};
+window.REM['fonoll-mari']={
+resumen:'Condimento y encurtido aromático; tradicionalmente, aperitivo y para la digestión.',
+dosis:{adulto:'Como condimento: unas cucharadas de encurtido o un puñado de brotes en la comida.',max:'Cantidades de cocina.',ninos:'En cantidades de cocina, sin problema.',duracion:'Sin límite como alimento.',inter:'Embarazo y lactancia: solo como condimento.'},
+recetas:[
+{t:'Fonoll marí en vinagre',para:'Cocina',ing:['200 g de brotes tiernos','400 ml de vinagre de vino','200 ml de agua','1 cucharada de sal','Ajo y pimienta en grano (opcional)'],pasos:['Lava los brotes y escáldalos 1 minuto; escúrrelos.','Hierve el vinagre con el agua y la sal.','Pon los brotes en tarros escaldados y cúbrelos con el vinagre caliente.','Cierra y espera 2 semanas antes de comerlo.'],consejo:'Siempre cubierto de vinagre.',conserva:'Cerrado, 1 año; abierto, en nevera.'},
+{t:'Ensalada de tomate con fonoll marí',para:'Cocina',ing:['2 tomates','Un puñado de fonoll marí en vinagre','Aceite y sal'],pasos:['Corta los tomates.','Añade el fonoll marí escurrido.','Aliña con aceite y sal.'],consejo:'Va muy bien con pescado a la plancha.',conserva:'Recién hecha.'},
+{t:'Tortilla de fonoll marí',para:'Cocina',ing:['Un puñado de brotes tiernos','3 huevos','Aceite y sal'],pasos:['Pica los brotes y saltéalos 2 minutos.','Bate los huevos, mezcla y cuaja la tortilla.'],consejo:'Usa poco: tiene mucho sabor.',conserva:'Recién hecha.'}
+],
+sobre:{hay:'No es tóxico. El peligro es coger otra umbelífera mortal (cicuta, nabo del diablo) creyendo que es fonoll marí.',sintomas:'Umbelíferas tóxicas: vómitos, temblores, convulsiones, dificultad para respirar.',consecuencias:'Pueden ser mortales.',hacer:['Si sospechas que era otra umbelífera: 112 enseguida.','Ante cualquier duda: 91 562 04 20.','Guarda un trozo de la planta para identificarla.'],frenar:'Tratamiento en el hospital.'},
+fuente:'Uso alimentario tradicional del litoral mediterráneo; no hay monografía de la EMA. Planta rica en vitamina C y aceites esenciales.'};
+window.REM['lletso']={
+resumen:'Verdura silvestre de hoja, cruda o cocinada.',
+dosis:{adulto:'Como verdura: una ración normal.',max:'Cantidades de cocina.',ninos:'En cantidades de cocina, bien identificada.',duracion:'Sin límite como alimento.',inter:'Alergia a las compuestas: con precaución.'},
+recetas:[
+{t:'Ensalada de lletsons',para:'Cocina',ing:['Un buen puñado de hojas tiernas','Aceite, vinagre y sal','Huevo duro o aceitunas (opcional)'],pasos:['Lava bien las hojas.','Córtalas en tiras.','Aliña y sirve enseguida.'],consejo:'Si amargan, mézclalas con lechuga.',conserva:'Recién hecha.'},
+{t:'Lletsons salteados con ajo',para:'Cocina',ing:['400 g de hojas','2 dientes de ajo','Aceite','Sal'],pasos:['Hierve las hojas 5 minutos y escúrrelas.','Dora el ajo en aceite.','Saltea las hojas 3 minutos y sala.'],consejo:'Hervirlas y tirar el agua quita amargor.',conserva:'En nevera, 1 día.'},
+{t:'Tortilla de verduras silvestres',para:'Cocina',ing:['Un puñado de lletsons','Un puñado de otras verduras silvestres bien identificadas','3 huevos'],pasos:['Escalda las verduras y pícalas.','Mézclalas con los huevos batidos.','Cuaja la tortilla.'],consejo:'Usa solo plantas que conozcas bien.',conserva:'Recién hecha.'}
+],
+sobre:{hay:'No es tóxica. El peligro es confundirla con lechetreznas (látex irritante) o con la lechuga venenosa (Lactuca virosa).',sintomas:'Lechetreznas: ardor en la boca, vómitos, diarrea. Lechuga venenosa: somnolencia, mareo, náuseas.',consecuencias:'Normalmente leves o moderadas.',hacer:['Ante una ingestión dudosa: 91 562 04 20.','Si hay mucha afectación o un niño está adormilado: 112.','Enjuaga la boca si arde.'],frenar:'Tratamiento de los síntomas.'},
+fuente:'Uso alimentario tradicional en todo el Mediterráneo; no hay monografía de la EMA.'};
+window.PACKS.push({n:72,fecha:'2026-12-18 12:20',titulo:'Silvestres 1: borraja, hinojo marino y cerraja',ids:['borratja','fonoll-mari','lletso'],nota:'Verduras silvestres: la borraja (de vez en cuando y cocinada; ojo con la dedalera), el hinojo marino de las rocas y la cerraja, con látex pero sin pinchos.'});
