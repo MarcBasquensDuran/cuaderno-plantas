@@ -83,6 +83,7 @@ main.wrap{padding-bottom:90px}
       <a href="#problemas" data-v="problemas">Por problema</a>
       <a href="#identificar" data-v="identificar">¿Qué planta es?</a>
       <a href="#peligrosas" data-v="peligrosas">Peligrosas</a>
+      <a href="#glosario" data-v="glosario">Glosario</a>
       <a href="#aprender" data-v="aprender">Aprender</a>
       <a href="#remedios" data-v="remedios">Remedios</a>
       <a href="#despensa" data-v="despensa">Despensa</a>
@@ -185,6 +186,13 @@ main{padding:22px 0 60px}
 .qq{border-top:1px solid var(--line);padding:12px 0}
 .qq h3{font-size:19px;margin-bottom:8px}
 .fuentes{margin-top:18px;border-top:1px solid var(--line);padding-top:10px}.fuentes summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}.fuentes ul{padding-left:20px}.fuentes li{margin:6px 0;overflow-wrap:anywhere}.fuentes .src{font-size:14px;color:var(--mute)}
+.gl{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;text-decoration:underline dotted var(--h);text-underline-offset:3px;text-decoration-thickness:2px}
+#gldlg{max-width:min(520px,94vw);border:1px solid var(--line);border-radius:16px;background:var(--bg);color:var(--ink);padding:16px}
+#gldlg::backdrop{background:#0008}
+#gldlg svg,.gterm svg{width:100%;max-width:300px;height:auto;display:block;margin:0 auto;background:#fbf8ef;border-radius:12px}
+.ggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.gterm{border:1px solid var(--line);border-radius:14px;padding:12px;background:var(--bg)}
+.gterm h3{margin:8px 0 4px}
 .pill.pdang{border-color:var(--dang);color:var(--dang);font-weight:600}
 .pel-h{border-left:6px solid var(--dang);padding-left:12px;margin:8px 0 14px}
 .pel-h h2{margin:0}.pel-h .sci{font-style:italic;color:var(--mute);margin:2px 0}
@@ -447,16 +455,41 @@ main{padding:22px 0 60px}
       <p style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" type="button" id="drvsync">Conectar y sincronizar</button><button class="btn alt" type="button" id="drvoff">Desconectar</button></p>
       <label for="drvcid" style="display:block;font-size:14px;color:var(--mute);margin-top:10px">ID de cliente de Google (se pide una vez)</label>
       <p style="display:flex;gap:8px;flex-wrap:wrap"><input id="drvcid" type="text" autocomplete="off" spellcheck="false" placeholder="123456789-abc….apps.googleusercontent.com" style="flex:1 1 260px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--bg);color:var(--ink);font-size:14px"><button class="btn alt" type="button" id="drvsave">Guardar ID</button></p>
-      <details><summary>Dónde encuentro el ID de cliente</summary>
+      <details class="guide"><summary>Cómo conseguir el ID de cliente (paso a paso)</summary>
+      <p class="note">Hazlo una sola vez, mejor desde un ordenador. Tardarás unos 10 minutos. Los nombres de los menús pueden variar un poco; si sale en inglés, va entre paréntesis.</p>
+      <h4>A. Si ya tienes un proyecto de Google Cloud (por ejemplo, el de la app de inventario)</h4>
       <ol>
         <li>Abre <b>console.cloud.google.com</b> con la cuenta de Google donde quieres guardar las fotos.</li>
-        <li>Arriba, en el selector de proyectos, elige el proyecto que ya usas para la app de inventario.</li>
-        <li>Menú ☰ → <b>APIs y servicios</b> → <b>Credenciales</b>.</li>
-        <li>En «ID de clientes de OAuth 2.0», toca el que usas (tipo «Aplicación web»).</li>
-        <li>En <b>Orígenes de JavaScript autorizados</b> debe estar <b>https://marcbasquensduran.github.io</b>. Si no está, pulsa «Añadir URI», escríbelo y pulsa <b>Guardar</b>.</li>
-        <li>Copia el <b>ID de cliente</b> (acaba en .apps.googleusercontent.com), pégalo arriba y pulsa «Guardar ID».</li>
-        <li>Comprueba que la <b>Google Drive API</b> está activada: Menú ☰ → APIs y servicios → APIs y servicios habilitados.</li>
-      </ol></details>
+        <li>Arriba, en el selector de proyectos, elige ese proyecto.</li>
+        <li>Menú ☰ → <b>Google Auth Platform</b> → <b>Clientes</b> (Clients). Toca el cliente de tipo «Aplicación web» que ya usas.</li>
+        <li>En <b>Orígenes de JavaScript autorizados</b> debe estar <b>https://marcbasquensduran.github.io</b> (sin barra al final). Si no está: «Añadir URI», escríbelo y <b>Guardar</b>.</li>
+        <li>Comprueba que la <b>Google Drive API</b> está activada: Menú ☰ → <b>APIs y servicios</b> → <b>Biblioteca</b> → busca «Google Drive API» → si pone «Habilitar», púlsalo.</li>
+        <li>Copia el <b>ID de cliente</b> (acaba en <b>.apps.googleusercontent.com</b>) y sigue en el paso 12.</li>
+      </ol>
+      <h4>B. Si empiezas de cero</h4>
+      <ol>
+        <li>Abre <b>console.cloud.google.com</b> con la cuenta de Google donde quieres guardar las fotos. Si te lo pide, acepta las condiciones.</li>
+        <li>Arriba, toca el <b>selector de proyectos</b> → <b>Proyecto nuevo</b> (New project). Nombre: <b>Cuaderno plantas</b>. Pulsa <b>Crear</b> y espera unos segundos. Asegúrate de que arriba queda seleccionado «Cuaderno plantas».</li>
+        <li>Menú ☰ → <b>APIs y servicios</b> → <b>Biblioteca</b> (Library). Busca <b>Google Drive API</b>, ábrela y pulsa <b>Habilitar</b> (Enable).</li>
+        <li>Menú ☰ → <b>Google Auth Platform</b>. Si dice que aún no está configurado, pulsa <b>Comenzar</b> (Get started).</li>
+        <li><b>Información de la app</b>: nombre <b>Cuaderno de plantas</b> (no uses la palabra «Google»); correo de asistencia: el tuyo. <b>Siguiente</b>.</li>
+        <li><b>Público</b> (Audience): elige <b>Externo</b> (External). <b>Siguiente</b>.</li>
+        <li><b>Información de contacto</b>: tu correo. <b>Siguiente</b>, acepta la política de datos de usuario y pulsa <b>Crear</b>.</li>
+        <li>En el menú de la izquierda, <b>Público</b> (Audience) → <b>Usuarios de prueba</b> (Test users) → <b>Añadir usuarios</b>: escribe tu Gmail → <b>Guardar</b>. Deja la app en modo de prueba: no hace falta publicarla.</li>
+        <li>En el menú de la izquierda, <b>Clientes</b> (Clients) → <b>Crear cliente</b> (Create client).</li>
+        <li>Tipo de aplicación: <b>Aplicación web</b> (Web application). Nombre: <b>Cuaderno web</b>. En <b>Orígenes de JavaScript autorizados</b> pulsa «Añadir URI» y escribe exactamente <b>https://marcbasquensduran.github.io</b> (sin barra ni nada detrás). Deja vacías las URI de redirección. Pulsa <b>Crear</b>.</li>
+        <li>Copia el <b>ID de cliente</b> (acaba en <b>.apps.googleusercontent.com</b>). El «secreto de cliente» no hace falta: no lo pegues en ningún sitio.</li>
+      </ol>
+      <h4>En la app</h4>
+      <ol start="12">
+        <li>Abre la app desde <b>marcbasquensduran.github.io/cuaderno-plantas</b> (la copia de Claude no puede conectarse a Drive).</li>
+        <li>Pega el ID en el campo de arriba y pulsa <b>Guardar ID</b>.</li>
+        <li>Pulsa <b>Conectar y sincronizar</b> y elige tu cuenta.</li>
+        <li>Si sale «Google no ha verificado esta app», es normal: es tu propia app. Pulsa <b>Continuar</b> y permite el acceso a los archivos que crea la app.</li>
+        <li>Si un día vuelve a pedir permiso, acéptalo otra vez: en modo de prueba Google lo pide de vez en cuando.</li>
+      </ol>
+      <p class="note">Si sale el error «origin_mismatch», revisa el paso 4 (o el 10): el origen tiene que ser exactamente https://marcbasquensduran.github.io.</p>
+      </details>
       <h3 style="margin-top:18px">Copia en un archivo</h3>
       <p class="note">Descarga todas tus fotos en un ZIP (por ejemplo, para guardarlo en el ordenador) o recupéralas desde uno.</p>
       <p style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button class="btn alt" type="button" id="phzip">Descargar mis fotos (.zip)</button><span class="btn alt filebtn">Recuperar desde un .zip<input type="file" accept=".zip,application/zip" id="phzipin" aria-label="Recuperar fotos desde un ZIP"></span></p>
@@ -605,6 +638,8 @@ main{padding:22px 0 60px}
 <section class="view" id="v-emergencia" aria-live="polite"></section>
 <section class="view" id="v-peligrosas"></section>
 <section class="view" id="v-peligro"></section>
+<section class="view" id="v-glosario"></section>
+<dialog id="gldlg" aria-labelledby="gldt"><div id="glbody"></div><p><button class="btn" type="button" id="glclose">Cerrar</button></p></dialog>
 </main>
 
 <div class="lb" id="lb" hidden><img id="lbimg" alt="Foto ampliada"><button type="button" id="lbx" aria-label="Cerrar">✕</button></div>
@@ -1089,6 +1124,18 @@ function fuentesHTML(p){const F=window.FUENTES||{},G=window.FUENTES_GEN||{};cons
   return '<details class="fuentes"><summary>Fuentes</summary>'+(REM[p.id]&&REM[p.id].fuente?'<p><b>Dosis y avisos de los remedios:</b> '+esc(REM[p.id].fuente)+'</p>':'')+
   (own.length?'<p><b>Sobre esta planta</b></p><ul>'+own.map(li).join('')+'</ul>':'')+'<p><b>Fuentes generales</b></p><ul>'+gen.map(li).join('')+'</ul>'+
   '<p class="src">Las fichas se han contrastado con estas fuentes y con revisiones expertas. Son información general: esta app no sustituye al médico, al farmacéutico ni al Servicio de Información Toxicológica.</p></details>'}
+
+/* --- glosario con dibujos (glosario.js se carga al usarlo) --- */
+const GLT=[['umbela',/\bumbel(?:a|as|ita|itas)\b/i],['espiga',/\bespigas?\b/i],['panícula',/\bpanículas?\b/i],['cabezuela',/\bcabezuelas?\b|\bcapítulos?\b/i],['roseta',/\brosetas?\b/i],['folíolo',/\bfolíolos?\b/i],['hoja compuesta',/\bhojas? compuestas?\b/i],['lobulada',/\blobulad[ao]s?\b|\blóbulos?\b/i],['borde',/\baserrad[ao]s?\b|\bfestonead[ao]s?\b/i],['opuestas',/\bopuest[ao]s\b|\balternas\b/i],['haz',/\benvés\b/i],['tallo cuadrado',/\btallos? cuadrados?\b/i],['nudo',/\bnudos\b/i],['lígula',/\blígulas?\b|\baurículas?\b|\borejitas\b/i],['zarcillo',/\bzarcillos?\b/i],['bráctea',/\bbrácteas?\b/i],['cáliz',/\bcáliz\b|\bsépalos?\b/i],['silicua',/\bsilicuas?\b/i],['legumbre',/\blegumbres?\b|\bvainas?\b/i],['aquenio',/\baquenios?\b/i],['baya',/\bbayas?\b/i],['glomérulo',/\bglomérulos?\b/i],['bulbo',/\bbulbos?\b/i],['tubérculo',/\btubérculos?\b/i],['rizoma',/\brizomas?\b/i],['estolón',/\bestolón\b|\bestolones\b/i],['raíz pivotante',/\bpivotante\b/i],['turión',/\bturión\b|\bturiones\b/i],['látex',/\blátex\b/i]];
+let glP=null;
+function loadGlos(){if(window.GLOS)return Promise.resolve();if(!glP)glP=new Promise((ok,ko)=>{const sc=document.createElement('script');sc.src='glosario.js';sc.onload=ok;sc.onerror=()=>{glP=null;ko()};document.head.appendChild(sc)});return glP}
+function glMark(root){if(!root)return;const used=new Set();const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest('a,button,h3,summary,svg,.gl,.lam,figure,script,style')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
+  const nodes=[];while(w.nextNode())nodes.push(w.currentNode);
+  for(const n of nodes){let t=n.nodeValue;for(const [k,r] of GLT){if(used.has(k))continue;const m=t.match(r);if(!m)continue;used.add(k);
+      const i=m.index,frag=document.createDocumentFragment();frag.append(t.slice(0,i));const b=document.createElement('button');b.type='button';b.className='gl';b.dataset.g=k;b.textContent=m[0];frag.append(b);const rest=document.createTextNode(t.slice(i+m[0].length));frag.append(rest);n.replaceWith(frag);break}}}
+function glShow(k){loadGlos().then(()=>{const g=(window.GLOS||[]).find(x=>x.k===k);if(!g)return;$('glbody').innerHTML='<h2 id="gldt">'+esc(g.t)+'</h2>'+g.svg+'<p>'+esc(g.d)+'</p><p><a class="sos-link" href="#glosario">Ver todo el glosario</a></p>';const d=$('gldlg');if(d.showModal)d.showModal();else d.setAttribute('open','')}).catch(()=>{})}
+function renderGlos(){$('v-glosario').innerHTML='<h2>Glosario</h2><p>Las palabras de botánica que salen en las fichas, con un dibujo. En las fichas, las palabras subrayadas con puntos se pueden tocar.</p><div id="glgrid"><p>Cargando…</p></div>';
+  loadGlos().then(()=>{$('glgrid').innerHTML='<div class="ggrid">'+window.GLOS.map(g=>'<div class="gterm" id="g-'+esc(g.k.replace(/\s/g,'-'))+'">'+g.svg+'<h3>'+esc(g.t)+'</h3><p>'+esc(g.d)+'</p></div>').join('')+'</div>'}).catch(()=>{$('glgrid').innerHTML='<p>No se ha podido cargar el glosario. Comprueba la conexión.</p>'})}
 window.confDump=()=>{if(!CONF)buildConf();const o={};for(const k in CONF)o[k]={d:[...CONF[k].d],f:[...CONF[k].f]};return o};
 function confHTML(p){if(!CONF)buildConf();const c=CONF[p.id];if(!c)return '';
   const d=[...c.d].map(k=>PELK[k]).sort((a,b)=>b.nivel-a.nivel).map(x=>'<a class="pill pdang" href="#peligro-'+x.k+'">⚠ '+esc(x.es)+'</a>').join('');
@@ -1104,6 +1151,7 @@ function renderPels(){if(!CONF)buildConf();
   $('v-peligrosas').innerHTML='<h2>Plantas peligrosas que se confunden</h2><p>Plantas tóxicas sin ficha propia que se parecen a alguna de las de la app. Aprende a reconocerlas antes de recoger nada.</p><p><a class="sos-link" href="#emergencia">⚠ Qué hacer en una emergencia</a></p>'+
   [3,2,1].map(n=>{const l=PELI.filter(d=>d.nivel===n);return l.length?'<h3>'+NIV[n]+'</h3><div class="pgrid">'+l.map(d=>{const fs=[...((CONF['#'+d.k]||{}).f||[])].filter(id=>P[id]);return '<a class="pcard" href="#peligro-'+d.k+'"><b>'+esc(d.es)+'</b><i>'+esc(d.sci)+'</i>'+(fs.length?'<span>Se confunde con: '+fs.slice(0,4).map(id=>esc(P[id].es)).join(', ')+(fs.length>4?'…':'')+'</span>':'')+'</a>'}).join('')+'</div>':''}).join('');}
 const L=a=>Array.isArray(a)?a:[];
+const _renderFicha=renderFicha;renderFicha=function(p){_renderFicha(p);try{glMark(document.querySelector('#v-ficha .pane'))}catch(e){}};
 /* --- láminas ilustradas (ilus/<id>.js, se cargan al abrirlas) --- */
 const LAMP=[['hoja','Hoja'],['flor','Flor'],['tallo','Tallo'],['raiz','Raíz'],['fruto','Fruto'],['evitar','Qué evitar']];
 const hasLam=id=>Array.isArray(window.LAM_IDS)&&window.LAM_IDS.includes(id);
@@ -1317,6 +1365,7 @@ async function buildOffline(){
   if(html.includes(ltag)){let lj='';try{const r0=await fetch('ilus/index.js',{cache:'no-store'});if(r0.ok){lj+=await r0.text();const ids=[];(new Function('window',lj))({set LAM_IDS(v){ids.push(...v)}});
       for(const id of ids){const r1=await fetch('ilus/'+encodeURIComponent(id)+'.js',{cache:'no-store'});if(r1.ok)lj+='\n'+(await r1.text())}}}catch(e){}
     html=html.split(ltag).join('<script>'+lj.replace(/<\/script/gi,'<\\/script')+'</'+'script>')}
+  try{const rg=await fetch('glosario.js',{cache:'no-store'});if(rg.ok){const gj=(await rg.text()).replace(/<\/script/gi,'<\\/script');const bi=html.lastIndexOf('</body>');if(bi>0)html=html.slice(0,bi)+'<script>'+gj+'</'+'script>'+html.slice(bi)}}catch(e){}
   for(const fn of ['confus.js','fuentes.js']){const ctag='<script src="'+fn+'"></'+'script>';
   if(html.includes(ctag)){let cj='';try{const r2=await fetch(fn,{cache:'no-store'});if(r2.ok)cj=await r2.text()}catch(e){}html=html.split(ctag).join('<script>'+cj.replace(/<\/script/gi,'<\\/script')+'</'+'script>')}}
   html=html.replace('<title>Cuaderno de plantas medicinales</title>','<title>Cuaderno de plantas medicinales (sin conexión)</title>');
@@ -1332,10 +1381,10 @@ function route(keep){
   const isP=h.startsWith('p-')&&P[h.slice(2)];
   const isS=h==='emergencia'||h.startsWith('emergencia-');
   const isG=h.startsWith('peligro-');
-  const v=isP?'ficha':isS?'emergencia':isG?'peligro':h==='peligrosas'?'peligrosas':(['plantas','problemas','identificar','aprender','remedios','despensa','calendario','herbario','guia'].includes(h)?h:'plantas');
+  const v=isP?'ficha':isS?'emergencia':isG?'peligro':h==='peligrosas'?'peligrosas':h==='glosario'?'glosario':(['plantas','problemas','identificar','aprender','remedios','despensa','calendario','herbario','guia'].includes(h)?h:'plantas');
   document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
   document.body.classList.toggle('sos-on',isS);if(isS){renderSOS(h.slice(11));if(!keep)window.scrollTo(0,0)}
-  if(isG){renderPel(h.slice(8));if(!keep)window.scrollTo(0,0)}if(v==='peligrosas')renderPels();
+  if(isG){renderPel(h.slice(8));if(!keep)window.scrollTo(0,0)}if(v==='peligrosas')renderPels();if(v==='glosario')renderGlos();
   document.querySelectorAll('#nav a').forEach(a=>{if(isG&&a.dataset.v==='peligrosas')a.classList.add('cur')});
   document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('cur',a.dataset.v===v||(isP&&a.dataset.v==='plantas')));
   if(isP){const id=h.slice(2);if(id!==curFicha){tab=nextTab||'id';nextTab='';curFicha=id;if(!keep)window.scrollTo(0,0)}if(!(keep&&document.activeElement&&document.activeElement.closest&&document.activeElement.closest('#rf')))renderFicha(P[id])}else curFicha='';
@@ -1402,7 +1451,7 @@ $('qs').addEventListener('click',e=>{const b=e.target.closest('[data-kq]');if(!b
 $('kgo').addEventListener('click',()=>$('kalert').scrollIntoView({behavior:'smooth',block:'start'}));
 $('kreset').addEventListener('click',()=>{ans={};renderKey()});
 $('perfil').addEventListener('change',e=>{const k=e.target.dataset.ci;if(!k)return;if(e.target.checked)perfil[k]=true;else delete perfil[k];savePerfil()});
-document.addEventListener('click',e=>{if(e.target.closest('[data-gorem]'))nextTab='rem';const t=e.target.closest('a[data-tab]');if(t)nextTab=t.dataset.tab});
+document.addEventListener('click',e=>{const gb=e.target.closest('.gl');if(gb){e.preventDefault();glShow(gb.dataset.g);return}if(e.target.closest('#gldlg a')){const d=$('gldlg');d.close?d.close():d.removeAttribute('open')}if(e.target.id==='glclose'){$('gldlg').close?$('gldlg').close():$('gldlg').removeAttribute('open');return}if(e.target.closest('[data-gorem]'))nextTab='rem';const t=e.target.closest('a[data-tab]');if(t)nextTab=t.dataset.tab});
 $('d-tipo').addEventListener('change',()=>{$('d-cad').value=addD($('d-fecha').value||today(),DT[$('d-tipo').value]||DT.otro)});
 $('d-fecha').addEventListener('change',()=>{$('d-cad').value=addD($('d-fecha').value||today(),DT[$('d-tipo').value]||DT.otro)});
 $('df').addEventListener('submit',async e=>{e.preventDefault();const it={plant:$('d-plant').value,tipo:$('d-tipo').value,fecha:$('d-fecha').value||today(),cad:$('d-cad').value||addD($('d-fecha').value||today(),DT[$('d-tipo').value]||DT.otro),cant:$('d-cant').value.trim(),nota:$('d-nota').value.trim()};if(dEdit)it._d=dEdit;const ok=await saveD(it);if(ok){$('dmsg').textContent=dEdit?'Cambios guardados.':'Añadido a la despensa.';if(dSel&&it._d)dSel.add(it._d);resetDF();renderDesp()}});
