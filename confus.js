@@ -62,7 +62,7 @@ window.PELIGRO = [
  efecto:'Intoxicación anticolinérgica grave: delirio, pupilas dilatadas, taquicardia.',
  rasgos:['Hojas grandes y ovaladas, enteras','Flores acampanadas pardo violáceas','Bayas NEGRAS brillantes, del tamaño de una cereza, sobre un cáliz verde en ESTRELLA'],
  hab:'Bosques y claros de montaña.'},
-{k:'estramonio',es:'Estramonio',ca:'Estramoni',sci:'Datura stramonium',fam:'Solanáceas',nivel:3,rx:'estramonio|Datura',
+{k:'estramonio',ficha:'estramoni',es:'Estramonio',ca:'Estramoni',sci:'Datura stramonium',fam:'Solanáceas',nivel:3,rx:'estramonio|Datura',
  partes:'Toda la planta; semillas, lo peor.',
  efecto:'Intoxicación anticolinérgica grave: delirio, alucinaciones, fiebre.',
  rasgos:['Hojas grandes y dentadas, de olor desagradable','Flores grandes en trompeta, blancas o violáceas','Fruto: cápsula con PINCHOS llena de semillas negras'],
