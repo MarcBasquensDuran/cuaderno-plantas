@@ -1111,6 +1111,7 @@ function maderaHTML(p){const m=p.madera;if(!m)return '';
   const rows=[['Dureza',m.dureza],['Densidad (seca)',m.densidad],['Color y veta',m.veta],['Talla (gubia y formón)',m.talla],['Secado',m.secado],['Defectos',m.defectos],['Leña',m.lena],['Carbón',m.carbon],['Polvo y serrín',m.polvo],['Usos',m.usos]].filter(x=>x[1]);
   return sec('La madera','<dl class="dl">'+rows.map(([k,v])=>'<dt>'+k+'</dt><dd>'+esc(v)+'</dd>').join('')+'</dl>')+
   (m.evitar?'<h3>Atención</h3><p class="hwarn">'+esc(m.evitar)+'</p>':'')+
+  '<p class="hwarn">Todo serrín es dañino si se respira a menudo. El de las maderas duras de árboles de hoja ancha (haya, roble, almez, falsa acacia y la mayoría de frondosas) está clasificado como cancerígeno para la nariz y los senos nasales. Trabaja con aspiración y mascarilla FFP2 o, mejor, FFP3, y limpia con aspirador, no con escoba.</p>'+
   '<p class="sos-src">Datos orientativos: la madera cambia mucho según el árbol, el sitio y el secado. Cuando no hay un dato fiable, se dice.</p>';}
 function peligroHTML(p){const g=p.peligro;if(!g)return '';
   return sec('Qué partes son tóxicas','<p>'+esc(g.partes)+'</p>')+sec('Qué la hace tóxica','<p>'+esc(g.sustancia)+'</p>')+
