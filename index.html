@@ -83,6 +83,7 @@ main.wrap{padding-bottom:90px}
       <a href="#problemas" data-v="problemas">Por problema</a>
       <a href="#identificar" data-v="identificar">¿Qué planta es?</a>
       <a href="#peligrosas" data-v="peligrosas">Peligrosas</a>
+      <a href="#huerto" data-v="huerto">Mi huerto</a>
       <a href="#glosario" data-v="glosario">Glosario</a>
       <a href="#aprender" data-v="aprender">Aprender</a>
       <a href="#remedios" data-v="remedios">Remedios</a>
@@ -193,6 +194,21 @@ main{padding:22px 0 60px}
 .ggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
 .gterm{border:1px solid var(--line);border-radius:14px;padding:12px;background:var(--bg)}
 .gterm h3{margin:8px 0 4px}
+.hz-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.hz-card{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--bg)}
+.hz-card h3{margin:0 0 4px}.hz-card .sub{color:var(--mute);font-size:14px;margin:0 0 8px}
+.hz-crop{display:flex;justify-content:space-between;gap:8px;align-items:center;border-top:1px dashed var(--line);padding:8px 0}
+.hz-crop small{display:block;color:var(--mute)}
+.hz-warn{border-left:4px solid var(--warn);background:var(--sage);padding:8px 10px;border-radius:8px;margin:6px 0;font-size:15px}
+.hz-ok{border-left:4px solid var(--h);background:var(--sage);padding:8px 10px;border-radius:8px;margin:6px 0;font-size:15px}
+.hz-task{display:flex;justify-content:space-between;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:8px 0}
+.hz-task b{display:block}.hz-task span{color:var(--mute);font-size:14px}
+.hz-form{display:grid;gap:8px;max-width:520px}
+.hz-form label{display:grid;gap:4px;font-size:15px;color:var(--mute)}
+.hz-form input,.hz-form select{font:inherit;color:var(--ink);padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);min-height:44px;width:100%;box-sizing:border-box;max-width:100%}
+.hz-task .btn{flex:none;white-space:nowrap}
+#v-huerto>h3{margin-top:22px}
+.btn.sm{padding:8px 12px;min-height:40px;font-size:15px}
 .pill.pdang{border-color:var(--dang);color:var(--dang);font-weight:600}
 .pel-h{border-left:6px solid var(--dang);padding-left:12px;margin:8px 0 14px}
 .pel-h h2{margin:0}.pel-h .sci{font-style:italic;color:var(--mute);margin:2px 0}
@@ -639,6 +655,7 @@ main{padding:22px 0 60px}
 <section class="view" id="v-peligrosas"></section>
 <section class="view" id="v-peligro"></section>
 <section class="view" id="v-glosario"></section>
+<section class="view" id="v-huerto"></section>
 <dialog id="gldlg" aria-labelledby="gldt"><div id="glbody"></div><p><button class="btn" type="button" id="glclose">Cerrar</button></p></dialog>
 </main>
 
@@ -1136,6 +1153,64 @@ function glMark(root){if(!root)return;const used=new Set();const w=document.crea
 function glShow(k){loadGlos().then(()=>{const g=(window.GLOS||[]).find(x=>x.k===k);if(!g)return;$('glbody').innerHTML='<h2 id="gldt">'+esc(g.t)+'</h2>'+g.svg+'<p>'+esc(g.d)+'</p><p><a class="sos-link" href="#glosario">Ver todo el glosario</a></p>';const d=$('gldlg');if(d.showModal)d.showModal();else d.setAttribute('open','')}).catch(()=>{})}
 function renderGlos(){$('v-glosario').innerHTML='<h2>Glosario</h2><p>Las palabras de botánica que salen en las fichas, con un dibujo. En las fichas, las palabras subrayadas con puntos se pueden tocar.</p><div id="glgrid"><p>Cargando…</p></div>';
   loadGlos().then(()=>{$('glgrid').innerHTML='<div class="ggrid">'+window.GLOS.map(g=>'<div class="gterm" id="g-'+esc(g.k.replace(/\s/g,'-'))+'">'+g.svg+'<h3>'+esc(g.t)+'</h3><p>'+esc(g.d)+'</p></div>').join('')+'</div>'}).catch(()=>{$('glgrid').innerHTML='<p>No se ha podido cargar el glosario. Comprueba la conexión.</p>'})}
+
+/* --- Mi huerto: bancales, cultivos, tareas, vecinos y rotación (en este dispositivo; se exporta con «Mis datos») --- */
+const LSH='cpm-huerto-v1';
+let HZ;try{HZ=JSON.parse(localStorage.getItem(LSH)||'null')}catch(e){HZ=null}
+if(!HZ||typeof HZ!=='object')HZ={bancales:[],cultivos:[]};if(!Array.isArray(HZ.bancales))HZ.bancales=[];if(!Array.isArray(HZ.cultivos))HZ.cultivos=[];
+const saveHZ=()=>{try{localStorage.setItem(LSH,JSON.stringify(HZ))}catch(e){}};
+const hzId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const todayISO=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const dParse=s=>{const [y,m,d]=String(s).split('-').map(Number);return new Date(y,(m||1)-1,d||1)};
+const dDays=(a,b)=>Math.round((b-a)/864e5);
+const fdShort=s=>{const d=dParse(s);return d.getDate()+' '+MESL[d.getMonth()].slice(0,3)+' '+d.getFullYear()};
+const HZPL=()=>PL.filter(p=>p.huerto).sort((a,b)=>a.es.localeCompare(b.es,'es'));
+const famOf=id=>P[id]?P[id].fam:'';
+function nameHit(txt,p){if(!txt||!p)return false;const t=txt.toLowerCase();const ns=[p.es,p.ca].map(x=>String(x||'').toLowerCase().split(/[\s(,]/)[0]).filter(x=>x.length>=3);return ns.some(n=>new RegExp('(^|[^a-záéíóúñ])'+rxEsc(n.replace(/s$/,''))+'(s|es)?(?![a-záéíóúñ])').test(t))}
+function hzWarnings(b){const act=HZ.cultivos.filter(c=>c.bancal===b.id&&c.estado==='activo'&&P[c.planta]);const out=[];
+  for(let i=0;i<act.length;i++)for(let j=0;j<act.length;j++){if(i===j)continue;const A=P[act[i].planta],B=P[act[j].planta];if(A.id===B.id)continue;
+    if(nameHit(A.huerto.noasociar,B)&&!out.some(o=>o.k===[B.id,A.id].join('|')))out.push({w:1,k:[A.id,B.id].join('|'),t:'<b>'+esc(A.es)+'</b> y <b>'+esc(B.es)+'</b> no se llevan bien en el mismo bancal: «'+esc(A.huerto.noasociar)+'».'});
+    else if(i<j&&(nameHit(A.huerto.asociar,B)||nameHit(B.huerto.asociar,A)))out.push({w:0,k:A.id+'+'+B.id,t:'<b>'+esc(A.es)+'</b> y <b>'+esc(B.es)+'</b> son buenas vecinas.'})}
+  const y=new Date().getFullYear();
+  for(const c of act){const prev=HZ.cultivos.filter(x=>x.bancal===b.id&&x.id!==c.id&&x.estado!=='activo'&&P[x.planta]&&famOf(x.planta)===famOf(c.planta)&&dParse(x.fecha).getFullYear()>=y-3&&dParse(x.fecha)<dParse(c.fecha));
+    if(prev.length)out.push({w:1,k:'r'+c.id,t:'Rotación: en este bancal ya hubo '+[...new Set(prev.map(x=>P[x.planta].es))].map(esc).join(', ')+' (misma familia, '+esc(famOf(c.planta))+') en los últimos 3 años. '+esc((P[c.planta].huerto.rotacion)||'')})}
+  return out}
+function hzTasks(){const now=new Date(),m=now.getMonth()+1,m2=m%12+1,T=[];
+  for(const c of HZ.cultivos){if(c.estado!=='activo'||!P[c.planta])continue;const p=P[c.planta],h=p.huerto,b=HZ.bancales.find(x=>x.id===c.bancal),days=dDays(dParse(c.fecha),now);const where=b?' · '+b.nombre:'';
+    if(c.tipo==='semillero'&&days>=21){const tm=L(h.trasplante);const ok=tm.includes(m)||tm.includes(m2)||!tm.length;if(ok)T.push({p,c,t:'Trasplantar '+p.es.toLowerCase(),d:'Lleva '+days+' días en el semillero'+where+'. Trasplanta cuando tenga varias hojas verdaderas.',when:tm.includes(m)?todayISO():null})}
+    const cm=L(h.cosecha),minD=/^(rave|ruca|canonges|espinac|enciam)$/.test(p.id)?25:45;if(c.tipo!=='semillero'&&days>=minD&&(cm.includes(m)||cm.includes(m2)))T.push({p,c,t:(cm.includes(m)?'Época de cosecha: ':'El mes que viene, cosecha: ')+p.es.toLowerCase(),d:({siembra:'Sembrado',trasplante:'Trasplantado'}[c.tipo]||'Desde')+' hace '+days+' días'+where+'. Revisa si ya está a punto: '+(h.cosechar||''),when:cm.includes(m)?todayISO():null})}
+  const sow=HZPL().filter(p=>L(p.huerto.siembra).includes(m)||L(p.huerto.semillero).includes(m));
+  return {T,sow}}
+function icsFor(title,desc,date){const d=(date||todayISO()).replace(/-/g,'');const n=dParse(date||todayISO());n.setDate(n.getDate()+1);const d2=n.getFullYear()+String(n.getMonth()+1).padStart(2,'0')+String(n.getDate()).padStart(2,'0');
+  const e=x=>String(x).replace(/\\/g,'\\\\').replace(/[,;]/g,m=>'\\'+m).replace(/\n/g,'\\n');
+  return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Cuaderno de plantas//Mi huerto//ES','BEGIN:VEVENT','UID:'+hzId()+'@cuaderno-plantas','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z','DTSTART;VALUE=DATE:'+d,'DTEND;VALUE=DATE:'+d2,'SUMMARY:'+e(title),'DESCRIPTION:'+e(desc),'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+e(title),'TRIGGER:PT9H','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n')}
+let hzMsg='';
+function renderHuerto(){const {T,sow}=hzTasks();const y=new Date().getFullYear();
+  const opts=HZPL().map(p=>'<option value="'+p.id+'">'+esc(p.es)+' · '+esc(p.ca)+'</option>').join('');
+  const bopts=HZ.bancales.map(b=>'<option value="'+b.id+'">'+esc(b.nombre)+'</option>').join('');
+  let h='<h2>Mi huerto</h2><p>Apunta tus bancales y lo que siembras: la app te recuerda qué toca hacer, avisa de vecinos que no se llevan bien y de la rotación. Se guarda en este dispositivo y se copia con «Mis datos» (en «Mi herbario»).</p>'+(hzMsg?'<p class="msg" aria-live="polite">'+esc(hzMsg)+'</p>':'');
+  h+='<h3>Próximos 30 días</h3>'+(T.length?T.map((x,i)=>'<div class="hz-task"><div><b>'+esc(x.t)+'</b><span>'+esc(x.d)+'</span></div><button class="btn alt sm" type="button" data-hzics="'+i+'">Al calendario</button></div>').join(''):'<p>No hay tareas de tus cultivos para estas semanas.</p>');
+  h+='<details><summary><b>Qué se puede sembrar este mes ('+MESL[new Date().getMonth()]+')</b></summary><div class="pills">'+sow.map(p=>'<a class="pill" href="#p-'+p.id+'" data-tab="hue"><span class="dot" style="background:'+p.col+'"></span>'+esc(p.es)+'</a>').join('')+'</div></details>';
+  h+='<h3>Mis bancales</h3>'+(HZ.bancales.length?'<div class="hz-grid">'+HZ.bancales.map(b=>{const act=HZ.cultivos.filter(c=>c.bancal===b.id&&c.estado==='activo');const W=hzWarnings(b);
+    return '<div class="hz-card"><h3>'+esc(b.nombre)+'</h3><p class="sub">'+(b.ancho&&b.largo?esc(b.ancho)+' × '+esc(b.largo)+' m':'')+(b.notas?' · '+esc(b.notas):'')+'</p>'+
+    (act.length?act.map(c=>{const p=P[c.planta];return '<div class="hz-crop"><div><a href="#p-'+c.planta+'" data-tab="hue">'+esc(p?p.es:c.planta)+'</a><small>'+({siembra:'Sembrado',semillero:'En semillero',trasplante:'Trasplantado'}[c.tipo]||'Desde')+' el '+fdShort(c.fecha)+' · '+dDays(dParse(c.fecha),new Date())+' días</small></div><button class="btn alt sm" type="button" data-hzend="'+c.id+'">Terminado</button></div>'}).join(''):'<p class="sub">Vacío.</p>')+
+    W.map(w=>'<div class="'+(w.w?'hz-warn':'hz-ok')+'">'+w.t+'</div>').join('')+
+    '<p><button class="btn alt sm" type="button" data-hzdel="'+b.id+'">'+(hzDelAsk===b.id?'¿Seguro? Toca otra vez':'Borrar bancal')+'</button></p></div>'}).join('')+'</div>':'<p>Aún no hay bancales. Crea el primero aquí abajo.</p>');
+  h+='<h3>Añadir</h3><div class="hz-grid"><form class="hz-card hz-form" id="hzbf"><b>Nuevo bancal</b><label>Nombre<input id="hzbn" required maxlength="40" placeholder="Ej.: Bancal 1, junto al pozo"></label><label>Ancho (m)<input id="hzba" type="number" min="0" step="0.1" inputmode="decimal"></label><label>Largo (m)<input id="hzbl" type="number" min="0" step="0.1" inputmode="decimal"></label><label>Notas<input id="hzbo" maxlength="80" placeholder="Sol de mañana, riego por goteo…"></label><button class="btn" type="submit">Crear bancal</button></form>'+
+  (HZ.bancales.length?'<form class="hz-card hz-form" id="hzcf"><b>Nuevo cultivo</b><label>Cultivo<select id="hzcp" required>'+opts+'</select></label><label>Bancal<select id="hzcb" required>'+bopts+'</select></label><label>Qué has hecho<select id="hzct"><option value="siembra">Siembra directa</option><option value="semillero">Semillero</option><option value="trasplante">Trasplante</option></select></label><label>Fecha<input id="hzcd" type="date" required value="'+todayISO()+'"></label><button class="btn" type="submit">Añadir cultivo</button><p class="sub" id="hzcw"></p></form>':'')+'</div>';
+  const hist=HZ.cultivos.slice().sort((a,b)=>String(b.fecha).localeCompare(String(a.fecha)));const yrs=[...new Set(hist.map(c=>dParse(c.fecha).getFullYear()))];
+  h+='<h3>Historial</h3>'+(yrs.length?yrs.map(yy=>'<details'+(yy===y?' open':'')+'><summary><b>'+yy+'</b></summary><ul>'+hist.filter(c=>dParse(c.fecha).getFullYear()===yy).map(c=>{const b=HZ.bancales.find(x=>x.id===c.bancal);return '<li>'+esc(P[c.planta]?P[c.planta].es:c.planta)+' · '+esc(b?b.nombre:'bancal borrado')+' · '+fdShort(c.fecha)+(c.fin?' → '+fdShort(c.fin):'')+(c.estado==='activo'?' (en curso)':'')+'</li>'}).join('')+'</ul></details>').join(''):'<p>Sin historial todavía.</p>');
+  $('v-huerto').innerHTML=h;hzMsg='';
+  const cp=$('hzcp'),cb=$('hzcb');const pre=()=>{if(!cp||!cb)return;const b=HZ.bancales.find(x=>x.id===cb.value);const tmp={id:'tmp',bancal:cb.value,planta:cp.value,fecha:$('hzcd').value||todayISO(),estado:'activo'};HZ.cultivos.push(tmp);const W=b?hzWarnings(b).filter(w=>w.w&&w.k.includes(cp.value)||w.k==='rtmp'):[];HZ.cultivos.pop();$('hzcw').innerHTML=W.map(w=>'⚠ '+w.t).join('<br>')};
+  if(cp){cp.addEventListener('change',pre);cb.addEventListener('change',pre);pre()}
+  window.__hzT=T}
+let hzDelAsk='';
+document.addEventListener('submit',e=>{if(e.target.id==='hzbf'){e.preventDefault();const n=$('hzbn').value.trim();if(!n)return;HZ.bancales.push({id:hzId(),nombre:n,ancho:$('hzba').value,largo:$('hzbl').value,notas:$('hzbo').value.trim()});saveHZ();hzMsg='Bancal creado.';renderHuerto()}
+  if(e.target.id==='hzcf'){e.preventDefault();const c={id:hzId(),bancal:$('hzcb').value,planta:$('hzcp').value,tipo:$('hzct').value,fecha:$('hzcd').value||todayISO(),estado:'activo'};if(!P[c.planta])return;HZ.cultivos.push(c);saveHZ();hzMsg='Añadido: '+P[c.planta].es+'.';renderHuerto()}});
+document.addEventListener('click',e=>{const t=e.target.closest('[data-hzend],[data-hzdel],[data-hzics]');if(!t)return;
+  if(t.dataset.hzend){const c=HZ.cultivos.find(x=>x.id===t.dataset.hzend);if(c){c.estado='terminado';c.fin=todayISO();saveHZ();hzMsg='Marcado como terminado; queda en el historial para la rotación.'}renderHuerto()}
+  else if(t.dataset.hzdel){const id=t.dataset.hzdel;if(hzDelAsk!==id){hzDelAsk=id;renderHuerto();return}hzDelAsk='';HZ.bancales=HZ.bancales.filter(b=>b.id!==id);HZ.cultivos.forEach(c=>{if(c.bancal===id&&c.estado==='activo'){c.estado='terminado';c.fin=todayISO()}});saveHZ();hzMsg='Bancal borrado (sus cultivos siguen en el historial).';renderHuerto()}
+  else if(t.dataset.hzics){const x=(window.__hzT||[])[+t.dataset.hzics];if(!x)return;const ics=icsFor(x.t+' (Mi huerto)',x.d,x.when||todayISO());saveFile('Huerto '+x.p.es+'.ics',ics,'text/calendar').then(()=>{hzMsg='Evento descargado: ábrelo para añadirlo a tu calendario.';renderHuerto()}).catch(()=>{hzMsg='Aquí no se puede descargar: abre la app de GitHub para usar el calendario.';renderHuerto()})}});
 window.confDump=()=>{if(!CONF)buildConf();const o={};for(const k in CONF)o[k]={d:[...CONF[k].d],f:[...CONF[k].f]};return o};
 function confHTML(p){if(!CONF)buildConf();const c=CONF[p.id];if(!c)return '';
   const d=[...c.d].map(k=>PELK[k]).sort((a,b)=>b.nivel-a.nivel).map(x=>'<a class="pill pdang" href="#peligro-'+x.k+'">⚠ '+esc(x.es)+'</a>').join('');
@@ -1341,7 +1416,7 @@ async function saveFile(filename,data,mime){
   if(!window.claude){const u=URL.createObjectURL(new Blob([data],{type:mime||'text/html'}));const a=document.createElement('a');a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);return 'saved'}
   throw {code:'unavailable'};
 }
-function exportData(){return {tipo:'cuaderno-plantas',version:1,fecha:new Date().toISOString(),recs,perfil,desp:desp.map(x=>Object.assign({},x)),quiz:qs}}
+function exportData(){return {tipo:'cuaderno-plantas',version:1,fecha:new Date().toISOString(),recs,perfil,desp:desp.map(x=>Object.assign({},x)),quiz:qs,huerto:HZ}}
 async function importData(txt){
   let d;try{d=JSON.parse(txt)}catch(e){return 'El texto no es un archivo de datos válido.'}
   if(!d||d.tipo!=='cuaderno-plantas')return 'Estos datos no son del cuaderno de plantas.';
@@ -1351,7 +1426,8 @@ async function importData(txt){
   if(Array.isArray(d.desp)){const key=i=>[i.plant,i.tipo,i.fecha,i.cant||''].join('|');const have=new Set(desp.map(key));for(const it of d.desp){if(!it||typeof it.plant!=='string'||!P[it.plant]||have.has(key(it)))continue;const c={plant:it.plant,tipo:DT[it.tipo]?it.tipo:'otro',fecha:String(it.fecha||today()),cad:String(it.cad||''),cant:String(it.cant||''),nota:String(it.nota||'')};if(!c.cad)c.cad=addD(c.fecha,DT[c.tipo]);if(await saveD(c)){have.add(key(c));nd++}}}
   if(d.perfil&&typeof d.perfil==='object'){let ch=false;for(const k of Object.keys(CI))if(d.perfil[k]&&!perfil[k]){perfil[k]=true;ch=true}if(ch)await savePerfil()}
   if(d.quiz&&typeof d.quiz==='object'){let ch=false;for(const [id,q] of Object.entries(d.quiz)){if(!P[id]||!q)continue;const c=qs[id];if(!c||(q.box||0)>(c.box||0)){qs[id]={box:Math.min(5,+q.box||0),ok:+q.ok||0,ko:+q.ko||0,last:String(q.last||'')};ch=true}}if(ch){try{localStorage.setItem(LSQ,JSON.stringify(qs))}catch(e){}if(qdoc)try{await qdoc.set({s:qs})}catch(e){}}}
-  renderAll();return 'Importado: '+nr+(nr===1?' planta actualizada':' plantas actualizadas')+' y '+nd+(nd===1?' preparado nuevo':' preparados nuevos')+' en la despensa.';
+  let nh=0;if(d.huerto&&typeof d.huerto==='object'){const hb=new Set(HZ.bancales.map(b=>b.id)),hc=new Set(HZ.cultivos.map(c=>c.id));for(const b of L(d.huerto.bancales))if(b&&b.id&&!hb.has(b.id)&&typeof b.nombre==='string'){HZ.bancales.push({id:String(b.id),nombre:b.nombre.slice(0,40),ancho:String(b.ancho||''),largo:String(b.largo||''),notas:String(b.notas||'').slice(0,80)});nh++}for(const c of L(d.huerto.cultivos))if(c&&c.id&&!hc.has(c.id)&&P[c.planta]){HZ.cultivos.push({id:String(c.id),bancal:String(c.bancal),planta:c.planta,tipo:['siembra','semillero','trasplante'].includes(c.tipo)?c.tipo:'siembra',fecha:/^\d{4}-\d{2}-\d{2}$/.test(c.fecha)?c.fecha:todayISO(),estado:c.estado==='activo'?'activo':'terminado',fin:c.fin?String(c.fin):''});nh++}if(nh)saveHZ()}
+  renderAll();return (nh?'Huerto: '+nh+' elementos nuevos. ':'')+'Importado: '+nr+(nr===1?' planta actualizada':' plantas actualizadas')+' y '+nd+(nd===1?' preparado nuevo':' preparados nuevos')+' en la despensa.';
 }
 async function buildOffline(){
   const [h,j]=await Promise.all([fetch('index.html',{cache:'no-store'}),fetch('packs.js',{cache:'no-store'})]);
@@ -1381,10 +1457,10 @@ function route(keep){
   const isP=h.startsWith('p-')&&P[h.slice(2)];
   const isS=h==='emergencia'||h.startsWith('emergencia-');
   const isG=h.startsWith('peligro-');
-  const v=isP?'ficha':isS?'emergencia':isG?'peligro':h==='peligrosas'?'peligrosas':h==='glosario'?'glosario':(['plantas','problemas','identificar','aprender','remedios','despensa','calendario','herbario','guia'].includes(h)?h:'plantas');
+  const v=isP?'ficha':isS?'emergencia':isG?'peligro':h==='peligrosas'?'peligrosas':h==='glosario'?'glosario':h==='huerto'?'huerto':(['plantas','problemas','identificar','aprender','remedios','despensa','calendario','herbario','guia'].includes(h)?h:'plantas');
   document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
   document.body.classList.toggle('sos-on',isS);if(isS){renderSOS(h.slice(11));if(!keep)window.scrollTo(0,0)}
-  if(isG){renderPel(h.slice(8));if(!keep)window.scrollTo(0,0)}if(v==='peligrosas')renderPels();if(v==='glosario')renderGlos();
+  if(isG){renderPel(h.slice(8));if(!keep)window.scrollTo(0,0)}if(v==='peligrosas')renderPels();if(v==='glosario')renderGlos();if(v==='huerto')renderHuerto();
   document.querySelectorAll('#nav a').forEach(a=>{if(isG&&a.dataset.v==='peligrosas')a.classList.add('cur')});
   document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('cur',a.dataset.v===v||(isP&&a.dataset.v==='plantas')));
   if(isP){const id=h.slice(2);if(id!==curFicha){tab=nextTab||'id';nextTab='';curFicha=id;if(!keep)window.scrollTo(0,0)}if(!(keep&&document.activeElement&&document.activeElement.closest&&document.activeElement.closest('#rf')))renderFicha(P[id])}else curFicha='';
