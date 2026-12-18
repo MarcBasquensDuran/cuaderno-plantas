@@ -171,7 +171,7 @@ def atzeroler():
                   'Tronco', 'Gris, agrietado')
     raiz = woody_root('raíz del patrón (espino)')
     fruto = frame(azarole(85, 150, 1.4, '#e8c040') + azarole(160, 150, 1.4, '#f08a30') + azarole(235, 150, 1.4, '#c83a2a')
-                  + text(160, 240, 'manzanitas de 2–2,5 cm', 10.5, 'middle') + text(160, 256, 'dulce y ácida; 1–3 huesecillos', 10, 'middle'), 'Fruto', 'Otoño')
+                  + text(160, 240, 'manzanitas de 2–2,5 cm', 10.5, 'middle') + text(160, 256, 'dulce y ácida; 2–3 huesecillos', 10, 'middle'), 'Fruto', 'Otoño')
     left = az_branch(130, 295, 0.95) + text(150, 45, 'hoja y fruto GRANDES', 11.5, 'middle', fill=OK, weight='bold')
     right = az_branch(130, 295, 0.95, small=True) + text(150, 45, 'pequeños; espinas', 11.5, 'middle', fill=WARN, weight='bold')
     evitar = evitar_plate(left, right, 'Acerolo', 'Espino albar', 'Acerolo y espino albar', danger=False, neutral=True,
