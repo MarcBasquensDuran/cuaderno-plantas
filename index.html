@@ -671,7 +671,7 @@ main{padding:22px 0 60px}
 try{const O=window.__OFFLINE;if(O&&O.stamp&&localStorage.getItem('cpm-offline-seed')!==O.stamp){if(O.recs)localStorage.setItem('cpm-recs-v1',JSON.stringify(O.recs));if(O.perfil)localStorage.setItem('cpm-perfil-v1',JSON.stringify(O.perfil));if(O.desp)localStorage.setItem('cpm-despensa-v1',JSON.stringify(O.desp));if(O.quiz)localStorage.setItem('cpm-quiz-v1',JSON.stringify(O.quiz));localStorage.setItem('cpm-offline-seed',O.stamp)}}catch(e){}
 const MES=['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
 const MESL=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
-const TAGS={dig:'Digestiva',resp:'Respiratoria',rel:'Relajante',piel:'Piel y heridas',diu:'Diurética',cor:'Corazón y circulación',coc:'Cocina',huerto:'Huerto',toxica:'Tóxica'};
+const TAGS={dig:'Digestiva',resp:'Respiratoria',rel:'Relajante',piel:'Piel y heridas',diu:'Diurética',cor:'Corazón y circulación',coc:'Cocina',huerto:'Huerto',frutal:'Frutal',toxica:'Tóxica'};
 const RISK={1:'Uso común',2:'Con precauciones',3:'Precaución alta'};
 const TOXL={1:'Tóxica leve o irritante',2:'Tóxica: puede dar una intoxicación seria',3:'Muy tóxica: puede matar'};
 const isTox=p=>!!(p&&p.peligro);const riskL=p=>isTox(p)?TOXL[p.risk]:RISK[p.risk];
@@ -1078,6 +1078,7 @@ function huertoHTML(p){
     sec('Vecinos en el huerto','<p><b>Le van bien:</b> '+esc(h.asociar||'—')+'</p><p><b>Mejor lejos:</b> '+esc(h.noasociar||'—')+'</p>'+(h.rotacion?'<p><b>Rotación:</b> '+esc(h.rotacion)+'</p>':''))+
     (L(h.plagas).length?sec('Plagas y problemas','<ul>'+L(h.plagas).map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>'):'')+
     sec('Cosecha y conservación','<p>'+esc(h.cosechar||'')+'</p>'+(h.conservar?'<p><b>Conservar:</b> '+esc(h.conservar)+'</p>':''))+
+    (h.poda||h.injerto||h.polinizacion||h.anosfruto?sec('Árbol frutal','<dl class="dl">'+[['Poda',h.poda],['Injerto y portainjertos',h.injerto],['Polinización',h.polinizacion],['Años hasta dar fruto',h.anosfruto]].filter(x=>x[1]).map(([k,v])=>'<dt>'+k+'</dt><dd>'+esc(v)+'</dd>').join('')+'</dl>'):'')+
     (h.variedades?sec('Variedades','<p>'+esc(h.variedades)+'</p>'):'')+
     (h.toxico?'<h3>Atención</h3><p class="hwarn">'+esc(h.toxico)+'</p>':'');
 }
@@ -1176,7 +1177,7 @@ const todayISO=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMo
 const dParse=s=>{const [y,m,d]=String(s).split('-').map(Number);return new Date(y,(m||1)-1,d||1)};
 const dDays=(a,b)=>Math.round((b-a)/864e5);
 const fdShort=s=>{const d=dParse(s);return d.getDate()+' '+MESL[d.getMonth()].slice(0,3)+' '+d.getFullYear()};
-const HZPL=()=>PL.filter(p=>p.huerto).sort((a,b)=>a.es.localeCompare(b.es,'es'));
+const HZPL=()=>PL.filter(p=>p.huerto&&!p.tags.includes('frutal')).sort((a,b)=>a.es.localeCompare(b.es,'es'));
 const famOf=id=>P[id]?P[id].fam:'';
 function nameHit(txt,p){if(!txt||!p)return false;const t=txt.toLowerCase();const ns=[p.es,p.ca].map(x=>String(x||'').toLowerCase().split(/[\s(,]/)[0]).filter(x=>x.length>=3);return ns.some(n=>new RegExp('(^|[^a-záéíóúñ])'+rxEsc(n.replace(/s$/,''))+'(s|es)?(?![a-záéíóúñ])').test(t))}
 function hzWarnings(b){const act=HZ.cultivos.filter(c=>c.bancal===b.id&&c.estado==='activo'&&P[c.planta]);const out=[];
