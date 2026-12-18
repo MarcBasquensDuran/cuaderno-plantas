@@ -5356,3 +5356,72 @@ recetas:[
 sobre:{hay:'El eneldo no es tóxico. El peligro grave es confundirlo con cicuta o perejil de perro.',sintomas:'Umbelíferas tóxicas: ardor en la boca, vómitos, temblores, debilidad, dificultad para respirar.',consecuencias:'Pueden ser mortales.',hacer:['Si sospechas cicuta: 112 enseguida.','Ante cualquier duda: 91 562 04 20.','Guarda la planta para identificarla.'],frenar:'Hospital.'},
 fuente:'La Comisión E alemana aprobó el fruto de eneldo para molestias digestivas (dosis de 3 g al día). No hay monografía de la EMA.'};
 window.PACKS.push({n:74,fecha:'2026-12-18 12:30',titulo:'Aromáticas 2: cilantro, estragón y eneldo',ids:['coriandre','estrago','anet'],nota:'Tres aromáticas de cocina: cilantro y eneldo (umbelíferas: solo sembrados, ojo con la cicuta y el perejil de perro) y el estragón, solo como condimento.'});
+
+/* ===== TANDA 5 · MEDICINALES 6 · Pack 75: espernallac, marduix, saponaria ===== */
+window.NEWPL.push(
+{id:'espernallac',ca:'Espernallac (camamilla de Maó)',es:'Santolina (abrótano hembra)',sci:'Santolina chamaecyparissus',fam:'Compuestas',col:'#f2d21a',risk:2,tags:['dig'],parts:'Cabezuelas florales',harv:[6,7],flor:[5,6,7],
+hab:'Matorrales secos, pedregales y cunetas sobre cal del interior (Lleida, Tarragona, Prepirineo); muy plantada en jardines de secano. En Menorca crece una subespecie propia (magonica), la «camamil·la de Maó».',
+keys:['Mata leñosa de 20–50 cm, redondeada, de color GRIS PLATEADO','Hojas pequeñas y estrechas con 4 filas de DIENTECILLOS, como cordones','Flores en BOTONES AMARILLOS redondos, sin pétalos alrededor, en la punta de tallos largos y desnudos','Olor fuerte, alcanforado, al tocarla'],
+conf:'Se parece a la sempreviva (Helichrysum stoechas), de hojas lineales lanudas y florecillas en RAMILLETES de cabezuelas secas con brácteas brillantes. La manzanilla verdadera tiene pétalos blancos. No tiene confusiones peligrosas habituales.',
+rec:'Botones florales recién abiertos en junio–julio, cortando el tallo; sécalos a la sombra.',
+prep:'Infusión suave de los botones; ramitas secas en saquitos contra la polilla de la ropa.',
+uses:'Uso popular: digestiones pesadas y dolor de estómago leve; antipolillas.',
+cult:'Pleno sol, suelo pobre y bien drenado, sin riego una vez arraigada; recórtala después de florecer para que no se abra.',
+cul:'En Menorca la «camamil·la» se recoge por la Mare de Déu de Gràcia y se toma tras las comidas; también da nombre a un licor de hierbas. En otros sitios la llaman abrótano hembra.',
+prec:'Su aceite esencial contiene alcanfor y otras sustancias fuertes: solo infusiones suaves, poco tiempo y nunca el aceite esencial por boca. NO en embarazo, lactancia, niños ni con epilepsia. Alergia a las compuestas: no.',
+prob:['digestion'],ci:{emb:'x',lact:'x',nin:'x',epi:'x',comp:'x'},
+tr:{porte:['arbusto'],flor:['amarilla'],umb:['no'],hoja:['lineal'],olor:['si'],cuad:['no'],def:['no'],hab:['seco','cultivada']}},
+{id:'marduix',ca:'Marduix',es:'Mejorana',sci:'Origanum majorana',fam:'Lamiáceas',col:'#f4e8f0',risk:1,tags:['dig','coc'],parts:'Hojas y sumidades floridas',harv:[6,7,8,9],flor:[6,7,8,9],
+hab:'Cultivada en huertos, macetas y patios; no es silvestre en Cataluña (es del Mediterráneo oriental).',
+keys:['Mata de 20–50 cm, de tallos CUADRADOS y algo leñosos en la base','Hojas OPUESTAS, pequeñas, ovaladas, enteras, grisáceas y suaves como terciopelo','Flores blancas o rosadas diminutas, escondidas entre BOLITAS de brácteas verde grisáceas apretadas como nudos','Olor dulce, más suave que el orégano'],
+conf:'Se parece al orégano (Origanum vulgare), silvestre, de olor más fuerte, hojas verdes y ramilletes rosados más abiertos con brácteas púrpura. No tiene confusiones peligrosas.',
+rec:'Corta las puntas cuando empieza a florecer; sécalas colgadas a la sombra.',
+prep:'Condimento de carnes, salsas de tomate, sopas, embutidos y legumbres; seca, en mezclas de hierbas. Infusión suave de vez en cuando.',
+uses:'Condimento; uso popular para digestiones pesadas y gases.',
+cult:'Pleno sol, suelo ligero y bien drenado; teme las heladas fuertes (en el interior, en maceta y a cubierto en invierno).',
+cul:'Para los griegos y romanos era la planta de la felicidad: se coronaba con ella a los recién casados. «Marduix» viene del árabe marddaqúx.',
+prec:'Como condimento, sin problema. En infusión, solo de vez en cuando: la hierba tiene pequeñas cantidades de arbutina e hidroquinona, por lo que no se recomienda tomarla a diario durante mucho tiempo ni darla a niños. Nunca el aceite esencial por boca.',
+prob:['digestion','gases'],ci:{nin:'p',emb:'p',lact:'p'},
+tr:{porte:['hierba','arbusto'],flor:['blanca','rosa'],umb:['no'],hoja:['entera'],olor:['si'],cuad:['si'],def:['no'],hab:['cultivada']}},
+{id:'saponaria',ca:'Sabonera',es:'Jabonera',sci:'Saponaria officinalis',fam:'Cariofiláceas',col:'#f4c8d8',risk:1,tags:['toxica'],parts:'Ninguna por boca: raíz y hojas solo para lavar',harv:[],flor:[6,7,8,9],
+hab:'Riberas, gravas de ríos, márgenes húmedos y cunetas de toda Cataluña; antes se plantaba junto a las casas para lavar.',
+keys:['Planta de 30–80 cm, de tallos que salen en grupo de un rizoma rastrero','Hojas OPUESTAS, ovaladas o lanceoladas, con 3 NERVIOS marcados que van de la base a la punta','Flores ROSA pálido (o blancas) de 5 pétalos, en ramilletes, perfumadas al atardecer, en verano','Al frotar hojas o raíz con agua hacen ESPUMA'],
+conf:'Se parece a la colleja (Silene vulgaris), comestible, de hojas glaucas sin 3 nervios y flores blancas con el cáliz hinchado en globo. No confundas sus hojas con las de otras plantas de verdura: la jabonera no se come.',
+rec:'No se recoge para comer. Para lavar: hojas o raíz frescas, con guantes si tienes la piel sensible.',
+prep:'No por boca. Para lavar ropa delicada (lana, seda, encajes antiguos): hierve un puñado de hojas y raíz troceadas en agua 15 minutos, cuela y usa el líquido espumoso.',
+uses:'Jabón natural para tejidos delicados; planta ornamental.',
+cult:'Sol o media sombra, suelo fresco; se extiende por el rizoma y puede invadir.',
+cul:'En Cataluña se usaba para lavar la ropa en los ríos antes de que llegara el jabón; los restauradores la siguen usando para limpiar tapices antiguos. Su nombre viene de sapo, jabón en latín.',
+prec:'Sus SAPONINAS irritan el estómago y, en cantidad, son tóxicas: NO la tomes por boca ni en infusión. El líquido irrita los ojos: aclara con agua. Los animales que la comen pueden tener diarrea.',
+prob:[],ci:{},
+tr:{porte:['hierba'],flor:['rosa','blanca'],umb:['no'],hoja:['entera'],olor:['si'],cuad:['no'],def:['no'],hab:['humedo','ruderal']},
+peligro:{partes:'Toda la planta, sobre todo la raíz.',
+sustancia:'Saponinas (sapogeninas), que hacen espuma, irritan las mucosas y en cantidad dañan los glóbulos rojos.',
+sintomas:'Picor de boca, náuseas, vómitos, dolor de barriga y diarrea; en cantidad, debilidad. En los ojos, escozor y enrojecimiento.',
+tiempo:'En pocas horas.',
+piel:'El líquido jabonoso puede irritar pieles sensibles y los ojos: aclara con abundante agua.',
+auxilios:['Saca los restos de la boca; que se enjuague y escupa.','No provoques el vómito.','Llama al Servicio de Información Toxicológica (91 562 04 20).','Llama al 112 si vomita mucho, está muy débil o le cuesta respirar.'],
+mascotas:'Perros, gatos y ganado que la comen: babeo, vómitos y diarrea. Llama al veterinario.',
+casa:'Si la usas para lavar, guarda el líquido etiquetado y fuera del alcance de los niños: hace espuma como un refresco.'}}
+);
+window.REM['espernallac']={
+resumen:'Uso popular: digestiones pesadas y dolor de estómago leve.',
+dosis:{adulto:'Infusión suave: 1 cucharadita rasa (1 g) de botones secos en 150 ml, hasta 2 veces al día.',max:'2 tazas al día.',ninos:'No a niños.',duracion:'Máximo 1 semana. Si no mejora, consulta.',inter:'NO en embarazo, lactancia, epilepsia ni con alergia a las compuestas. Nunca el aceite esencial por boca.'},
+recetas:[
+{t:'Infusión de santolina',para:'Digestión pesada',ing:['1 cucharadita rasa (1 g) de botones secos','150 ml de agua'],pasos:['Vierte el agua recién hervida.','Tapa 5 minutos (no más: amarga).','Cuela y tómala después de comer.'],consejo:'Es amarga: puedes mezclarla con un poco de menta.',conserva:'Recién hecha.'},
+{t:'Saquitos antipolillas',para:'Armarios',ing:['Ramitas y botones secos de santolina','Bolsitas de tela'],pasos:['Llena las bolsitas con la planta seca.','Ciérralas con un cordel.','Ponlas entre la ropa de lana; renuévalas cada temporada.'],consejo:'Mezcla con lavanda para un olor más suave.',conserva:'Una temporada.'},
+{t:'Ramillete seco',para:'Decoración',ing:['Tallos con botones recién abiertos'],pasos:['Corta los tallos largos.','Átalos y cuélgalos boca abajo a la sombra.','En 2 semanas estarán secos.'],consejo:'Conservan el color amarillo.',conserva:'Meses.'}
+],
+sobre:{hay:'En dosis altas o con el aceite esencial: el alcanfor y otros componentes pueden afectar al sistema nervioso.',sintomas:'Náuseas, vómitos, mareo; con aceite esencial, convulsiones (sobre todo en niños).',consecuencias:'Aceite esencial en niños: puede ser grave.',hacer:['Si un niño ha tomado aceite esencial o hay convulsiones: 112.','Ante cualquier duda: 91 562 04 20.','No provoques el vómito.'],frenar:'Hospital si hay síntomas nerviosos.'},
+fuente:'No hay monografía de la EMA ni de la Comisión E. Uso popular documentado en Cataluña y Baleares (inventario español de conocimientos tradicionales); dosis prudentes.'};
+window.REM['marduix']={
+resumen:'Condimento; uso popular para digestiones pesadas y gases.',
+dosis:{adulto:'Infusión: 1 cucharadita (1 g) de hojas secas en 150 ml, hasta 2 veces al día, de vez en cuando.',max:'2 tazas al día.',ninos:'Como remedio, no; en la comida, sin problema.',duracion:'Máximo 1 semana seguida.',inter:'Embarazo y lactancia: solo como condimento.'},
+recetas:[
+{t:'Infusión de mejorana',para:'Digestión pesada y gases',ing:['1 cucharadita (1 g) de hojas secas','150 ml de agua'],pasos:['Vierte el agua recién hervida.','Tapa 10 minutos.','Cuela y tómala después de comer.'],consejo:'Solo de vez en cuando, no a diario.',conserva:'Recién hecha.'},
+{t:'Salsa de tomate con mejorana',para:'Cocina',ing:['500 g de tomate triturado','1 cebolla','1 cucharadita de mejorana seca','Aceite y sal'],pasos:['Pocha la cebolla.','Añade el tomate y cuece 20 minutos.','Añade la mejorana al final.'],consejo:'Más suave que el orégano.',conserva:'En nevera, 4 días.'},
+{t:'Aceite aromatizado (para cocinar)',para:'Cocina',ing:['Ramitas SECAS de mejorana','250 ml de aceite de oliva'],pasos:['Usa la planta bien SECA (con hierba fresca hay riesgo de botulismo).','Mete las ramitas en el aceite.','Guárdalo en la nevera y úsalo en 1 mes.'],consejo:'Nunca con hierbas frescas ni ajo crudo a temperatura ambiente.',conserva:'En nevera, 1 mes.'}
+],
+sobre:{hay:'Como condimento, no. Uso prolongado en infusión: arbutina e hidroquinona en pequeñas cantidades.',sintomas:'Náuseas o molestias de estómago.',consecuencias:'Leves.',hacer:['Suspende.','Si un niño ha tomado aceite esencial: 112 o 91 562 04 20.','No provoques el vómito.'],frenar:'Suspender.'},
+fuente:'La Comisión E alemana no aprobó la mejorana como remedio (por la arbutina e hidroquinona de la hierba) y desaconsejó su uso prolongado; el uso como condimento es seguro.'};
+window.PACKS.push({n:75,fecha:'2026-12-18 12:35',titulo:'Medicinales 6: santolina, mejorana y jabonera',ids:['espernallac','marduix','saponaria'],nota:'La santolina (camamil·la de Maó; infusiones suaves y cortas), la mejorana (mejor como condimento) y la jabonera, para lavar y nunca por boca.'});
