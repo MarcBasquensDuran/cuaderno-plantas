@@ -1225,17 +1225,19 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-hzend],[da
   else if(t.dataset.hzics){const x=(window.__hzT||[])[+t.dataset.hzics];if(!x)return;const ics=icsFor(x.t+' (Mi huerto)',x.d,x.when||todayISO());saveFile('Huerto '+x.p.es+'.ics',ics,'text/calendar').then(()=>{hzMsg='Evento descargado: ábrelo para añadirlo a tu calendario.';renderHuerto()}).catch(()=>{hzMsg='Aquí no se puede descargar: abre la app de GitHub para usar el calendario.';renderHuerto()})}});
 window.confDump=()=>{if(!CONF)buildConf();const o={};for(const k in CONF)o[k]={d:[...CONF[k].d],f:[...CONF[k].f]};return o};
 function confHTML(p){if(!CONF)buildConf();const c=CONF[p.id];if(!c)return '';
-  const d=[...c.d].map(k=>PELK[k]).sort((a,b)=>b.nivel-a.nivel).map(x=>'<a class="pill pdang" href="'+pelHref(x)+'">⚠ '+esc(x.es)+'</a>').join('');
-  const f=[...c.f].filter(id=>P[id]).map(id=>'<a class="pill" href="#p-'+id+'" data-tab="'+(hasLam(id)?'lam':'id')+'"><span class="dot" style="background:'+P[id].col+'"></span>'+esc(P[id].ca)+'</a>').join('');
-  return sec('Se confunde con','<p class="sos-src">Toca para ver cómo distinguirlas. En rojo, plantas peligrosas sin ficha propia.</p><div class="pills">'+d+f+'</div>');}
+  const dd=[...c.d].map(k=>PELK[k]).filter(x=>x.ficha!==p.id),fx=new Set(dd.map(x=>x.ficha).filter(Boolean));
+  const d=dd.sort((a,b)=>b.nivel-a.nivel).map(x=>'<a class="pill pdang" href="'+pelHref(x)+'">⚠ '+esc(x.es)+'</a>').join('');
+  const f=[...c.f].filter(id=>P[id]&&!fx.has(id)).map(id=>'<a class="pill" href="#p-'+id+'" data-tab="'+(hasLam(id)?'lam':'id')+'"><span class="dot" style="background:'+P[id].col+'"></span>'+esc(P[id].ca)+'</a>').join('');
+  if(!d&&!f)return '';
+  return sec('Se confunde con','<p class="sos-src">Toca para ver cómo distinguirlas. En rojo, plantas peligrosas.</p><div class="pills">'+d+f+'</div>');}
 function renderPel(k){const d=PELK[k];if(!d){$('v-peligro').innerHTML='<a class="back" href="#peligrosas">← Plantas peligrosas</a><p>No encontrada.</p>';return}
-  if(!CONF)buildConf();const fs=[...((CONF['#'+k]||{}).f||[])].filter(id=>P[id]);
+  if(!CONF)buildConf();const fs=[...((CONF['#'+k]||{}).f||[])].filter(id=>P[id]&&id!==d.ficha);
   $('v-peligro').innerHTML='<a class="back" href="#peligrosas">← Plantas peligrosas</a><div class="pel-h"><h2>'+esc(d.es)+(d.ca?' · '+esc(d.ca):'')+'</h2><p class="sci">'+esc(d.sci)+' · '+esc(d.fam)+'</p><span class="nivel n'+d.nivel+'">'+NIV[d.nivel]+'</span></div>'+(d.ficha&&P[d.ficha]?'<p><a class="sos-link" href="#p-'+d.ficha+'">Ver su ficha completa, con láminas</a></p>':'')+
   sec('Qué parte es tóxica','<p>'+esc(d.partes)+'</p>')+sec('Qué hace','<p>'+esc(d.efecto)+'</p>')+sec('Cómo reconocerla','<ul>'+d.rasgos.map(r=>'<li>'+esc(r)+'</li>').join('')+'</ul>')+sec('Dónde crece','<p>'+esc(d.hab)+'</p>')+
   (fs.length?sec('Se confunde con','<p class="sos-src">En sus fichas, la lámina «Qué evitar» y el apartado «Con qué se puede confundir» explican la diferencia.</p><div class="pills">'+fs.map(id=>'<a class="pill" href="#p-'+id+'" data-tab="'+(hasLam(id)?'lam':'id')+'"><span class="dot" style="background:'+P[id].col+'"></span>'+esc(P[id].ca)+' · '+esc(P[id].es)+'</a>').join('')+'</div>'):'')+
   '<p><a class="sos-link" href="#emergencia">¿Alguien se la ha comido? Qué hacer</a></p><p class="sos-src">Esta ficha sirve para reconocerla y evitarla, no para usarla.</p>';}
 function renderPels(){if(!CONF)buildConf();
-  $('v-peligrosas').innerHTML='<h2>Plantas peligrosas que se confunden</h2><p>Plantas tóxicas sin ficha propia que se parecen a alguna de las de la app. Aprende a reconocerlas antes de recoger nada.</p><p><a class="sos-link" href="#emergencia">⚠ Qué hacer en una emergencia</a></p>'+
+  $('v-peligrosas').innerHTML='<h2>Plantas peligrosas que se confunden</h2><p>Plantas tóxicas que se parecen a alguna de las de la app; las que tienen ficha completa se abren en ella. Aprende a reconocerlas antes de recoger nada.</p><p><a class="sos-link" href="#emergencia">⚠ Qué hacer en una emergencia</a></p>'+
   [3,2,1].map(n=>{const l=PELI.filter(d=>d.nivel===n);return l.length?'<h3>'+NIV[n]+'</h3><div class="pgrid">'+l.map(d=>{const fs=[...((CONF['#'+d.k]||{}).f||[])].filter(id=>P[id]);return '<a class="pcard" href="'+pelHref(d)+'"><b>'+esc(d.es)+'</b><i>'+esc(d.sci)+'</i>'+(fs.length?'<span>Se confunde con: '+fs.slice(0,4).map(id=>esc(P[id].es)).join(', ')+(fs.length>4?'…':'')+'</span>':'')+'</a>'}).join('')+'</div>':''}).join('');}
 const L=a=>Array.isArray(a)?a:[];
 const _renderFicha=renderFicha;renderFicha=function(p){_renderFicha(p);try{glMark(document.querySelector('#v-ficha .pane'))}catch(e){}};
