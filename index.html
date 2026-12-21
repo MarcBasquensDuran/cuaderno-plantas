@@ -454,6 +454,12 @@ main{padding:22px 0 60px}
       <p class="note">Abre el archivo en el navegador del ordenador y pulsa «Imprimir / Guardar PDF». Para pegar plantas, imprímelo en papel de 160–200 g.</p>
     </div>
   </div>
+  <div class="panel" id="lampanel" style="margin-top:22px" hidden>
+    <h2>Láminas sin conexión</h2>
+    <p class="note">Guarda todas las láminas en esta app para verlas sin cobertura. Son unos 35 MB: mejor con wifi. Se conservan cuando la app se actualiza.</p>
+    <p><button class="btn" type="button" id="lambtn">Guardar todas las láminas</button></p>
+    <p class="msg" id="lammsg" aria-live="polite"></p>
+  </div>
   <div class="two" style="margin-top:22px">
     <div class="panel">
       <h2>Versión sin conexión para el campo</h2>
@@ -1824,6 +1830,34 @@ if(LOCAL){phLoad().then(()=>drvAuto()).catch(()=>{});drvInit()}
 /* Instalable y sin conexión cuando se sirve desde su propia web (GitHub Pages). */
 if('serviceWorker' in navigator && location.protocol==='https:' && /github\.io$/.test(location.hostname)){
   addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+}
+/* Guardar todas las láminas en la app. El nombre de la caché debe coincidir con LAMINAS en sw.js. */
+if('caches' in window && 'serviceWorker' in navigator && location.protocol==='https:' && /github\.io$/.test(location.hostname) && Array.isArray(window.LAM_IDS)){
+  const btn=document.getElementById('lambtn'),msg=document.getElementById('lammsg'),NOMBRE='cuaderno-plantas-laminas';
+  const url=id=>new URL('ilus/'+encodeURIComponent(id)+'.js',location.href).href;
+  const faltan=async()=>{const c=await caches.open(NOMBRE);const hay=new Set((await c.keys()).map(r=>r.url));return LAM_IDS.filter(id=>!hay.has(url(id)))};
+  const pinta=async()=>{const f=await faltan(),t=LAM_IDS.length;
+    msg.textContent=f.length?'Guardadas '+(t-f.length)+' de '+t+' láminas.':'Las '+t+' láminas están guardadas: puedes verlas sin conexión.';
+    btn.textContent=f.length?(f.length<t?'Guardar las '+f.length+' que faltan':'Guardar todas las láminas'):'Volver a descargarlas';return f};
+  document.getElementById('lampanel').hidden=false;
+  pinta().catch(()=>{});
+  addEventListener('hashchange',()=>{if(!btn.disabled)pinta().catch(()=>{})});
+  btn.addEventListener('click',async()=>{
+    btn.disabled=true;let mal=0,hechas=0;
+    try{
+      if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
+      let cola=await faltan();if(!cola.length)cola=LAM_IDS.slice();
+      const total=cola.length,c=await caches.open(NOMBRE);
+      msg.textContent='Guardando 0 de '+total+'…';
+      const uno=async()=>{while(cola.length){const u=url(cola.shift());
+        try{const r=await fetch(u,{cache:'no-cache'});if(!r.ok)throw new Error(r.status);await c.put(u,r)}catch(e){mal++}
+        hechas++;msg.textContent='Guardando '+hechas+' de '+total+'…'}};
+      await Promise.all([uno(),uno(),uno(),uno()]);
+      await pinta();
+      if(mal)msg.textContent='No se han podido descargar '+mal+'. Comprueba la conexión y el espacio libre, y vuelve a pulsar. '+msg.textContent;
+    }catch(e){msg.textContent='No se han podido guardar las láminas. Comprueba la conexión y el espacio libre del móvil.'}
+    btn.disabled=false;
+  });
 }
 </script>
 </body>
