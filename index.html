@@ -86,7 +86,6 @@ main.wrap{padding-bottom:90px}
       <a href="#peligrosas" data-v="peligrosas">Peligrosas</a>
       <a href="#empezar" data-v="empezar">Cultivar desde cero</a>
       <a href="#huerto" data-v="huerto">Mi huerto</a>
-      <a href="#glosario" data-v="glosario">Glosario</a>
       <a href="#aprender" data-v="aprender">Aprender</a>
       <a href="#remedios" data-v="remedios">Remedios</a>
       <a href="#despensa" data-v="despensa">Despensa</a>
@@ -106,7 +105,7 @@ main{padding:22px 0 60px}
 .month p{margin:0 0 10px;color:var(--mute)}
 .pills{display:flex;flex-wrap:wrap;gap:8px}
 .pill{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);text-decoration:none;cursor:pointer}
-.pill[aria-pressed=true]{background:var(--leaf);color:var(--leafi);border-color:var(--leaf)}
+.pill[aria-pressed=true],.pill[aria-current=page]{background:var(--leaf);color:var(--leafi);border-color:var(--leaf)}
 .dot{width:12px;height:12px;border-radius:50%;flex:none;border:1px solid color-mix(in srgb,var(--ink) 25%,transparent)}
 .tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:10px}
 .tools input,.tools select{min-height:44px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--bg);color:var(--ink)}
@@ -322,6 +321,7 @@ main{padding:22px 0 60px}
 .qopts button.ok{border-color:var(--h);background:color-mix(in srgb,var(--h) 18%,var(--bg))}
 .qopts button.ko{border-color:var(--dang);background:color-mix(in srgb,var(--dang) 14%,var(--bg))}
 .qfb{margin-top:12px;padding:12px 14px;border-radius:10px;background:var(--sage)}
+#aptabs{margin:14px 0 18px}#pickbox .picks{max-height:320px;overflow:auto;border:1px solid var(--line);border-radius:10px;padding:4px 10px;margin-left:0}.picks input[type=checkbox]{flex:none}.apsec{border-top:1px solid var(--line);padding:10px 0}.apsec h4{margin:0 0 4px;font-size:17px;display:flex;justify-content:space-between;align-items:center;gap:8px}.apsec p{margin:0 0 6px}.apadd{border:1px dashed var(--line);background:none;color:var(--mute);border-radius:999px;padding:6px 12px;min-height:36px;font:600 14px/1 inherit;font-family:inherit;cursor:pointer;white-space:nowrap}.apnota{border-left:4px solid var(--flor);background:var(--sage);border-radius:0 10px 10px 0;padding:8px 12px;margin:6px 0}.apnota p{white-space:pre-wrap;margin:0 0 4px}.apnota small{color:var(--mute)}.apnota button{border:0;background:none;color:var(--ink);text-decoration:underline;min-height:36px;padding:4px 8px 4px 0;font:inherit;font-size:14px;cursor:pointer}.apform{display:grid;gap:8px;margin:8px 0}.apform label{display:grid;gap:4px;font-size:14px;color:var(--mute)}.apform input,.apform textarea,.apform select{width:100%;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--bg);color:var(--ink);font:inherit;font-size:16px}.apc{border:1px solid var(--line);border-radius:14px;margin:0 0 10px;background:var(--bg)}.apc>summary{cursor:pointer;padding:12px 14px;display:flex;gap:10px;align-items:center;justify-content:space-between;list-style:none;min-height:48px;font-weight:700;font-size:18px}.apc>summary::-webkit-details-marker{display:none}.apc>summary span:first-child{min-width:0;overflow-wrap:anywhere}.apc>summary>span:last-child{font-weight:600;font-size:13px;text-align:right;max-width:9.5em;flex:none}.apc>div{padding:0 14px 14px}.rk1{color:var(--h)}.rk2{color:light-dark(#8a5200,#f0b060)}.rk3,.rk4{color:light-dark(#b3261e,#ff8a80)}.apq{border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0}.apq button{display:block;width:100%;text-align:left;margin:6px 0;padding:10px 12px;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;cursor:pointer}.apq button.ok{border-color:#2f7d5b;background:rgba(47,125,91,.18)}.apq button.ko{border-color:#b3261e;background:rgba(179,38,30,.12)}
 .qtabs{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
 .flip{min-height:260px;cursor:pointer}
 .boxes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:8px 0 12px}
@@ -333,6 +333,17 @@ main{padding:22px 0 60px}
 .prow i b{position:absolute;inset:0 auto 0 0;background:var(--h);border-radius:4px}
 </style>
 <section class="view" id="v-aprender">
+  <div class="qtabs" id="aptabs" role="tablist" aria-label="Apartados de Aprender">
+    <a class="pill" href="#aprender" data-ap="curso">Microcurso</a>
+    <a class="pill" href="#aprender-activos" data-ap="activos">Principios activos</a>
+    <a class="pill" href="#aprender-palabras" data-ap="palabras">Palabras de farmacia</a>
+    <a class="pill" href="#glosario" data-ap="glosario">Palabras de botánica</a>
+    <a class="pill" href="#aprender-test" data-ap="test">Practicar</a>
+    <a class="pill" href="#aprender-apuntes" data-ap="apuntes">Mis apuntes</a>
+  </div>
+  <div id="ap-farma"></div>
+  <div id="v-glosario" hidden></div>
+  <div id="ap-test" hidden>
   <h2 style="font-size:34px">Aprender a reconocerlas</h2>
   <p class="lead">Practica con los rasgos de cada planta y con tus propias fotos. Las que fallas salen más a menudo hasta que las dominas.</p>
   <div class="qz">
@@ -352,6 +363,7 @@ main{padding:22px 0 60px}
       <p><button class="btn alt" type="button" id="qreset">Borrar progreso</button></p>
       <p class="msg" id="qmsg" aria-live="polite"></p>
     </div>
+  </div>
   </div>
 </section>
 
@@ -442,14 +454,17 @@ main{padding:22px 0 60px}
       <div role="radiogroup" aria-label="Qué plantas incluir">
         <label class="opt"><input type="radio" name="sc" value="known" checked> <span id="sc-known">Las que he conocido</span></label>
         <label class="opt"><input type="radio" name="sc" value="all"> Todas las plantas</label>
-        <label class="opt"><input type="radio" name="sc" value="pick"> Elegir una a una</label>
+        <label class="opt"><input type="radio" name="sc" value="pick"> Las que elija <span id="sc-pick"></span></label>
+        <label class="opt"><input type="radio" name="sc" value="none"> Ninguna: solo fichas en blanco</label>
       </div>
-      <div class="picks" id="picks" hidden></div>
+      <div id="pickbox" hidden><p style="display:flex;gap:8px;flex-wrap:wrap;margin:6px 0"><input type="search" id="pickq" placeholder="Buscar planta…" aria-label="Buscar planta para la guía" style="flex:1 1 180px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--bg);color:var(--ink);font-size:16px"><button class="btn alt sm" type="button" id="pickno">Quitar todas</button></p>
+      <div class="picks" id="picks"></div></div>
       <label class="opt"><input type="checkbox" id="xg" checked> Incluir página de normas, secado y prensado</label>
       <label class="opt"><input type="checkbox" id="xp" checked> Incluir mis fotos (hasta 2 por planta)</label>
       <label class="opt"><input type="checkbox" id="xr" checked> Incluir recetario (recetas, cantidades y sobredosis) de las plantas que ya lo tienen</label>
       <label class="opt"><input type="checkbox" id="xl" checked> Incluir láminas ilustradas (hoja, flor, tallo, raíz, fruto y qué evitar) de las plantas que ya las tienen</label>
-      <label class="opt"><input type="number" class="num" id="xb" min="0" max="20" value="2" aria-label="Fichas en blanco"> fichas en blanco para plantas nuevas</label>
+      <label class="opt"><input type="number" class="num" id="xb" min="0" max="20" value="0" aria-label="Fichas en blanco"> fichas en blanco para plantas nuevas</label>
+      <p id="xsum" style="font-weight:600" aria-live="polite"></p>
       <p><button class="btn" id="xbtn" type="button">Descargar guía de campo</button></p>
       <p class="msg" id="xmsg" aria-live="polite"></p>
       <p class="note">Abre el archivo en el navegador del ordenador y pulsa «Imprimir / Guardar PDF». Para pegar plantas, imprímelo en papel de 160–200 g.</p>
@@ -481,7 +496,7 @@ main{padding:22px 0 60px}
     </div>
     <div class="panel">
       <h2>Exportar e importar mis datos</h2>
-      <p class="note">Plantas conocidas, notas, despensa, situación personal y progreso de aprendizaje. Sirve de copia de seguridad y para pasar datos entre la versión sin conexión y la app.</p>
+      <p class="note">Plantas conocidas, notas, apuntes del curso, despensa, situación personal y progreso de aprendizaje. Sirve de copia de seguridad y para pasar datos entre la versión sin conexión y la app.</p>
       <p style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" type="button" id="expcopy">Copiar mis datos</button><button class="btn alt" type="button" id="expdl">Descargar copia (.json)</button></p>
       <label for="impta" style="display:block;font-size:14px;color:var(--mute);margin-top:10px">Pega aquí unos datos exportados</label>
       <textarea id="impta" rows="4" style="width:100%;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--bg);color:var(--ink);font-size:14px" placeholder='{"tipo":"cuaderno-plantas", ...}'></textarea>
@@ -681,7 +696,7 @@ main{padding:22px 0 60px}
 <section class="view" id="v-emergencia" aria-live="polite"></section>
 <section class="view" id="v-peligrosas"></section>
 <section class="view" id="v-peligro"></section>
-<section class="view" id="v-glosario"></section>
+
 <section class="view" id="v-empezar">
   <div class="prose">
     <h2>Cultivar desde cero</h2>
@@ -823,11 +838,12 @@ main{padding:22px 0 60px}
 <script src="confus.js"></script>
 <script src="fuentes.js"></script>
 <script src="cultivo.js"></script>
+<script src="farma.js"></script>
 <script src="ilus/index.js"></script>
 <script>
 {
 /* versión sin conexión: siembra los datos incluidos la primera vez */
-try{const O=window.__OFFLINE;if(O&&O.stamp&&localStorage.getItem('cpm-offline-seed')!==O.stamp){if(O.recs)localStorage.setItem('cpm-recs-v1',JSON.stringify(O.recs));if(O.perfil)localStorage.setItem('cpm-perfil-v1',JSON.stringify(O.perfil));if(O.desp)localStorage.setItem('cpm-despensa-v1',JSON.stringify(O.desp));if(O.quiz)localStorage.setItem('cpm-quiz-v1',JSON.stringify(O.quiz));localStorage.setItem('cpm-offline-seed',O.stamp)}}catch(e){}
+try{const O=window.__OFFLINE;if(O&&O.stamp&&localStorage.getItem('cpm-offline-seed')!==O.stamp){if(O.recs)localStorage.setItem('cpm-recs-v1',JSON.stringify(O.recs));if(O.perfil)localStorage.setItem('cpm-perfil-v1',JSON.stringify(O.perfil));if(O.desp)localStorage.setItem('cpm-despensa-v1',JSON.stringify(O.desp));if(O.quiz)localStorage.setItem('cpm-quiz-v1',JSON.stringify(O.quiz));if(O.apuntes)localStorage.setItem('cpm-apuntes-v1',JSON.stringify(O.apuntes));localStorage.setItem('cpm-offline-seed',O.stamp)}}catch(e){}
 const MES=['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
 const MESL=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
 const TAGS={dig:'Digestiva',resp:'Respiratoria',rel:'Relajante',piel:'Piel y heridas',diu:'Diurética',cor:'Corazón y circulación',coc:'Se puede comer',huerto:'Huerto',frutal:'Frutal',toxica:'Tóxica',madera:'Madera'};
@@ -1232,12 +1248,25 @@ function renderList(){
 }
 function renderCal(){const row=p=>'<tr class="u-'+useOf(p)+'"><td class="un"><a href="#p-'+p.id+'"><span class="dot" style="background:'+p.col+';display:inline-block;margin-right:6px"></span>'+esc(p.ca)+'</a></td>'+MES.map((m,i)=>{const n=i+1;return '<td class="c '+(p.harv.includes(n)?'h ':'')+(p.flor.includes(n)?'f ':'')+(n===NOW?'now':'')+'"><span></span></td>'}).join('')+'</tr>';
   $('cal').innerHTML='<table><thead><tr><th>Planta</th>'+MES.map((m,i)=>'<th class="'+(i+1===NOW?'now':'')+'">'+m+'</th>').join('')+'</tr></thead><tbody>'+Object.keys(USES).map(u=>{const ps=PL.filter(p=>useOf(p)===u);return ps.length?'<tr class="ug u-'+u+'"><td colspan="13"><span aria-hidden="true">'+USES[u][0]+'</span> '+USES[u][1]+' ('+ps.length+')</td></tr>'+ps.map(row).join(''):''}).join('')+'</tbody></table>'}
+/* selección para la guía de campo: se guarda, para que no se pierda al cambiar de pantalla o recargar */
+const LSG='cpm-guia-v1';let GSEL=new Set();
+try{const g=JSON.parse(localStorage.getItem(LSG)||'{}')||{};GSEL=new Set((Array.isArray(g.ids)?g.ids:[]).filter(i=>P[i]));setTimeout(()=>{setGmode(g.modo==='all'||g.modo==='pick'||g.modo==='none'?g.modo:'known');pintaGuia()},0)}catch(e){}
+const gmode=()=>document.querySelector('input[name=sc]:checked').value;
+function setGmode(m){const i=document.querySelector('input[name=sc][value="'+m+'"]');if(i)i.checked=true}
+const saveGuia=()=>{try{localStorage.setItem(LSG,JSON.stringify({ids:[...GSEL],modo:gmode()}))}catch(e){}};
+const guiaList=()=>{const m=gmode();return m==='all'?PL:m==='known'?known():m==='none'?[]:PL.filter(p=>GSEL.has(p.id))};
+const nBlank=()=>Math.max(0,Math.min(20,parseInt($('xb').value,10)||0));
+function pintaGuia(){const l=guiaList(),b=nBlank(),m=gmode(),n=l.length;
+  $('pickbox').hidden=m!=='pick';$('sc-pick').textContent='('+GSEL.size+')';
+  const nom=l.slice(0,6).map(p=>p.ca).join(', ')+(n>6?' y '+(n-6)+' más':'');
+  $('xsum').textContent=n?'Se descargarán '+n+(n===1?' planta: ':' plantas: ')+nom+(b?', y '+b+(b===1?' ficha':' fichas')+' en blanco':'')+'.':m==='none'?(b?'Se descargarán '+b+(b===1?' ficha':' fichas')+' en blanco.':'Pon cuántas fichas en blanco quieres.'):m==='known'?'No has marcado ninguna planta como conocida. Elige «Las que elija» para escogerlas.':'Aún no has elegido ninguna planta.';
+  $('xbtn').textContent=n?'Descargar guía ('+n+(n===1?' planta)':' plantas)'):'Descargar guía de campo'}
 function renderHerb(){
   const k=known();
   $('known').innerHTML=k.length?k.map(p=>{const r=recs[p.id];return '<li><a href="#p-'+p.id+'">'+esc(p.ca)+'</a><small>'+[fdate(r.date),r.place].filter(Boolean).map(esc).join(' · ')+'</small>'+(r.notes?'<small>'+esc(r.notes)+'</small>':'')+'</li>'}).join(''):'<li class="note">Aún no has marcado ninguna. Abre una ficha y pulsa «La he conocido» cuando la encuentres en el campo.</li>';
   $('sc-known').textContent='Las que he conocido ('+k.length+')';
-  const pk=$('picks');const sel=new Set([...pk.querySelectorAll('input:checked')].map(i=>i.value));
-  pk.innerHTML=PL.map(p=>'<label class="opt"><input type="checkbox" value="'+p.id+'"'+(sel.has(p.id)?' checked':'')+'> '+esc(p.ca)+'</label>').join('');
+  $('picks').innerHTML=PL.slice().sort((a,b)=>GSEL.has(b.id)-GSEL.has(a.id)).map(p=>'<label class="opt" data-pn="'+esc(norm(p.ca+' '+p.es))+'"><input type="checkbox" value="'+p.id+'"'+(GSEL.has(p.id)?' checked':'')+'> '+esc(p.ca)+' <small style="color:var(--mute)">'+esc(p.es.split(' (')[0])+'</small></label>').join('');
+  pintaGuia();
 }
 function sec(t,b){return '<h3>'+t+'</h3>'+b}
 function huertoHTML(p){
@@ -1310,7 +1339,7 @@ function maderaHTML(p){const m=p.madera;if(!m)return '';
   '<p class="hwarn">Todo serrín es dañino si se respira a menudo. El de las maderas duras de árboles de hoja ancha (haya, roble, almez, falsa acacia y la mayoría de frondosas) está clasificado como cancerígeno para la nariz y los senos nasales. Trabaja con aspiración y mascarilla FFP2 o, mejor, FFP3, y limpia con aspirador, no con escoba.</p>'+
   '<p class="sos-src">Datos orientativos: la madera cambia mucho según el árbol, el sitio y el secado. Cuando no hay un dato fiable, se dice.</p>';}
 function peligroHTML(p){const g=p.peligro;if(!g)return '';
-  return sec('Qué partes son tóxicas','<p>'+esc(g.partes)+'</p>')+sec('Qué la hace tóxica','<p>'+esc(g.sustancia)+'</p>')+
+  return sec('Qué partes son tóxicas','<p>'+esc(g.partes)+'</p>')+sec('Qué la hace tóxica','<p>'+esc(g.sustancia)+'</p>'+activosDe(p,true))+
   sec('Síntomas','<p>'+esc(g.sintomas)+'</p><p><b>Cuándo aparecen:</b> '+esc(g.tiempo)+'</p>')+
   (g.piel?sec('Si toca la piel o los ojos','<p>'+esc(g.piel)+'</p>'):'')+
   sec('Si alguien se la ha comido','<ol>'+L(g.auxilios).map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol><div class="tcalls"><a class="tcall" href="tel:+34915620420">Información Toxicológica <span class="nw">91 562 04 20</span><small>24 horas</small></a><a class="tcall r" href="tel:112">112<small>Si cuesta respirar, no responde o convulsiona</small></a></div><p><a class="sos-link" href="#emergencia-'+esc(p.id)+'">Abrir la pantalla de emergencia con esta planta</a></p>')+
@@ -1320,7 +1349,7 @@ function renderFicha(p){
   const r=recs[p.id]||{};
   const panes={
     id:sec('Rasgos clave','<ul>'+p.keys.map(k=>'<li>'+esc(k)+'</li>').join('')+'</ul>')+sec('Dónde vive','<p>'+esc(p.hab)+'</p>')+sec('Con qué se puede confundir','<p>'+esc(p.conf)+'</p>')+confHTML(p)+sec('Floración','<p>'+(p.flor.length?p.flor.map(n=>MESL[n-1]).join(', '):((p.tr&&p.tr.porte||[]).includes('sinflor')?'No florece: se reproduce por esporas':'En nuestro clima casi nunca florece'))+'.</p>'),
-    rec:sec('Parte que se usa','<p>'+esc(p.parts)+'. Época de recolección: '+p.harv.map(n=>MESL[n-1]).join(', ')+'.</p>')+sec('Cómo recolectar','<p>'+esc(p.rec)+'</p>')+sec('Cómo preparar','<p>'+esc(p.prep)+'</p>')+usosHTML(p),
+    rec:sec('Parte que se usa','<p>'+esc(p.parts)+'. Época de recolección: '+p.harv.map(n=>MESL[n-1]).join(', ')+'.</p>')+sec('Cómo recolectar','<p>'+esc(p.rec)+'</p>')+sec('Cómo preparar','<p>'+esc(p.prep)+'</p>')+usosHTML(p)+activosDe(p),
     cult:cultivoHTML(p),
     cul:sec('Conocimiento y cultura','<p>'+esc(p.cul)+'</p>')+sec('Familia','<p>'+esc(p.fam)+'</p>'),
     rem:REM[p.id]?remHTML(REM[p.id],solCoc(p)):'',
@@ -1338,7 +1367,7 @@ function renderFicha(p){
   $('v-ficha').innerHTML='<a class="back" href="#plantas">← Todas las plantas</a><div class="fhead"><div><h2>'+esc(p.ca)+'</h2><p class="es">'+esc(p.es)+'</p><p class="sci">'+esc(p.sci)+' · '+esc(p.fam)+'</p><p class="meta" style="margin:8px 0 0">'+ubadge(p)+use2(p)+'</p></div><span class="swatch" style="background:'+p.col+'" title="Color de la flor"></span></div>'+
   '<div class="fbody"><div>'+strip(p)+banner(p)+'<div class="prec'+(p.risk===3||isTox(p)?' r3':'')+'"><b>'+riskL(p)+'</b>'+esc(p.prec)+((isTox(p)||p.risk>=2||/PELIGRO|MORTAL/.test(p.conf||'')||/112/.test((p.huerto&&p.huerto.toxico)||''))?' <a class="sos-link" href="#emergencia-'+esc(p.id)+'">¿Alguien se la ha comido? Qué hacer</a>':'')+'</div><div class="tabs" role="tablist">'+T.map(([k,v])=>'<button type="button" role="tab" data-tab="'+k+'" aria-selected="'+(tab===k)+'">'+v+'</button>').join('')+'</div><div class="pane" role="tabpanel">'+panes[tab]+'</div>'+fuentesHTML(p)+'</div>'+
   '<div class="side"><div class="panel"><h2 style="font-size:22px">Mi herbario</h2><form id="rf"><label class="opt" style="margin:0;color:var(--ink);font-size:16px"><input type="checkbox" id="f-known"'+(r.known?' checked':'')+'> La he conocido</label><label for="f-date">Fecha</label><input type="date" id="f-date" value="'+esc(r.date||'')+'"><label for="f-place">Lugar</label><input type="text" id="f-place" placeholder="Ej.: Montsant, camino de la ermita" value="'+esc(r.place||'')+'"><label for="f-notes">Notas</label><textarea id="f-notes" rows="3">'+esc(r.notes||'')+'</textarea><p><button class="btn" type="submit">Guardar</button></p><p class="msg" id="fmsg" aria-live="polite"></p></form></div>'+
-  photoPanel(p)+'<div class="panel"><h2 style="font-size:22px">Ver más</h2>'+(isTox(p)?'':'<p><a class="pill" href="#despensa" data-dpre="'+p.id+'">Añadir a mi despensa</a></p>')+'<div class="links"><a class="pill" href="https://www.google.com/search?tbm=isch&q='+sq+'" target="_blank" rel="noopener">Fotos para identificarla</a><a class="pill" href="https://es.wikipedia.org/w/index.php?search='+sq+'" target="_blank" rel="noopener">Wikipedia</a></div></div></div></div>';
+  photoPanel(p)+'<div class="panel"><h2 style="font-size:22px">Ver más</h2>'+'<p><button class="pill" type="button" data-guia="'+p.id+'" aria-pressed="'+GSEL.has(p.id)+'">'+(GSEL.has(p.id)?'✓ En mi guía de campo':'Añadir a mi guía de campo')+'</button></p>'+(isTox(p)?'':'<p><a class="pill" href="#despensa" data-dpre="'+p.id+'">Añadir a mi despensa</a></p>')+'<div class="links"><a class="pill" href="https://www.google.com/search?tbm=isch&q='+sq+'" target="_blank" rel="noopener">Fotos para identificarla</a><a class="pill" href="https://es.wikipedia.org/w/index.php?search='+sq+'" target="_blank" rel="noopener">Wikipedia</a></div></div></div></div>';
 }
 
 /* --- emergencia: funciona sin conexión (todo está en esta página) --- */
@@ -1395,6 +1424,93 @@ function glMark(root){if(!root)return;const used=new Set();const w=document.crea
 function glShow(k){loadGlos().then(()=>{const g=(window.GLOS||[]).find(x=>x.k===k);if(!g)return;$('glbody').innerHTML='<h2 id="gldt">'+esc(g.t)+'</h2>'+g.svg+'<p>'+esc(g.d)+'</p><p><a class="sos-link" href="#glosario">Ver todo el glosario</a></p>';const d=$('gldlg');if(d.showModal)d.showModal();else d.setAttribute('open','')}).catch(()=>{})}
 function renderGlos(){$('v-glosario').innerHTML='<h2>Glosario</h2><p>Las palabras de botánica que salen en las fichas, con un dibujo. En las fichas, las palabras subrayadas con puntos se pueden tocar.</p><div id="glgrid"><p>Cargando…</p></div>';
   loadGlos().then(()=>{$('glgrid').innerHTML='<div class="ggrid">'+window.GLOS.map(g=>'<div class="gterm" id="g-'+esc(g.k.replace(/\s/g,'-'))+'">'+g.svg+'<h3>'+esc(g.t)+'</h3><p>'+esc(g.d)+'</p></div>').join('')+'</div>'}).catch(()=>{$('glgrid').innerHTML='<p>No se ha podido cargar el glosario. Comprueba la conexión.</p>'})}
+
+/* --- Aprender: microcurso, principios activos, palabras y apuntes propios --- */
+const FA=window.FARMA||{secc:[],grupos:{},riesgo:{},lecc:[],pa:[],pt:[]};
+const LSA='cpm-apuntes-v1';let AP={},adoc=null; // id → {k:'nota'|'ficha'|'termino'|'leido', u:fecha, del?:true, …}
+try{const x=JSON.parse(localStorage.getItem(LSA)||'{}');if(x&&typeof x==='object')AP=x}catch(e){}
+const apLocal=()=>{try{localStorage.setItem(LSA,JSON.stringify(AP));return true}catch(e){return false}};
+async function apSave(){const ok=apLocal();if(adoc)try{await adoc.set({j:JSON.stringify(AP)})}catch(e){}return ok}
+function apMerge(n){let c=0;if(!n||typeof n!=='object')return 0;for(const id in n){const a=n[id];if(!/^[\w-]{1,60}$/.test(id)||!a||typeof a!=='object'||!['nota','ficha','termino','leido'].includes(a.k)||!(+a.u>0))continue;if(!AP[id]||+a.u>+AP[id].u){AP[id]=a;c++}}return c}
+const apList=k=>Object.entries(AP).filter(([,a])=>a.k===k&&!a.del).map(([id,a])=>Object.assign({id},a));
+const apNew=()=>'a'+hzId();
+const linkify=t=>esc(t).replace(/https?:\/\/[^\s<]+/g,u=>'<a href="'+u+'" target="_blank" rel="noopener">'+u.slice(0,60)+(u.length>60?'…':'')+'</a>');
+let apForm='',apDel='',apQ='',apG='',apR={};
+const misPA=()=>apList('ficha').map(f=>({id:f.id,t:f.t,g:f.g,r:+f.r||2,mia:1,pl:Array.isArray(f.pl)?f.pl:[],s:f.s||{}}));
+const todosPA=()=>FA.pa.concat(misPA());
+const rkTxt=x=>'<span class="rk'+x.r+'">'+(x.r===4?'☠ ':'')+esc(FA.riesgo[x.r]||'')+'</span>';
+function activosDe(p,solo){const l=todosPA().filter(x=>x.pl.includes(p.id));if(!l.length)return '';
+  const b='<div class="pills">'+l.map(x=>'<a class="pill" href="#activo-'+x.id+'">'+esc(x.t)+'</a>').join('')+'</div>';
+  return solo?b:sec('Principios activos principales',b+'<p class="note">Toca uno para ver qué hace, cómo se usa y con qué no mezclarlo.</p>')}
+/* apuntes de un subapartado: ref = 'activo:taninos' o 'leccion:dosis'; sec = clave del subapartado */
+function apNotas(ref,sc){return apList('nota').filter(n=>n.ref===ref&&n.sec===sc).sort((a,b)=>a.u-b.u)}
+function notaHTML(n){if(apForm==='e:'+n.id)return formNota(n);
+  return '<div class="apnota">'+(n.tit?'<b>'+esc(n.tit)+'</b>':'')+'<p>'+linkify(n.txt)+'</p>'+(n.src?'<small>Fuente: '+linkify(n.src)+'</small><br>':'')+'<button type="button" data-apedit="'+n.id+'">Editar</button><button type="button" data-apdel="'+n.id+'">'+(apDel===n.id?'¿Seguro? Borrar':'Borrar')+'</button></div>'}
+function formNota(n,ref,sc){const tit=(n&&n.tit!==undefined)||sc==='+';
+  return '<form class="apform" data-apf="nota" data-id="'+(n?n.id:'')+'" data-ref="'+esc(ref||(n&&n.ref)||'')+'" data-sec="'+esc(sc||(n&&n.sec)||'')+'">'+(tit?'<label>Título del subapartado<input name="tit" required maxlength="80" value="'+esc(n&&n.tit||'')+'" placeholder="Ej.: Cómo lo explicó la farmacéutica"></label>':'')+'<label>Apunte<textarea name="txt" rows="4" required placeholder="Lo que has aprendido, con tus palabras">'+esc(n&&n.txt||'')+'</textarea></label><label>De dónde lo has sacado (opcional)<input name="src" maxlength="300" value="'+esc(n&&n.src||'')+'" placeholder="Libro, web, persona…"></label><p style="display:flex;gap:8px;margin:0"><button class="btn sm" type="submit">Guardar</button><button class="btn alt sm" type="button" data-apx="1">Cancelar</button></p></form>'}
+function subsec(ref,k,t,html){const key='n:'+ref+'|'+k;
+  return '<div class="apsec"><h4><span>'+esc(t)+'</span><button class="apadd" type="button" data-apnew="'+esc(key)+'" aria-label="Añadir un apunte a: '+esc(t)+'">＋ Apunte</button></h4>'+html+apNotas(ref,k).map(notaHTML).join('')+(apForm===key?formNota(null,ref,k):'')+'</div>'}
+function extras(ref){const key='n:'+ref+'|+';return apNotas(ref,'+').map(n=>'<div class="apsec">'+notaHTML(n)+'</div>').join('')+(apForm===key?formNota(null,ref,'+'):'<p style="margin:10px 0 0"><button class="apadd" type="button" data-apnew="'+esc(key)+'">＋ Nuevo subapartado</button></p>')}
+function paCuerpo(x){const ref='activo:'+x.id;
+  return FA.secc.map(([k,t])=>{const d=x.mia?x.s[k]:x[k];return subsec(ref,k,t,d?'<p>'+(x.mia?linkify(d).replace(/\n/g,'<br>'):esc(d))+'</p>':'<p class="note">Vacío: añade lo que vayas aprendiendo.</p>')}).join('')+
+  (x.pl.length?'<div class="apsec"><h4>Plantas que lo llevan</h4><div class="pills">'+x.pl.filter(i=>P[i]).map(i=>'<a class="pill u-'+useOf(P[i])+'" href="#p-'+i+'"><span class="dot" style="background:'+P[i].col+'"></span>'+esc(P[i].es.split(' (')[0])+'</a>').join('')+'</div></div>':'')+extras(ref)+
+  (x.mia?'<p style="margin:12px 0 0"><button class="btn alt sm" type="button" data-apfe="'+x.id+'">Editar esta ficha</button> <button class="btn alt sm" type="button" data-apdel="'+x.id+'">'+(apDel===x.id?'¿Seguro? Borrar':'Borrar')+'</button></p>':'')}
+function formFicha(f){const s=f?f.s||{}:{},pl=f&&f.pl||[];
+  return '<form class="apform panel" data-apf="ficha" data-id="'+(f?f.id:'')+'"><b>'+(f?'Editar ficha':'Nuevo principio activo')+'</b><label>Nombre<input name="t" required maxlength="80" value="'+esc(f&&f.t||'')+'"></label><label>Grupo<select name="g">'+Object.entries(FA.grupos).map(([k,v])=>'<option value="'+k+'"'+(f&&f.g===k?' selected':'')+'>'+v[1]+'</option>').join('')+'</select></label><label>Precaución<select name="r">'+Object.entries(FA.riesgo).map(([k,v])=>'<option value="'+k+'"'+((f?+f.r:2)===+k?' selected':'')+'>'+v+'</option>').join('')+'</select></label>'+FA.secc.map(([k,t])=>'<label>'+t+'<textarea name="s_'+k+'" rows="2">'+esc(s[k]||'')+'</textarea></label>').join('')+
+  '<details><summary style="cursor:pointer;min-height:40px">Plantas que lo llevan</summary><div class="picks" style="margin-left:0">'+PL.map(p=>'<label class="opt" style="display:flex;color:var(--ink)"><input type="checkbox" name="pl" value="'+p.id+'" style="width:auto"'+(pl.includes(p.id)?' checked':'')+'> '+esc(p.es.split(' (')[0])+'</label>').join('')+'</div></details><p style="display:flex;gap:8px;margin:0"><button class="btn sm" type="submit">Guardar</button><button class="btn alt sm" type="button" data-apx="1">Cancelar</button></p></form>'}
+function vActivos(abre){const nq=norm(apQ);
+  const l=todosPA().filter(x=>(!apG||x.g===apG)&&(!nq||norm(x.t+' '+(x.que||'')+' '+x.pl.map(i=>P[i]?P[i].es+' '+P[i].ca:'').join(' ')).includes(nq)));
+  const card=x=>'<details class="apc" id="ac-'+x.id+'" data-ac="'+x.id+'"'+(abre===x.id?' open':'')+'><summary><span>'+(FA.grupos[x.g]?FA.grupos[x.g][0]:'')+' '+esc(x.t)+(x.mia?' <small>(mía)</small>':'')+'</span>'+rkTxt(x)+'</summary><div>'+(apForm==='f:'+x.id?formFicha(AP[x.id]&&Object.assign({id:x.id},AP[x.id])):paCuerpo(x))+'</div></details>';
+  return '<h2>Principios activos</h2><p class="lead">Qué lleva cada planta, qué hace y con qué cuidado. Busca por sustancia o por planta.</p><p><input type="search" id="apq" value="'+esc(apQ)+'" placeholder="Ej.: taninos, manzanilla…" aria-label="Buscar principio activo o planta" style="width:100%;max-width:420px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--bg);color:var(--ink);font-size:16px"></p><div class="pills" style="margin-bottom:12px"><button class="pill" type="button" data-apg="" aria-pressed="'+(!apG)+'">Todos</button>'+Object.entries(FA.grupos).map(([k,v])=>'<button class="pill" type="button" data-apg="'+k+'" aria-pressed="'+(apG===k)+'">'+v[0]+' '+v[1]+'</button>').join('')+'</div><div id="aplist">'+(l.map(card).join('')||'<p class="empty">Nada coincide.</p>')+'</div>'+(apForm==='f:nueva'?formFicha(null):'<p><button class="btn" type="button" data-apfe="nueva">＋ Añadir un principio activo</button></p>')+
+  '<p class="note">Resumen para aprender, no para recetarse. Las categorías de la EMA se han resumido; las cantidades de cada planta están en su ficha. Ante la duda, tu farmacéutico.</p>'}
+function vCurso(abre){const hechas=FA.lecc.filter(l=>AP['l_'+l.id]&&!AP['l_'+l.id].del).length;
+  return '<h2>Microcurso: entender los principios activos</h2><p class="lead">Diez lecciones de unos 5 minutos. Haz una cada día, en orden. En cada subapartado puedes ir añadiendo tus apuntes.</p><p><b>'+hechas+' de '+FA.lecc.length+' lecciones leídas</b></p>'+
+  FA.lecc.map(l=>{const ok=AP['l_'+l.id]&&!AP['l_'+l.id].del,ref='leccion:'+l.id;return '<details class="apc" id="lc-'+l.id+'" data-lc="'+l.id+'"'+(abre===l.id?' open':'')+'><summary><span>'+esc(l.t)+'</span><span class="'+(ok?'rk1':'')+'">'+(ok?'✓ Leída':l.min+' min')+'</span></summary><div>'+l.s.map(([k,t,d])=>subsec(ref,k,t,'<p>'+esc(d)+'</p>')).join('')+extras(ref)+
+    '<h3 style="margin-top:16px">Compruébalo</h3>'+l.test.map((q,i)=>{const k=l.id+i,a=apR[k];return '<div class="apq"><b>'+esc(q.q)+'</b>'+q.o.map((o,j)=>'<button type="button" data-apr="'+k+'|'+j+'"'+(a!==undefined?' disabled':'')+' class="'+(a===undefined?'':j===q.c?'ok':j===a?'ko':'')+'">'+esc(o)+'</button>').join('')+(a!==undefined?'<p style="margin:8px 0 0"><b>'+(a===q.c?'¡Bien!':'No.')+'</b> '+esc(q.x)+'</p>':'')+'</div>'}).join('')+
+    '<p><button class="btn'+(ok?' alt':'')+'" type="button" data-aplee="'+l.id+'">'+(ok?'Marcar como no leída':'Marcar como leída')+'</button></p></div></details>'}).join('')}
+function vPalabras(){const mias=apList('termino').map(t=>[t.t,t.d,t.id]);const l=FA.pt.concat(mias).sort((a,b)=>a[0].localeCompare(b[0],'es'));
+  return '<h2>Palabras de farmacia</h2><p class="lead">Las que salen en los prospectos y las monografías.</p>'+(apForm==='t:nueva'?formTerm(null):'<p><button class="btn" type="button" data-apte="nueva">＋ Añadir una palabra</button></p>')+
+  l.map(([t,d,id])=>id&&apForm==='t:'+id?formTerm(Object.assign({id},AP[id])):subsec('palabra:'+(id||t),'d',t+(id?' (mía)':''),'<p>'+linkify(d)+'</p>'+(id?'<div class="apnota" style="background:none;border:0;padding:0"><button type="button" data-apte="'+id+'">Editar</button><button type="button" data-apdel="'+id+'">'+(apDel===id?'¿Seguro? Borrar':'Borrar')+'</button></div>':''))).join('')}
+function formTerm(t){return '<form class="apform panel" data-apf="termino" data-id="'+(t?t.id:'')+'"><label>Palabra<input name="t" required maxlength="80" value="'+esc(t&&t.t||'')+'"></label><label>Qué significa<textarea name="d" rows="3" required>'+esc(t&&t.d||'')+'</textarea></label><p style="display:flex;gap:8px;margin:0"><button class="btn sm" type="submit">Guardar</button><button class="btn alt sm" type="button" data-apx="1">Cancelar</button></p></form>'}
+const refNom=ref=>{const [k,i]=[ref.slice(0,ref.indexOf(':')),ref.slice(ref.indexOf(':')+1)];if(k==='activo'){const x=todosPA().find(y=>y.id===i);return x?['#activo-'+i,x.t]:null}if(k==='leccion'){const l=FA.lecc.find(y=>y.id===i);return l?['#leccion-'+i,l.t]:null}return ['#aprender-palabras',AP[i]?AP[i].t:i]};
+function vApuntes(){const n=apList('nota').sort((a,b)=>b.u-a.u),f=misPA(),t=apList('termino');
+  return '<h2>Mis apuntes</h2><p class="lead">Todo lo que has añadido, en un solo sitio. Se escribe dentro de cada lección, principio activo o palabra, con el botón «＋ Apunte».</p><p>'+n.length+(n.length===1?' apunte':' apuntes')+' · '+f.length+(f.length===1?' ficha propia':' fichas propias')+' · '+t.length+(t.length===1?' palabra propia':' palabras propias')+'</p>'+
+  (f.length?'<div class="pills">'+f.map(x=>'<a class="pill" href="#activo-'+x.id+'">'+esc(x.t)+'</a>').join('')+'</div>':'')+
+  (n.length?n.map(x=>{const r=refNom(x.ref);return '<div class="apsec"><h4>'+(r?'<a href="'+esc(r[0])+'">'+esc(r[1])+'</a>':'Apunte suelto')+'</h4>'+notaHTML(x)+'</div>'}).join(''):'<p class="empty">Todavía no hay apuntes.</p>')+
+  '<p class="note">Se guardan '+(adoc?'en tu cuenta de Claude.':'en este dispositivo.')+' Para pasarlos a otro móvil o tener copia: «Mi herbario» → «Exportar mis datos».</p>'}
+let apVista='curso',apAbre='';
+function renderAprender(h,keep){
+  const sub=h==='glosario'?'glosario':h.startsWith('activo-')?'activos':h.startsWith('leccion-')?'curso':h.startsWith('aprender-')?h.slice(9):'curso';
+  const v=['curso','activos','palabras','glosario','test','apuntes'].includes(sub)?sub:'curso';
+  if(keep&&v===apVista&&apForm&&document.activeElement&&document.activeElement.closest&&document.activeElement.closest('.apform'))return;
+  if(!keep){apForm='';apDel='';apAbre=h.startsWith('activo-')?h.slice(7):h.startsWith('leccion-')?h.slice(8):'';if(h.startsWith('activo-')){apQ='';apG=''}}
+  apVista=v;pintaAp();
+  if(!keep){const e=apAbre&&$((v==='activos'?'ac-':'lc-')+apAbre);if(e)e.scrollIntoView();else window.scrollTo(0,0)}
+}
+function pintaAp(){const v=apVista;
+  document.querySelectorAll('#aptabs [data-ap]').forEach(a=>{if(a.dataset.ap===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  $('v-glosario').hidden=v!=='glosario';$('ap-test').hidden=v!=='test';$('ap-farma').hidden=v==='glosario'||v==='test';
+  if(v==='glosario'){renderGlos();return}if(v==='test')return;
+  $('ap-farma').innerHTML=v==='curso'?vCurso(apAbre):v==='activos'?vActivos(apAbre):v==='palabras'?vPalabras():vApuntes()}
+$('ap-farma').addEventListener('toggle',e=>{const d=e.target;if(!d.matches||!d.matches('.apc'))return;const id=d.dataset.ac||d.dataset.lc;if(d.open)apAbre=id;else if(apAbre===id)apAbre=''},true);
+$('ap-farma').addEventListener('input',e=>{if(e.target.id!=='apq')return;apQ=e.target.value;const c=e.target.selectionStart;pintaAp();const i=$('apq');i.focus();try{i.setSelectionRange(c,c)}catch(x){}});
+$('ap-farma').addEventListener('click',async e=>{const t=e.target.closest('button');if(!t||t.type==='submit')return;const d=t.dataset;
+  const foco=()=>{const f=$('ap-farma').querySelector('.apform input,.apform textarea');if(f)f.focus()};
+  if(d.apnew!==undefined){apForm=d.apnew;pintaAp();foco()}
+  else if(d.apedit){apForm='e:'+d.apedit;pintaAp();foco()}
+  else if(d.apfe){apForm='f:'+d.apfe;if(d.apfe!=='nueva')apAbre=d.apfe;pintaAp();foco()}
+  else if(d.apte){apForm='t:'+d.apte;pintaAp();foco()}
+  else if(d.apx){apForm='';pintaAp()}
+  else if(d.apg!==undefined){apG=d.apg;pintaAp()}
+  else if(d.apdel){if(apDel!==d.apdel){apDel=d.apdel;pintaAp()}else{apDel='';AP[d.apdel]={k:AP[d.apdel].k,u:Date.now(),del:true};await apSave();pintaAp()}}
+  else if(d.apr){const i=d.apr.lastIndexOf('|');apR[d.apr.slice(0,i)]=+d.apr.slice(i+1);pintaAp()}
+  else if(d.aplee){const k='l_'+d.aplee,on=AP[k]&&!AP[k].del;AP[k]=Object.assign({k:'leido',u:Date.now()},on?{del:true}:{});const n=FA.lecc.findIndex(l=>l.id===d.aplee);if(!on&&FA.lecc[n+1])apAbre=FA.lecc[n+1].id;await apSave();pintaAp();const el=$('lc-'+apAbre);if(!on&&el)el.scrollIntoView()}});
+$('ap-farma').addEventListener('submit',async e=>{const f=e.target.closest('[data-apf]');if(!f)return;e.preventDefault();const g=new FormData(f),k=f.dataset.apf,id=f.dataset.id||apNew();const v=n=>String(g.get(n)||'').trim();let o;
+  if(k==='nota'){o={k,ref:f.dataset.ref,sec:f.dataset.sec,txt:v('txt'),src:v('src')};if(g.has('tit'))o.tit=v('tit');if(!o.txt)return}
+  else if(k==='ficha'){const s={};FA.secc.forEach(([c])=>{const x=v('s_'+c);if(x)s[c]=x});o={k,t:v('t'),g:v('g'),r:+v('r'),s,pl:g.getAll('pl')};if(!o.t)return;apAbre=id;apG='';apQ=''}
+  else{o={k,t:v('t'),d:v('d')};if(!o.t||!o.d)return}
+  o.u=Date.now();AP[id]=o;apForm='';const ok=await apSave();pintaAp();if(!ok&&!adoc)alertaAp()});
+function alertaAp(){const p=document.createElement('p');p.className='hwarn';p.textContent='No se ha podido guardar en este navegador: puede estar lleno o en modo privado. Copia el texto antes de salir.';$('ap-farma').prepend(p)}
 
 /* --- Mi huerto: bancales, cultivos, tareas, vecinos y rotación (en este dispositivo; se exporta con «Mis datos») --- */
 const LSH='cpm-huerto-v1';
@@ -1660,7 +1776,7 @@ async function saveFile(filename,data,mime){
   if(!window.claude){const u=URL.createObjectURL(new Blob([data],{type:mime||'text/html'}));const a=document.createElement('a');a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);return 'saved'}
   throw {code:'unavailable'};
 }
-function exportData(){return {tipo:'cuaderno-plantas',version:1,fecha:new Date().toISOString(),recs,perfil,desp:desp.map(x=>Object.assign({},x)),quiz:qs,huerto:HZ}}
+function exportData(){return {tipo:'cuaderno-plantas',version:1,fecha:new Date().toISOString(),recs,perfil,desp:desp.map(x=>Object.assign({},x)),quiz:qs,huerto:HZ,apuntes:AP}}
 async function importData(txt){
   let d;try{d=JSON.parse(txt)}catch(e){return 'El texto no es un archivo de datos válido.'}
   if(!d||d.tipo!=='cuaderno-plantas')return 'Estos datos no son del cuaderno de plantas.';
@@ -1670,14 +1786,15 @@ async function importData(txt){
   if(Array.isArray(d.desp)){const key=i=>[i.plant,i.tipo,i.fecha,i.cant||''].join('|');const have=new Set(desp.map(key));for(const it of d.desp){if(!it||typeof it.plant!=='string'||!P[it.plant]||have.has(key(it)))continue;const c={plant:it.plant,tipo:DT[it.tipo]?it.tipo:'otro',fecha:String(it.fecha||today()),cad:String(it.cad||''),cant:String(it.cant||''),nota:String(it.nota||'')};if(!c.cad)c.cad=addD(c.fecha,DT[c.tipo]);if(await saveD(c)){have.add(key(c));nd++}}}
   if(d.perfil&&typeof d.perfil==='object'){let ch=false;for(const k of Object.keys(CI))if(d.perfil[k]&&!perfil[k]){perfil[k]=true;ch=true}if(ch)await savePerfil()}
   if(d.quiz&&typeof d.quiz==='object'){let ch=false;for(const [id,q] of Object.entries(d.quiz)){if(!P[id]||!q)continue;const c=qs[id];if(!c||(q.box||0)>(c.box||0)){qs[id]={box:Math.min(5,+q.box||0),ok:+q.ok||0,ko:+q.ko||0,last:String(q.last||'')};ch=true}}if(ch){try{localStorage.setItem(LSQ,JSON.stringify(qs))}catch(e){}if(qdoc)try{await qdoc.set({s:qs})}catch(e){}}}
+  const na=apMerge(d.apuntes);if(na)await apSave();
   let nh=0;if(d.huerto&&typeof d.huerto==='object'){const hb=new Set(HZ.bancales.map(b=>b.id)),hc=new Set(HZ.cultivos.map(c=>c.id));for(const b of L(d.huerto.bancales))if(b&&b.id&&!hb.has(b.id)&&typeof b.nombre==='string'){HZ.bancales.push({id:String(b.id),nombre:b.nombre.slice(0,40),ancho:String(b.ancho||''),largo:String(b.largo||''),notas:String(b.notas||'').slice(0,80)});nh++}for(const c of L(d.huerto.cultivos))if(c&&c.id&&!hc.has(c.id)&&P[c.planta]){HZ.cultivos.push({id:String(c.id),bancal:String(c.bancal),planta:c.planta,tipo:['siembra','semillero','trasplante'].includes(c.tipo)?c.tipo:'siembra',fecha:/^\d{4}-\d{2}-\d{2}$/.test(c.fecha)?c.fecha:todayISO(),estado:c.estado==='activo'?'activo':'terminado',fin:c.fin?String(c.fin):''});nh++}if(nh)saveHZ()}
-  renderAll();return (nh?'Huerto: '+nh+' elementos nuevos. ':'')+'Importado: '+nr+(nr===1?' planta actualizada':' plantas actualizadas')+' y '+nd+(nd===1?' preparado nuevo':' preparados nuevos')+' en la despensa.';
+  renderAll();return (na?'Apuntes: '+na+' nuevos o actualizados. ':'')+(nh?'Huerto: '+nh+' elementos nuevos. ':'')+'Importado: '+nr+(nr===1?' planta actualizada':' plantas actualizadas')+' y '+nd+(nd===1?' preparado nuevo':' preparados nuevos')+' en la despensa.';
 }
 async function buildOffline(){
   const [h,j]=await Promise.all([fetch('index.html',{cache:'no-store'}),fetch('packs.js',{cache:'no-store'})]);
   if(!h.ok||!j.ok)throw new Error('fetch');
   let html=await h.text();const js=(await j.text()).replace(/<\/script/gi,'<\\/script');
-  const seed=JSON.stringify({stamp:String(Date.now()),recs,perfil,desp:desp.map(x=>Object.assign({},x)),quiz:qs}).replace(/</g,'\\u003c');
+  const seed=JSON.stringify({stamp:String(Date.now()),recs,perfil,desp:desp.map(x=>Object.assign({},x)),quiz:qs,apuntes:AP}).replace(/</g,'\\u003c');
   const tag='<script src="packs.js"></'+'script>';
   if(!html.includes(tag))throw new Error('tag');
   html=html.split(tag).join('<script>'+js+'</'+'script>\n<script>window.__OFFLINE='+seed+';</'+'script>');
@@ -1686,7 +1803,7 @@ async function buildOffline(){
       for(const id of ids){const r1=await fetch('ilus/'+encodeURIComponent(id)+'.js',{cache:'no-store'});if(r1.ok)lj+='\n'+(await r1.text())}}}catch(e){}
     html=html.split(ltag).join('<script>'+lj.replace(/<\/script/gi,'<\\/script')+'</'+'script>')}
   try{const rg=await fetch('glosario.js',{cache:'no-store'});if(rg.ok){const gj=(await rg.text()).replace(/<\/script/gi,'<\\/script');const bi=html.lastIndexOf('</body>');if(bi>0)html=html.slice(0,bi)+'<script>'+gj+'</'+'script>'+html.slice(bi)}}catch(e){}
-  for(const fn of ['confus.js','fuentes.js','cultivo.js']){const ctag='<script src="'+fn+'"></'+'script>';
+  for(const fn of ['confus.js','fuentes.js','cultivo.js','farma.js']){const ctag='<script src="'+fn+'"></'+'script>';
   if(html.includes(ctag)){let cj='';try{const r2=await fetch(fn,{cache:'no-store'});if(r2.ok)cj=await r2.text()}catch(e){}html=html.split(ctag).join('<script>'+cj.replace(/<\/script/gi,'<\\/script')+'</'+'script>')}}
   html=html.replace('<title>Cuaderno de plantas medicinales</title>','<title>Cuaderno de plantas medicinales (sin conexión)</title>');
   return html;
@@ -1701,10 +1818,10 @@ function route(keep){
   const isP=h.startsWith('p-')&&P[h.slice(2)];
   const isS=h==='emergencia'||h.startsWith('emergencia-');
   const isG=h.startsWith('peligro-');
-  const v=isP?'ficha':isS?'emergencia':isG?'peligro':h==='peligrosas'?'peligrosas':h==='glosario'?'glosario':h==='huerto'?'huerto':(['empezar','plantas','problemas','identificar','aprender','remedios','despensa','calendario','herbario','guia'].includes(h)?h:'plantas');
+  const v=isP?'ficha':isS?'emergencia':isG?'peligro':h==='peligrosas'?'peligrosas':(h==='glosario'||h.startsWith('aprender-')||h.startsWith('activo-')||h.startsWith('leccion-'))?'aprender':h==='huerto'?'huerto':(['empezar','plantas','problemas','identificar','aprender','remedios','despensa','calendario','herbario','guia'].includes(h)?h:'plantas');
   document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
   document.body.classList.toggle('sos-on',isS);if(isS){renderSOS(h.slice(11));if(!keep)window.scrollTo(0,0)}
-  if(isG){renderPel(h.slice(8));if(!keep)window.scrollTo(0,0)}if(v==='peligrosas')renderPels();if(v==='glosario')renderGlos();if(v==='huerto')renderHuerto();if(v==='empezar')renderEmpezar();
+  if(isG){renderPel(h.slice(8));if(!keep)window.scrollTo(0,0)}if(v==='peligrosas')renderPels();if(v==='aprender')renderAprender(h,keep);if(v==='huerto')renderHuerto();if(v==='empezar')renderEmpezar();
   document.querySelectorAll('#nav a').forEach(a=>{if(isG&&a.dataset.v==='peligrosas')a.classList.add('cur')});
   document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('cur',a.dataset.v===v||(isP&&a.dataset.v==='plantas')));
   if(isP){const id=h.slice(2);if(id!==curFicha){tab=nextTab||'id';nextTab='';curFicha=id;if(!keep)window.scrollTo(0,0)}if(!(keep&&document.activeElement&&document.activeElement.closest&&document.activeElement.closest('#rf')))renderFicha(P[id])}else curFicha='';
@@ -1732,10 +1849,9 @@ function buildGuide(list,withG,blanks,withR,phm,withL){phm=phm||{};
 let dl=null;
 $('xbtn').addEventListener('click',async()=>{
   const m=$('xmsg');
-  const sc=document.querySelector('input[name=sc]:checked').value;
-  let list=sc==='all'?PL:sc==='known'?known():PL.filter(p=>$('picks').querySelector('input[value="'+p.id+'"]:checked'));
-  const blanks=Math.max(0,Math.min(20,parseInt($('xb').value,10)||0));
-  if(!list.length&&!blanks){m.textContent=sc==='known'?'Aún no has marcado plantas conocidas: elige «Todas las plantas», escoge algunas o añade fichas en blanco.':'Elige al menos una planta o añade fichas en blanco.';return}
+  const sc=gmode();const list=guiaList(),blanks=nBlank();
+  if(sc==='none'&&!blanks){m.textContent='Pon cuántas fichas en blanco quieres.';return}
+  if(!list.length&&sc!=='none'){m.textContent=sc==='known'?'No se ha descargado nada: todavía no has marcado plantas como conocidas. Elige «Las que elija» y marca las que quieras.':'No se ha descargado nada: marca al menos una planta en la lista.';return}
   if(!dl&&window.claude){m.textContent='La descarga no está disponible en esta vista. Abre el cuaderno en claude.ai desde el navegador para descargar la guía.';return}
   m.textContent='Preparando '+(list.length+blanks+($('xg').checked?2:1))+' páginas…';
   const phm={};
@@ -1744,7 +1860,7 @@ $('xbtn').addEventListener('click',async()=>{
       for(const f of l){try{const b=await phBlob(f);if(!b)continue;const sm=await shrink(b,700,.8);if(!sm)continue;out.push(await new Promise((ok,ko)=>{const fr=new FileReader();fr.onload=()=>ok(fr.result);fr.onerror=ko;fr.readAsDataURL(sm)}))}catch(e){}}
       if(out.length)phm[p.id]=out}}
   const withL=$('xl').checked;if(withL){for(const p of list)if(hasLam(p.id))await loadLam(p.id)}
-  try{await saveFile('Guia de campo plantas medicinales.html',buildGuide(list,$('xg').checked,blanks,$('xr').checked,phm,withL),'text/html');m.textContent='Guía descargada. Ábrela en el navegador y pulsa «Imprimir / Guardar PDF».'}
+  try{await saveFile('Guia de campo plantas medicinales.html',buildGuide(list,$('xg').checked,blanks,$('xr').checked,phm,withL),'text/html');m.textContent='Guía descargada con '+(list.length?list.length+(list.length===1?' planta':' plantas'):blanks+' fichas en blanco')+'. Ábrela en el navegador y pulsa «Imprimir / Guardar PDF».'}
   catch(e){const c=e&&e.code;m.textContent=c==='declined'?'Descarga cancelada.':c==='host_unavailable'?'Esta app no puede guardar archivos aquí: abre el cuaderno en un navegador o en el ordenador.':c==='rate_limited'?'Hay otra descarga pendiente; espera un momento y vuelve a probar.':'No se pudo descargar la guía. Prueba desde el navegador del ordenador.'}
 });
 
@@ -1753,7 +1869,11 @@ const mf=$('mf');mf.innerHTML='<option value="0">Cualquier mes</option>'+MESL.ma
 $('q').addEventListener('input',e=>{q=e.target.value;renderList()});
 mf.addEventListener('change',e=>{mSel=+e.target.value;renderList()});
 $('tags').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;tagSel=b.dataset.t;renderList()});
-document.querySelectorAll('input[name=sc]').forEach(i=>i.addEventListener('change',()=>{$('picks').hidden=document.querySelector('input[name=sc]:checked').value!=='pick'}));
+document.querySelectorAll('input[name=sc]').forEach(i=>i.addEventListener('change',()=>{$('xmsg').textContent='';if(gmode()==='none'&&!nBlank())$('xb').value=2;saveGuia();pintaGuia()}));
+$('xb').addEventListener('input',pintaGuia);
+$('picks').addEventListener('change',e=>{const i=e.target;if(i.type!=='checkbox')return;i.checked?GSEL.add(i.value):GSEL.delete(i.value);saveGuia();pintaGuia()});
+$('pickq').addEventListener('input',e=>{const t=norm(e.target.value);$('picks').querySelectorAll('label').forEach(l=>{l.style.display=!t||l.dataset.pn.includes(t)?'':'none'})});
+$('pickno').addEventListener('click',()=>{GSEL.clear();saveGuia();renderHerb()});
 $('v-ficha').addEventListener('click',e=>{
   const z=e.target.closest('[data-zoom]');if(z){$('lbimg').src=phSrc(fotos.find(f=>f.id===z.dataset.zoom)||{id:z.dataset.zoom});$('lb').hidden=false;return}
   const d1=e.target.closest('[data-phdel]');if(d1){phDel=d1.dataset.phdel;renderFicha(P[curFicha]);return}
@@ -1763,7 +1883,8 @@ $('v-ficha').addEventListener('click',e=>{
 $('v-ficha').addEventListener('change',e=>{if((e.target.id==='ph-file'||e.target.id==='ph-cam')&&e.target.files&&e.target.files[0]){addPhoto(e.target.files[0]);e.target.value=''}});
 $('lb').addEventListener('click',e=>{if(e.target.id!=='lbimg'){$('lb').hidden=true;$('lbimg').removeAttribute('src')}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('lb').hidden){$('lb').hidden=true}});
-$('v-ficha').addEventListener('change',e=>{if(e.target.id==='f-known'&&e.target.checked&&!$('f-date').value)$('f-date').value=today()});
+$('v-ficha').addEventListener('change',e=>{if(e.target.id==='f-known'){if(e.target.checked&&!$('f-date').value)$('f-date').value=today();$('rf').requestSubmit()}});
+$('v-ficha').addEventListener('click',e=>{const b=e.target.closest('[data-guia]');if(!b)return;const id=b.dataset.guia;GSEL.has(id)?GSEL.delete(id):GSEL.add(id);if(GSEL.size)setGmode('pick');saveGuia();renderHerb();b.setAttribute('aria-pressed',GSEL.has(id));b.textContent=GSEL.has(id)?'✓ En mi guía de campo':'Añadir a mi guía de campo'});
 $('v-ficha').addEventListener('submit',e=>{e.preventDefault();const id=curFicha;const d={known:$('f-known').checked,date:$('f-date').value,place:$('f-place').value.trim(),notes:$('f-notes').value.trim()};const empty=!d.known&&!d.date&&!d.place&&!d.notes;if(document.activeElement)document.activeElement.blur();saveRec(id,empty?null:d);const fm=$('fmsg');if(fm)fm.textContent='Guardado.'});
 $('probs').addEventListener('click',e=>{const b=e.target.closest('[data-prob]');if(!b)return;probSel=probSel===b.dataset.prob?'':b.dataset.prob;renderProbs()});
 $('showx').addEventListener('change',renderProbs);
@@ -1996,6 +2117,8 @@ if(LOCAL){phLoad().then(()=>drvAuto()).catch(()=>{});drvInit()}
     fcol=db.doc('data/users/'+uid+'/_fotos').collection('items');
     try{const qd=db.doc('data/users/'+uid+'/_quiz').collection('items').doc('estado');
     qd.onSnapshot(async s=>{if(s.metadata.fromCache&&!s.exists)return;if(s.exists){const d=s.data();if(d&&d.s&&typeof d.s==='object'){qs=Object.assign({},d.s);try{localStorage.setItem(LSQ,JSON.stringify(qs))}catch(e){}}}else if(!s.metadata.fromCache&&Object.keys(qs).length){try{await qd.set({s:qs})}catch(e){}}qdoc=qd;renderQuiz()},e=>{});}catch(e){}
+    try{const ad=db.doc('data/users/'+uid+'/_apuntes').collection('items').doc('estado');
+    ad.onSnapshot(async s=>{if(s.metadata.fromCache&&!s.exists)return;const d=s.exists?s.data():null;const n=d&&d.j?(()=>{try{return JSON.parse(d.j)}catch(e){return null}})():null;adoc=ad;const cam=apMerge(n);if(!s.metadata.fromCache&&JSON.stringify(n||{})!==JSON.stringify(AP)&&Object.keys(AP).length)await apSave();else apLocal();if(cam&&location.hash.match(/aprender|activo|leccion/))route(true)},e=>{adoc=null})}catch(e){}
     const dc=db.doc('data/users/'+uid+'/_despensa').collection('items');let dfirst=true;
     dc.onSnapshot(async s=>{if(s.metadata.fromCache&&!s.size)return;const arr=s.docs.filter(d=>d.exists).map(d=>Object.assign({_d:d.id},d.data())).filter(x=>x&&typeof x.plant==='string');
       if(!s.metadata.fromCache&&dfirst){dfirst=false;const loc=desp.filter(x=>String(x._d).charAt(0)==='l');for(const it of loc){const c=Object.assign({},it);delete c._d;try{await dc.add(c)}catch(e){}}if(loc.length){desp=[];saveDLocal();return}}

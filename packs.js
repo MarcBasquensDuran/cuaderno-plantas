@@ -397,7 +397,7 @@ prep:'Gel fresco aplicado sobre la piel; gel conservado en la nevera.',
 uses:'Quemaduras leves y quemadura solar, piel irritada y pequeñas rozaduras (uso externo).',
 cult:'Sol o mucha luz, sustrato de cactus muy drenante y poco riego (dejar secar la tierra entre riegos). Protegerla de heladas. Se multiplica por los hijuelos que salen a su alrededor.',
 cul:'Se ha usado desde la Antigüedad para las quemaduras; en muchas casas hay una maceta en la cocina.',
-prec:'Solo uso externo. No te bebas el jugo ni comas la hoja: el látex amarillo es un laxante fuerte e irritante (la UE prohibió en 2021 los alimentos con estos compuestos). No sobre heridas profundas o quemaduras grandes. Prueba antes en un trocito de piel: puede dar alergia.',
+prec:'Solo uso externo. No te bebas el jugo ni comas la hoja: el látex amarillo es un laxante fuerte e irritante (la UE prohibió en 2021 los alimentos con estos compuestos; un tribunal lo anuló en 2024, pero está recurrido y la prohibición sigue en vigor mientras tanto). No sobre heridas profundas o quemaduras grandes. Prueba antes en un trocito de piel: puede dar alergia.',
 prob:['quemaduras','piel'],ci:{emb:'p',lact:'p'},
 tr:{porte:['roseta'],flor:['amarilla','naranja'],umb:['no'],hoja:['entera'],olor:['no'],cuad:['no'],def:['espinas','no'],hab:['cultivada','seco']}},
 {id:'alfabrega',ca:'Alfàbrega',es:'Albahaca',sci:'Ocimum basilicum',fam:'Lamiáceas',col:'#f4f0f6',risk:1,tags:['dig','coc'],parts:'Hojas',harv:[6,7,8,9],flor:[7,8,9],
@@ -436,7 +436,7 @@ recetas:[
 {t:'Cuidar y multiplicar la planta',para:'Tener aloe siempre',ing:['Maceta con sustrato de cactus','Hijuelos de la planta madre'],pasos:['Separa los hijuelos que salen junto a la planta cuando tengan 4–5 hojas.','Deja secar la herida un día y plántalos.','Riega poco: solo cuando la tierra esté seca.'],consejo:'El exceso de riego la pudre. En invierno, protégela de las heladas.',conserva:'—'}
 ],
 sobre:{hay:'El gel en la piel no tiene sobredosis. El peligro es tomar el jugo o la hoja entera, por el látex laxante.',sintomas:'Por boca: retortijones fuertes, diarrea, a veces con sangre, y pérdida de potasio (debilidad, calambres, palpitaciones). En la piel: picor o enrojecimiento en alérgicos.',consecuencias:'Tomado varios días puede deshidratar y alterar el ritmo del corazón por falta de potasio, sobre todo en niños, mayores o con medicación del corazón.',hacer:['Si hay sangre en las heces, gran debilidad o palpitaciones: 112.','Deja de tomarlo y bebe líquidos con sales (suero oral de farmacia).','Si un niño se ha comido una hoja o bebido el jugo, llama al 91 562 04 20. No provoques el vómito.','Reacción en la piel: lava con agua y no lo vuelvas a usar.'],frenar:'Suspender y rehidratarse; el médico repone el potasio si hace falta.'},
-fuente:'Aloe vera para uso externo. El látex (jugo amarillo) es laxante y la UE prohibió en 2021 los alimentos con derivados hidroxiantracénicos del aloe (Reglamento UE 2021/468).'};
+fuente:'Aloe vera para uso externo. El látex (jugo amarillo) es laxante y la UE prohibió en 2021 los alimentos con derivados hidroxiantracénicos del aloe (Reglamento UE 2021/468; anulado en primera instancia en 2024 y recurrido, asunto C-38/25 P).'};
 
 window.REM['alfabrega']={
 resumen:'Digestiones pesadas y gases; sobre todo, condimento.',
