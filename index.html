@@ -84,6 +84,7 @@ main.wrap{padding-bottom:90px}
       <a href="#problemas" data-v="problemas">Por problema</a>
       <a href="#identificar" data-v="identificar">¿Qué planta es?</a>
       <a href="#peligrosas" data-v="peligrosas">Peligrosas</a>
+      <a href="#empezar" data-v="empezar">Cultivar desde cero</a>
       <a href="#huerto" data-v="huerto">Mi huerto</a>
       <a href="#glosario" data-v="glosario">Glosario</a>
       <a href="#aprender" data-v="aprender">Aprender</a>
@@ -130,7 +131,7 @@ main{padding:22px 0 60px}
 .legend em{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--flor);vertical-align:middle;margin-right:4px}
 .empty{padding:30px;text-align:center;color:var(--mute)}
 /* uso principal: color + icono (+ rayas en las tóxicas) */
-.u-med{--u:light-dark(#2f7d5b,#5cc49a)}.u-hue{--u:light-dark(#c26a12,#f0a050)}.u-fru{--u:light-dark(#b8336a,#f07aa8)}.u-mad{--u:light-dark(#7a5230,#c89a6a)}.u-tox{--u:light-dark(#4a4a4a,#b0b0b0)}
+.u-med{--u:light-dark(#2f7d5b,#5cc49a)}.u-coc{--u:light-dark(#8a6d00,#e0c04a)}.u-hue{--u:light-dark(#c26a12,#f0a050)}.u-fru{--u:light-dark(#b8336a,#f07aa8)}.u-mad{--u:light-dark(#7a5230,#c89a6a)}.u-tox{--u:light-dark(#4a4a4a,#b0b0b0)}
 .card[class*=" u-"]{padding-left:22px;overflow:hidden}
 .card[class*=" u-"]::before{content:"";position:absolute;left:0;top:0;bottom:0;width:7px;background:var(--u)}
 .card.u-tox::before{background:repeating-linear-gradient(45deg,var(--u) 0 4px,transparent 4px 8px)}
@@ -641,8 +642,11 @@ main{padding:22px 0 60px}
 .hcal{width:100%;border-collapse:collapse;font-size:13px;margin:4px 0 12px;table-layout:fixed}
 .hcal th,.hcal td{border:1px solid var(--line);padding:3px 0;text-align:center}
 .hcal th:first-child,.hcal td:first-child{width:28%;text-align:left;padding-left:6px;font-weight:600}
-.hcal td.on{background:var(--h);opacity:.85}.hcal td.on.s{background:#b98a3e}.hcal td.on.t{background:#6f8f3e}.hcal td.on.c{background:#c0562f}
+.hcal td.on{background:var(--h);opacity:.85}.hcal td.on.s{background:#b98a3e}.hcal td.on.p{background:#5a7fa8}.hcal td.on.t{background:#6f8f3e}.hcal td.on.c{background:#c0562f}
 .hcal th.now{text-decoration:underline}
+.cvist{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:0 0 12px}.cvist>div{border:1px solid var(--line);border-radius:10px;padding:8px 10px}.cvist small{display:block;color:var(--mute);font-size:13px}.cvist b{font-weight:600;font-size:15px;line-height:1.3}
+.cerr{border-left:4px solid #c26a12;padding:8px 12px;background:rgba(194,106,18,.1);border-radius:8px}
+.empt{width:100%;border-collapse:collapse}.empt td,.empt th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
 .hleg{display:flex;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin:-6px 0 12px}.hleg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:4px;vertical-align:-1px}
 .hwarn{border-left:4px solid #b3261e;padding:8px 12px;background:rgba(179,38,30,.08);border-radius:8px}
 @media(max-width:600px){.dl{grid-template-columns:minmax(0,1fr)}.dl dd{margin-bottom:6px}}
@@ -678,6 +682,138 @@ main{padding:22px 0 60px}
 <section class="view" id="v-peligrosas"></section>
 <section class="view" id="v-peligro"></section>
 <section class="view" id="v-glosario"></section>
+<section class="view" id="v-empezar">
+  <div class="prose">
+    <h2>Cultivar desde cero</h2>
+    <p class="lead">Todo lo que hace falta saber si nunca has cultivado nada. Léelo una vez; luego, cada ficha te dice lo concreto de esa planta.</p>
+
+    <h3>Las cinco reglas que evitan casi todos los fracasos</h3>
+    <ol>
+      <li><b>Mira la luz antes que la planta.</b> Primero descubre qué sol tienes y después elige qué poner ahí.</li>
+      <li><b>Riega cuando toque, no cuando te acuerdes.</b> Se mueren más plantas ahogadas que de sed.</li>
+      <li><b>Toda maceta necesita agujeros abajo.</b> Sin salida para el agua, la raíz se pudre.</li>
+      <li><b>Empieza con 3–5 plantas,</b> no con veinte.</li>
+      <li><b>Pon etiqueta a todo,</b> con nombre y fecha. Muchas hojas jóvenes se parecen, y algunas son tóxicas.</li>
+    </ol>
+
+    <h3>Con qué empezar</h3>
+    <p><b>En un balcón o una ventana:</b></p><div class="pills" id="emp-maceta"></div>
+    <p><b>Si te vas a olvidar de regar</b> (y tienes sol):</p><div class="pills" id="emp-seco"></div>
+    <p><b>Si tienes poco sol:</b></p><div class="pills" id="emp-sombra"></div>
+    <p><b>Si quieres resultados pronto</b> (4–10 semanas):</p><div class="pills" id="emp-rapido"></div>
+    <p><b>Este mes:</b></p><div id="emp-mes"></div>
+
+    <h3>1. Mide tu sol</h3>
+    <p>Un día despejado, mira el sitio a las 10, a las 13 y a las 17 h, y cuenta las horas de sol directo.</p>
+    <table class="empt"><tr><th>Horas</th><th>Se llama</th><th>Va bien para</th></tr>
+      <tr><td>6 o más</td><td>Sol directo</td><td>Romero, tomillo, lavanda, tomates, casi todas las flores</td></tr>
+      <tr><td>3 a 6</td><td>Media sombra</td><td>Menta, melisa, perejil, lechugas, fresas</td></tr>
+      <tr><td>Menos de 3</td><td>Sombra</td><td>Violeta, rusco, hiedra</td></tr></table>
+    <p>En casa, «mucha luz» quiere decir a menos de un metro de una ventana. Mira también el viento: en un balcón alto seca las macetas en horas.</p>
+
+    <h3>2. Conoce tu tierra</h3>
+    <ul>
+      <li><b>¿Drena?</b> Haz un hoyo de un palmo, llénalo de agua, deja que se vacíe y llénalo otra vez. Si en 4 horas sigue lleno, es demasiado pesada: planta en alto, sobre un montículo, y mezcla compost y grava.</li>
+      <li><b>¿De qué es?</b> Aprieta un puñado húmedo. Si se deshace, es arenosa (riega más a menudo). Si hace una bola que se moldea como plastilina, es arcillosa (riega menos).</li>
+      <li><b>¿Tiene cal?</b> Échale un chorrito de vinagre: si burbujea, sí. Es lo normal en gran parte de Cataluña, y va bien a las aromáticas. No sirve para arándano, brezo ni árnica: esas, en maceta con tierra para plantas ácidas.</li>
+    </ul>
+
+    <h3>3. Maceta y sustrato</h3>
+    <ul>
+      <li><b>Tamaño:</b> aromáticas, 20–25 cm; lechugas, 5 litros; tomates, 40 litros. Si dudas, la más grande: se seca más despacio.</li>
+      <li><b>Barro</b> para plantas de secano (deja respirar la raíz). <b>Plástico</b> para las que quieren humedad.</li>
+      <li><b>Mezcla general:</b> 2 partes de sustrato universal, 1 de compost y 1 de perlita.</li>
+      <li><b>Mezcla para mediterráneas:</b> 1 parte de sustrato y 1 de arena gruesa o grava fina.</li>
+      <li>No pongas una capa de piedras en el fondo: no mejora el drenaje. Basta un trozo de malla para que no se escape la tierra.</li>
+      <li>El plato: vacíalo a los 15 minutos de regar (menos en las plantas de agua).</li>
+    </ul>
+
+    <h3>4. Regar bien</h3>
+    <ol>
+      <li><b>La prueba del dedo:</b> mételo 2–3 cm. Si sale con tierra húmeda pegada, no riegues.</li>
+      <li>Riega despacio, a la tierra y no a las hojas, hasta que salga agua por abajo.</li>
+      <li>En verano, a primera hora o al anochecer. En invierno, a media mañana.</li>
+      <li>Más vale un riego a fondo que muchos sorbitos: así la raíz baja y aguanta más.</li>
+      <li>Cubre la tierra con 5 cm de paja u hojas secas (<b>acolchado</b>): ahorra mucha agua. No lo pegues al tallo.</li>
+    </ol>
+    <p><b>¿Sed o exceso?</b> En los dos casos la planta se pone lacia. Toca la tierra: si está seca, agua; si está mojada, deja de regar y ponla a la sombra unos días.</p>
+    <p><b>Si te vas de vacaciones:</b> junta las macetas a la sombra, riega a fondo y pon a cada una una botella llena boca abajo con el tapón agujereado. Pruébalo antes de irte.</p>
+
+    <h3>5. Sembrar</h3>
+    <ol>
+      <li>Usa un vaso de yogur agujereado con sustrato de semillero, húmedo pero no chorreando.</li>
+      <li><b>Profundidad:</b> dos veces el grosor de la semilla. Las muy finas no se entierran, solo se aprietan: muchas necesitan luz (manzanilla, tomillo, orégano).</li>
+      <li>Tapa con film agujereado y ponlo en un sitio claro, a unos 20 °C.</li>
+      <li>Pulveriza para que no se seque nunca. Quita el film en cuanto asomen.</li>
+      <li>Cuando tengan 3–4 hojas, deja solo la más fuerte de cada grupo (<b>aclarar</b>).</li>
+      <li>Antes de sacarlas fuera, acostúmbralas una semana: cada día unas horas más.</li>
+    </ol>
+    <p>Las de raíz larga (zanahoria, hinojo, eneldo, cilantro, borraja, amapola) se siembran directamente en su sitio: no soportan el trasplante.</p>
+    <p><b>Semillas que necesitan frío:</b> si la ficha lo dice, ponlas en papel húmedo dentro de una bolsa, en la nevera (no en el congelador), las semanas que indique. O siémbralas en otoño y que el invierno haga el trabajo.</p>
+
+    <h3>6. Plantas nuevas gratis</h3>
+    <ul>
+      <li><b>Esqueje:</b> corta una punta sin flores de 8–12 cm, justo por debajo de un nudo (donde nacen las hojas). Quita las hojas de la mitad de abajo, clávala en arena húmeda y tenla a la sombra. Si al tirar con suavidad se resiste, ya tiene raíz.</li>
+      <li><b>División:</b> saca la mata en otoño o en marzo, pártela con las manos o una pala en trozos con raíz y brotes, y replántalos enseguida.</li>
+      <li><b>Acodo:</b> tumba una rama, entierra un trozo sin cortarla y sujétala con una piedra. A los 2–3 meses, córtala y trasplanta.</li>
+      <li><b>Estaca:</b> en invierno, un palo de 25 cm del grosor de un lápiz, clavado dos tercios en la tierra. Va bien con saúco, sauce, higuera y vid.</li>
+    </ul>
+
+    <h3>7. Plantar</h3>
+    <ol>
+      <li>Moja el cepellón (la tierra con raíces) en un cubo hasta que no salgan burbujas.</li>
+      <li>Haz un hoyo del doble de ancho y la misma profundidad.</li>
+      <li>Si las raíces dan vueltas, sepáralas un poco con los dedos.</li>
+      <li>Planta a la misma altura que estaba. Enterrar el tallo pudre muchas plantas (el tomate es la excepción: ese, hondo).</li>
+      <li>Aprieta con las manos y riega siempre, aunque llueva: así no quedan huecos.</li>
+    </ol>
+    <p><b>Cuándo:</b> en la costa, mejor en otoño; donde hiela fuerte, en marzo o abril. A última hora de la tarde o en día nublado.</p>
+
+    <h3>8. Abonar y podar</h3>
+    <ul>
+      <li><b>Abono:</b> 2–3 cm de compost en primavera es suficiente para casi todo. Las mediterráneas (romero, tomillo, lavanda) no lo quieren.</li>
+      <li>No uses estiércol fresco: quema y puede llevar bacterias. Nada de abonar en invierno ni plantas enfermas o secas.</li>
+      <li><b>Despuntar:</b> cortar la punta de un tallo para que saque dos. Hace las matas espesas.</li>
+      <li><b>Podar:</b> tijera limpia, corte justo por encima de una yema. Primero lo seco, después lo que se cruza. Desinfecta con alcohol entre plantas enfermas.</li>
+    </ul>
+
+    <h3>9. ¿Qué le pasa a mi planta?</h3>
+    <table class="empt"><tr><th>Lo que ves</th><th>Lo más probable</th><th>Qué hacer</th></tr>
+      <tr><td>Hojas de abajo amarillas y tierra mojada</td><td>Exceso de agua</td><td>Deja secar; mira que los agujeros no estén tapados</td></tr>
+      <tr><td>Hojas amarillas con los nervios verdes</td><td>Exceso de cal</td><td>Quelato de hierro; agua de lluvia</td></tr>
+      <tr><td>Puntas y bordes marrones</td><td>Sed, aire seco o demasiado abono</td><td>Riega a fondo; acolcha</td></tr>
+      <tr><td>Tallos largos, finos y pálidos</td><td>Falta de luz</td><td>Acércala al sol poco a poco</td></tr>
+      <tr><td>Manchas claras y secas de un día para otro</td><td>Quemadura de sol o helada</td><td>Protege; no cortes hasta que rebrote</td></tr>
+      <tr><td>Polvo blanco sobre las hojas</td><td>Oídio (hongo)</td><td>Airea, no mojes las hojas, quita las peores; azufre si está permitido para esa planta y con menos de 30 °C</td></tr>
+      <tr><td>Puntos naranjas en el envés</td><td>Roya (hongo)</td><td>Corta y tira esas hojas a la basura</td></tr>
+      <tr><td>Bichitos verdes o negros en las puntas</td><td>Pulgón</td><td>Chorro de agua; jabón potásico al anochecer</td></tr>
+      <tr><td>Telaraña muy fina y puntitos amarillos</td><td>Araña roja (calor seco)</td><td>Pulveriza agua en el envés</td></tr>
+      <tr><td>Bultos marrones o algodón blanco pegado</td><td>Cochinilla</td><td>Límpiala con un algodón con jabón potásico</td></tr>
+      <tr><td>Agujeros grandes y rastro brillante</td><td>Caracoles o babosas</td><td>Búscalos de noche con linterna</td></tr>
+      <tr><td>Plantitas recién nacidas que caen por la base</td><td>Hongo de semillero</td><td>Menos agua y más aire; vuelve a sembrar en tierra nueva</td></tr></table>
+    <p class="hwarn">Todo lo que eches a la planta te lo comes o te lo bebes después. Usa solo productos autorizados para uso doméstico y para esa planta, respeta los días de espera de la etiqueta y, si no los tiene, no la uses para comer ni para infusión. Una planta de floristería sin etiqueta de comestible puede estar tratada: no la consumas.</p>
+
+    <h3>10. El año, en una mirada</h3>
+    <dl class="dl"><dt>Enero–febrero</dt><dd>Podar, plantar árboles a raíz desnuda, estacas, semilleros dentro de casa.</dd><dt>Marzo–abril</dt><dd>El gran momento de sembrar. Dividir matas y echar compost.</dd><dt>Mayo–junio</dt><dd>Fuera lo que teme el frío. Aclarar, poner cañas, primeros cortes de aromáticas.</dd><dt>Julio–agosto</dt><dd>Regar, acolchar y cosechar. No plantes nada en el suelo.</dd><dt>Septiembre–octubre</dt><dd>La segunda primavera: esquejes, siembras y plantar casi todo.</dd><dt>Noviembre–diciembre</dt><dd>Proteger del frío, recoger hojas para acolchar, plantar ajos, habas y árboles.</dd></dl>
+    <p><b>Heladas:</b> en la costa son raras y suaves; en el interior, de noviembre a abril; en la montaña, a veces hasta mayo o junio. Pregunta a un vecino que tenga huerto: es el mejor dato que existe.</p>
+
+    <h3>Lo que hace falta comprar</h3>
+    <p>Para empezar: tijeras de podar, pala de mano, regadera con alcachofa fina, guantes, 2–3 macetas con agujeros, un saco de sustrato, uno de perlita, etiquetas y un lápiz (la tinta se borra con el sol). Compra las semillas con fecha: la mayoría dura de 2 a 4 años; perejil, chirivía y cebolla, uno o dos.</p>
+
+    <h3>Vocabulario</h3>
+    <dl class="dl"><dt>Anual</dt><dd>Nace, florece y muere en el mismo año.</dd><dt>Bienal</dt><dd>El primer año solo hace hojas; el segundo florece y muere.</dd><dt>Perenne</dt><dd>Vive varios años. Puede perder las hojas en invierno y rebrotar.</dd><dt>A voleo</dt><dd>Esparcir la semilla a mano, sin surcos.</dd><dt>Por golpes</dt><dd>Poner 2–4 semillas juntas en cada hoyo.</dd><dt>Aclarar</dt><dd>Quitar plantitas para que las demás tengan sitio.</dd><dt>Aporcar</dt><dd>Arrimar tierra al tallo.</dd><dt>Espigarse</dt><dd>Sacar la flor antes de tiempo; las hojas se ponen duras y amargas.</dd><dt>Estolón / rizoma</dt><dd>Tallo que corre por encima o por debajo del suelo y echa plantas nuevas.</dd><dt>Injerto</dt><dd>Unir dos plantas: una pone la raíz y otra, la fruta. No se entierra nunca.</dd><dt>A raíz desnuda</dt><dd>Árbol que se vende sin tierra, en invierno; es más barato y arraiga bien.</dd><dt>Marco</dt><dd>La distancia entre plantas.</dd></dl>
+
+    <h3>Seguridad en el huerto</h3>
+    <ul>
+      <li>Si no sabes qué es algo que ha salido solo, no lo comas. En los huertos nacen cicuta y estramonio.</li>
+      <li>Nunca plantes una tóxica junto a hojas comestibles que se le parezcan (dedalera con borraja, lirio de los valles con ajo de oso, narcisos con cebollas).</li>
+      <li>Lávate las manos después de trabajar. Con tierra o estiércol, lleva al día la vacuna del tétanos.</li>
+      <li>No aspires el polvo de los sacos de sustrato: ábrelos al aire libre y humedécelos.</li>
+      <li>No arranques plantas del monte para tu casa: casi nunca prenden y muchas están protegidas.</li>
+    </ul>
+    <p><b>Estas no se cultivan en casa.</b> Ábrelas para aprender a reconocerlas:</p><div class="pills" id="emp-nunca"></div>
+  </div>
+</section>
 <section class="view" id="v-huerto"></section>
 <dialog id="gldlg" aria-labelledby="gldt"><div id="glbody"></div><p><button class="btn" type="button" id="glclose">Cerrar</button></p></dialog>
 </main>
@@ -686,6 +822,7 @@ main{padding:22px 0 60px}
 <script src="packs.js"></script>
 <script src="confus.js"></script>
 <script src="fuentes.js"></script>
+<script src="cultivo.js"></script>
 <script src="ilus/index.js"></script>
 <script>
 {
@@ -693,13 +830,16 @@ main{padding:22px 0 60px}
 try{const O=window.__OFFLINE;if(O&&O.stamp&&localStorage.getItem('cpm-offline-seed')!==O.stamp){if(O.recs)localStorage.setItem('cpm-recs-v1',JSON.stringify(O.recs));if(O.perfil)localStorage.setItem('cpm-perfil-v1',JSON.stringify(O.perfil));if(O.desp)localStorage.setItem('cpm-despensa-v1',JSON.stringify(O.desp));if(O.quiz)localStorage.setItem('cpm-quiz-v1',JSON.stringify(O.quiz));localStorage.setItem('cpm-offline-seed',O.stamp)}}catch(e){}
 const MES=['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
 const MESL=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
-const TAGS={dig:'Digestiva',resp:'Respiratoria',rel:'Relajante',piel:'Piel y heridas',diu:'Diurética',cor:'Corazón y circulación',coc:'Cocina',huerto:'Huerto',frutal:'Frutal',toxica:'Tóxica',madera:'Madera'};
+const TAGS={dig:'Digestiva',resp:'Respiratoria',rel:'Relajante',piel:'Piel y heridas',diu:'Diurética',cor:'Corazón y circulación',coc:'Se puede comer',huerto:'Huerto',frutal:'Frutal',toxica:'Tóxica',madera:'Madera'};
 const RISK={1:'Uso común',2:'Con precauciones',3:'Precaución alta'};
 const TOXL={1:'Tóxica leve o irritante',2:'Tóxica: puede dar una intoxicación seria',3:'Muy tóxica: puede matar'};
-const USES={med:['🌿','Medicinales'],hue:['🥕','Huerto'],fru:['🍎','Frutales'],mad:['🪵','Madera y leña'],tox:['⚠','Tóxicas']};
-const useOf=p=>{const t=p.tags||[];if(t.includes('toxica')&&!t.includes('madera'))return 'tox';if(t.includes('madera'))return 'mad';if(t.includes('frutal'))return 'fru';if(t.includes('huerto'))return 'hue';return 'med'};
-const USE1={med:'Medicinal',hue:'Huerto',fru:'Frutal',mad:'Madera',tox:'Tóxica'};
+const USES={med:['🌿','Medicinales'],coc:['🍲','Cocina'],hue:['🥕','Huerto'],fru:['🍎','Frutales'],mad:['🪵','Madera y leña'],tox:['⚠','Tóxicas']};
+const USO=window.USO||{COC:[],MED2:[],NO:{},G:{},M:{}},CULTIVO=window.CULTIVO||{},HUERTO1=window.HUERTO1||{};
+const useOf=p=>{const t=p.tags||[];if(USO.COC.includes(p.id))return 'coc';if(p.id==='ruda'||p.id==='celidonia')return 'tox';if(t.includes('toxica')&&!t.includes('madera'))return 'tox';if(t.includes('madera'))return 'mad';if(t.includes('frutal'))return 'fru';if(t.includes('huerto'))return 'hue';return 'med'};
+const USE1={med:'Medicinal',coc:'Cocina',hue:'Huerto',fru:'Frutal',mad:'Madera',tox:'Tóxica'};
 const ubadge=p=>{const u=useOf(p);return '<span class="ub u-'+u+'"><span aria-hidden="true">'+USES[u][0]+'</span>'+USE1[u]+'</span>'};
+const solCoc=p=>useOf(p)==='coc'&&!USO.MED2.includes(p.id);
+const use2=p=>USO.NO[p.id]&&useOf(p)!=='tox'?'<span class="tag" style="color:#b3261e;font-weight:700">Desaconsejada</span>':USO.MED2.includes(p.id)?'<span class="tag">También medicinal</span>':useOf(p)==='med'&&USO.G[p.id]?'<span class="tag">También en la cocina</span>':'';
 const USETAGS=['huerto','frutal','toxica','madera'];
 const isTox=p=>!!(p&&p.peligro);const riskL=p=>isTox(p)?TOXL[p.risk]:RISK[p.risk];
 const R=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i);
@@ -957,6 +1097,7 @@ prec:'Evítalo en embarazo, lactancia y menores de 12 años. Puede bajar el azú
 ];
 const NEWPL=Array.isArray(window.NEWPL)?window.NEWPL:[];
 NEWPL.forEach(p=>{if(p&&p.id&&!PL.some(x=>x.id===p.id))PL.push(p)});
+PL.forEach(p=>{if(USO.G[p.id]&&!p.tags.includes('coc'))p.tags.push('coc');if(solCoc(p))p.tags=['coc']});
 const REM=(window.REM&&typeof window.REM==='object')?window.REM:{};
 const PACKS=Array.isArray(window.PACKS)?window.PACKS:[];
 /* Problemas y contraindicaciones (x = no recomendable, p = con precaución). Criterio prudente. */
@@ -1077,7 +1218,7 @@ async function saveRec(id,data){
 /* --- vistas --- */
 let tagSel='',q='',mSel=0,tab='id';
 function strip(p){return '<div class="strip" aria-hidden="true">'+MES.map((m,i)=>{const n=i+1;return '<i class="'+(p.harv.includes(n)?'h ':'')+(p.flor.includes(n)?'f ':'')+(n===NOW?'now':'')+'"></i>'}).join('')+'</div>'}
-function card(p){const r=recs[p.id];const v=verdict(p);return '<a class="card u-'+useOf(p)+'" href="#p-'+p.id+'">'+(v.lv!=='ok'?'<span class="cflag '+v.lv+'" title="'+VTXT[v.lv]+' para tu situación"></span>':'')+'<div class="chead"><div><h3><span class="dot" style="background:'+p.col+'"></span>'+esc(p.ca)+'</h3><p class="es">'+esc(p.es)+' · <span class="sci">'+esc(p.sci.split(' (')[0])+'</span></p></div>'+(ph(p.id).length?'<img class="cth" alt="" loading="lazy" src="'+phSrc(ph(p.id)[0])+'">':'')+'</div>'+strip(p)+'<div class="meta">'+(r&&r.known?'<span class="tag" style="color:var(--h);font-weight:700">Conocida</span>':'')+ubadge(p)+(REM[p.id]?'<span class="tag" style="color:var(--flor);font-weight:700">Remedios</span>':'')+p.tags.filter(t=>!USETAGS.includes(t)).map(t=>'<span class="tag">'+TAGS[t]+'</span>').join('')+(p.risk>1||isTox(p)?'<span class="tag r'+Math.max(2,p.risk)+'">'+riskL(p)+'</span>':'')+'</div></a>'}
+function card(p){const r=recs[p.id];const v=verdict(p);return '<a class="card u-'+useOf(p)+'" href="#p-'+p.id+'">'+(v.lv!=='ok'?'<span class="cflag '+v.lv+'" title="'+VTXT[v.lv]+' para tu situación"></span>':'')+'<div class="chead"><div><h3><span class="dot" style="background:'+p.col+'"></span>'+esc(p.ca)+'</h3><p class="es">'+esc(p.es)+' · <span class="sci">'+esc(p.sci.split(' (')[0])+'</span></p></div>'+(ph(p.id).length?'<img class="cth" alt="" loading="lazy" src="'+phSrc(ph(p.id)[0])+'">':'')+'</div>'+strip(p)+'<div class="meta">'+(r&&r.known?'<span class="tag" style="color:var(--h);font-weight:700">Conocida</span>':'')+ubadge(p)+use2(p)+(REM[p.id]&&!USO.NO[p.id]?'<span class="tag" style="color:var(--flor);font-weight:700">'+(useOf(p)==='coc'?'Recetas':'Remedios')+'</span>':'')+p.tags.filter(t=>!USETAGS.includes(t)&&t!=='coc'&&!solCoc(p)).map(t=>'<span class="tag">'+TAGS[t]+'</span>').join('')+(p.risk>1||isTox(p)?'<span class="tag r'+Math.max(2,p.risk)+'">'+riskL(p)+'</span>':'')+'</div></a>'}
 function renderMeter(){const k=known().length;$('meter').innerHTML=PL.map(p=>'<svg viewBox="0 0 24 24" class="'+(recs[p.id]&&recs[p.id].known?'on':'off')+'"><title>'+esc(p.ca)+'</title><use href="#leaf"/></svg>').join('')+'<span class="mcount">'+k+' de '+PL.length+' conocidas</span>'}
 function renderMonth(){const l=PL.filter(p=>p.harv.includes(NOW));
   const g=Object.keys(USES).map(u=>[u,l.filter(p=>useOf(p)===u)]).filter(x=>x[1].length);
@@ -1087,7 +1228,7 @@ function renderList(){
   const nq=norm(q);
   const l=PL.filter(p=>(!tagSel||(tagSel.startsWith('u:')?useOf(p)===tagSel.slice(2):p.tags.includes(tagSel)))&&(!mSel||p.harv.includes(mSel))&&(!nq||norm(p.ca+' '+p.es+' '+p.sci).includes(nq)));
   $('list').innerHTML=l.length?l.map(card).join(''):'<p class="empty">Ninguna planta coincide con la búsqueda.</p>';
-  $('tags').innerHTML='<div class="subt">Por uso principal</div><div class="urow"><button class="pill" type="button" data-t="" aria-pressed="'+(!tagSel)+'">Todas</button>'+Object.entries(USES).map(([k,v])=>'<button class="pill u-'+k+'" type="button" data-t="u:'+k+'" aria-pressed="'+(tagSel==='u:'+k)+'"><span aria-hidden="true">'+v[0]+'</span>'+v[1]+'</button>').join('')+'</div><div class="subt">Medicinales por tema</div><div class="urow">'+Object.entries(TAGS).filter(([k])=>!USETAGS.includes(k)).map(([k,v])=>'<button class="pill" type="button" data-t="'+k+'" aria-pressed="'+(tagSel===k)+'">'+v+'</button>').join('')+'</div>';
+  $('tags').innerHTML='<div class="subt">Por uso principal</div><div class="urow"><button class="pill" type="button" data-t="" aria-pressed="'+(!tagSel)+'">Todas</button>'+Object.entries(USES).map(([k,v])=>'<button class="pill u-'+k+'" type="button" data-t="u:'+k+'" aria-pressed="'+(tagSel==='u:'+k)+'"><span aria-hidden="true">'+v[0]+'</span>'+v[1]+'</button>').join('')+'</div><div class="subt">Por tema</div><div class="urow">'+Object.entries(TAGS).filter(([k])=>!USETAGS.includes(k)).map(([k,v])=>'<button class="pill" type="button" data-t="'+k+'" aria-pressed="'+(tagSel===k)+'">'+v+'</button>').join('')+'</div>';
 }
 function renderCal(){const row=p=>'<tr class="u-'+useOf(p)+'"><td class="un"><a href="#p-'+p.id+'"><span class="dot" style="background:'+p.col+';display:inline-block;margin-right:6px"></span>'+esc(p.ca)+'</a></td>'+MES.map((m,i)=>{const n=i+1;return '<td class="c '+(p.harv.includes(n)?'h ':'')+(p.flor.includes(n)?'f ':'')+(n===NOW?'now':'')+'"><span></span></td>'}).join('')+'</tr>';
   $('cal').innerHTML='<table><thead><tr><th>Planta</th>'+MES.map((m,i)=>'<th class="'+(i+1===NOW?'now':'')+'">'+m+'</th>').join('')+'</tr></thead><tbody>'+Object.keys(USES).map(u=>{const ps=PL.filter(p=>useOf(p)===u);return ps.length?'<tr class="ug u-'+u+'"><td colspan="13"><span aria-hidden="true">'+USES[u][0]+'</span> '+USES[u][1]+' ('+ps.length+')</td></tr>'+ps.map(row).join(''):''}).join('')+'</tbody></table>'}
@@ -1104,14 +1245,63 @@ function huertoHTML(p){
   const rows=[['semillero','Semillero','s'],['siembra','Siembra directa','s'],['trasplante','Plantar / trasplantar','t'],['cosecha','Cosecha','c']].filter(r=>L(h[r[0]]).length);
   const cal='<table class="hcal"><thead><tr><th></th>'+MES.map((m,i)=>'<th class="'+(i+1===NOW?'now':'')+'">'+m.slice(0,1)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(([k,t,c])=>'<tr><td>'+t+'</td>'+MES.map((m,i)=>'<td class="'+(L(h[k]).includes(i+1)?'on '+c:'')+'" title="'+t+': '+MESL[i]+'"></td>').join('')+'</tr>').join('')+'</tbody></table><p class="hleg">Calendario para el litoral y prelitoral de Cataluña. En el interior y la montaña, retrasa 3–6 semanas las siembras y plantaciones de primavera y verano; las de otoño pásalas a finales de invierno o primavera, como dice cada ficha.</p>';
   const dl=[['Sol',h.sol],['Suelo',h.suelo],['Riego',h.riego],['Distancias',h.marco],['Necesita',h.necesita]].filter(x=>x[1]).map(([k,v])=>'<dt>'+k+'</dt><dd>'+esc(v)+'</dd>').join('');
-  return sec('Calendario',cal)+sec('Dónde y cómo','<dl class="dl">'+dl+'</dl>')+
+  return huertoTop(p)+sec('Calendario',cal)+sec('Dónde y cómo','<dl class="dl">'+dl+'</dl>')+
     (L(h.pasos).length?sec('Paso a paso','<ol>'+L(h.pasos).map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol>'):'')+
     sec('Vecinos en el huerto','<p><b>Le van bien:</b> '+esc(h.asociar||'—')+'</p><p><b>Mejor lejos:</b> '+esc(h.noasociar||'—')+'</p>'+(h.rotacion?'<p><b>Rotación:</b> '+esc(h.rotacion)+'</p>':''))+
     (L(h.plagas).length?sec('Plagas y problemas','<ul>'+L(h.plagas).map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>'):'')+
     sec('Cosecha y conservación','<p>'+esc(h.cosechar||'')+'</p>'+(h.conservar?'<p><b>Conservar:</b> '+esc(h.conservar)+'</p>':''))+
     (h.poda||h.injerto||h.polinizacion||h.anosfruto?sec('Árbol frutal','<dl class="dl">'+[['Poda',h.poda],['Injerto y portainjertos',h.injerto],['Polinización',h.polinizacion],['Años hasta dar fruto',h.anosfruto]].filter(x=>x[1]).map(([k,v])=>'<dt>'+k+'</dt><dd>'+esc(v)+'</dd>').join('')+'</dl>'):'')+
     (h.variedades?sec('Variedades','<p>'+esc(h.variedades)+'</p>'):'')+
-    (h.toxico?'<h3>Atención</h3><p class="hwarn">'+esc(h.toxico)+'</p>':'');
+    (h.toxico?'<h3>Atención</h3><p class="hwarn">'+esc(h.toxico)+'</p>':'')+guiaLink;
+}
+
+/* --- usos y cultivo --- */
+const DIF=['No se recomienda cultivarla','Fácil','Media','Difícil'],DIFN=['—','🌱','🌱🌱','🌱🌱🌱'];
+function usosHTML(p){
+  const u=useOf(p),g=USO.G[p.id],m=USO.M[p.id]||p.uses;
+  if(USO.NO[p.id])return sec('Usos','<p class="hwarn"><b>'+esc(USO.NO[p.id])+'.</b></p><p>'+esc(p.uses)+'</p>');
+  if(u==='coc')return sec('En la cocina (uso principal)','<p>'+esc(g)+'</p>')+(USO.MED2.includes(p.id)?sec('Como remedio (uso secundario)','<p>'+esc(limpiaUso(m))+'</p>'):'<p class="note">Es una planta para comer: no se usa como remedio.</p>');
+  if(u==='med')return sec('Como remedio','<p>'+esc(limpiaUso(m))+'</p>')+(g?sec('En la cocina','<p>'+esc(g)+'</p><p class="note">Los avisos de arriba (embarazo, edad, medicamentos) son para usarla como remedio, pero léelos también antes de cocinar con ella.</p>'):'');
+  return sec('Usos','<p>'+esc(p.uses)+'</p>');
+}
+const limpiaUso=t=>{const x=String(t).replace(/\.$/,'').split(/; ?|\. (?=[A-ZÁÉÍÓÚ])/).filter(y=>!/condiment|verdura|culinar|mermelada|postre|copos|encurtid/i.test(y)).join('; ');return (x?x[0].toUpperCase()+x.slice(1):String(t))+'.'};
+const CGEN={
+  seca:{pri:'Recorta lo seco y planta los ejemplares nuevos. Riega solo si no llueve en 3 semanas.',ver:'En el suelo, casi nada. Los recién plantados, una vez por semana y a fondo. Riega al anochecer.',oto:'La mejor época para plantar y sacar esquejes: la lluvia hace el trabajo.',inv:'No riegues. Vigila que no quede agua al pie; en maceta, ponla donde no le llueva a diario.'},
+  fresca:{pri:'Echa 2–3 cm de compost alrededor y planta o divide las matas.',ver:'Es la época crítica: riega a menudo, acolcha con paja y dale sombra a mediodía.',oto:'Divide las matas grandes, y corta a ras las que se secan solas.',inv:'Muchas desaparecen y rebrotan de la raíz: marca el sitio con una etiqueta y no caves ahí.'},
+  humeda:{pri:'Cambia la tierra de la maceta cada 2 años y replanta los trozos jóvenes.',ver:'No dejes que se seque: en maceta puede necesitar agua cada día. Aquí sí vale un plato con agua.',oto:'Corta a ras los tallos viejos y divide.',inv:'Riega menos, sin dejarla secar del todo. Es normal que se quede sin hojas.'},
+  acida:{pri:'Revisa el color de las hojas: si amarillean, sobra cal. Añade tierra de brezo.',ver:'Riega con agua de lluvia o sin cal, y acolcha con corteza de pino.',oto:'Buena época para plantar.',inv:'Aguanta bien el frío; guarda agua de lluvia para el verano.'},
+  anual:{pri:'Siembra y aclara: dejar plantas demasiado juntas es el error más común.',ver:'Riego regular, y corta flores u hojas a menudo para que siga dando.',oto:'Recoge semilla de las mejores plantas. Muchas se pueden sembrar ya.',inv:'Las sembradas en otoño crecen despacio: solo quita hierbas y vigila los caracoles.'},
+  arbol:{pri:'Limpia de hierba un metro alrededor del tronco. Revisa el tutor: que no apriete.',ver:'Los 2–3 primeros años: 20–40 litros cada 1–2 semanas, de una vez. Mejor mucho y pocas veces.',oto:'La mejor época para plantar, sobre todo los que no pierden la hoja.',inv:'Planta los de hoja caduca a raíz desnuda y poda lo seco, sin quitar más de una cuarta parte.'},
+  casa:{pri:'Cambia de maceta si las raíces salen por abajo, y empieza a abonar una vez al mes.',ver:'Riega más, siempre comprobando antes con el dedo. Lejos del sol directo de la ventana.',oto:'Deja de abonar y ve espaciando el riego.',inv:'Riega la mitad. Lejos de radiadores y de corrientes de aire frío.'},
+  fruita:{pri:'Abona con compost y vigila el pulgón en los brotes tiernos.',ver:'Riego regular mientras engorda la fruta; pon malla contra los pájaros y cosecha a menudo.',oto:'Planta los ejemplares nuevos y retira la fruta caída.',inv:'Es la época de podar y de plantar a raíz desnuda.'},
+  huertoc:{pri:'Quita hierbas cada semana y riega con regularidad.',ver:'Riega por la mañana, al pie, y acolcha con paja.',oto:'Echa 3–4 kg de compost por metro cuadrado y prepara la tierra.',inv:'Protege de las heladas fuertes con una manta de cultivo.'}
+};
+const calRows=(rows)=>'<table class="hcal"><thead><tr><th></th>'+MES.map((m,i)=>'<th class="'+(i+1===NOW?'now':'')+'">'+m.slice(0,1)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(([t,l,c])=>'<tr><td>'+t+'</td>'+MES.map((m,i)=>'<td class="'+(l.includes(i+1)?'on '+c:'')+'" title="'+t+': '+MESL[i]+'"></td>').join('')+'</tr>').join('')+'</tbody></table>';
+const guiaLink='<p class="cguia"><a class="pill" href="#empezar">¿Nunca has cultivado? Empieza aquí: regar, sembrar, hacer esquejes…</a></p>';
+function cultivoHTML(p){
+  const c=CULTIVO[p.id];if(!c)return sec('En casa','<p>'+esc(p.cult)+'</p>');
+  const res=(window.CULTRES||{})[p.id]||p.cult;
+  if(!c.d&&!(c.l&&c.l!=='—'))return '<p class="hwarn"><b>No se recomienda cultivarla.</b> '+esc(c.w)+'</p>'+sec('Si ya la tienes, o te sale sola','<ol>'+c.c.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol>')+(c.o.length?sec('Consejo','<ul>'+c.o.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>'):'');
+  const ids=[['Sembrar',c.ms,'s'],['Plantar, dividir o esquejes',c.me,'t'],['Podar o recortar',c.mp,'p'],['Recolectar',isTox(p)||USO.NO[p.id]?[]:p.harv,'c']].filter(x=>x[1].length);
+  const g=CGEN[c.g];const f=c.f&&!isTox(p)?c.f:'';
+  return (c.w?'<p class="hwarn"><b>Atención.</b> '+esc(c.w)+'</p>':'')+
+    '<div class="cvist"><div><small>Dificultad</small><b>'+DIFN[c.d]+' '+DIF[c.d]+'</b></div><div><small>Cuánto vive</small><b>'+esc(c.v)+'</b></div>'+(f?'<div><small>Primera cosecha</small><b>'+esc(f)+'</b></div>':'')+'</div>'+
+    '<p><b>En pocas palabras.</b> '+esc(res)+'</p>'+
+    sec('Condiciones ideales','<dl class="dl">'+[['☀ Luz',c.l],['❄ Frío',c.t],['⛰ Tierra',c.s],[c.g==='arbol'?'Cómo rellenar':'Mezcla para maceta',c.mix],['💧 Riego',c.r],['↔ Espacio y maceta',c.m]].filter(x=>x[1]).map(([k,v])=>'<dt>'+k+'</dt><dd>'+esc(v)+'</dd>').join('')+'</dl>')+
+    (ids.length?sec('Cuándo',calRows(ids)+'<p class="hleg">Meses para el litoral y prelitoral de Cataluña. En el interior y la montaña, retrasa 3–6 semanas lo de primavera y adelanta lo de otoño.</p>'):'')+
+    sec('Paso a paso','<ol>'+c.c.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol>')+
+    (g?sec('Cuidados en cada estación','<dl class="dl">'+[['Primavera',g.pri],['Verano',g.ver],['Otoño',g.oto],['Invierno',g.inv]].map(([k,v])=>'<dt>'+k+'</dt><dd>'+esc(v)+'</dd>').join('')+'</dl>'):'')+
+    (c.x.length?sec('Si algo va mal','<ul>'+c.x.map(x=>{const i=x.indexOf(': ');return '<li>'+(i>0&&i<70?'<b>'+esc(x.slice(0,i))+':</b> '+esc(x.slice(i+2)):esc(x))+'</li>'}).join('')+'</ul>'):'')+
+    (c.o.length?sec('Consejos','<ul>'+c.o.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>'):'')+guiaLink;
+}
+function huertoTop(p){const h=HUERTO1[p.id];if(!h)return '';
+  return '<div class="cvist"><div><small>Dificultad</small><b>'+DIFN[h.d]+' '+DIF[h.d]+'</b></div><div><small>¿En maceta?</small><b>'+esc(h.m)+'</b></div><div><small>Cuánto tarda</small><b>'+esc(h.t)+'</b></div></div><p class="cerr"><b>El error típico.</b> '+esc(h.e)+'</p>'}
+function renderEmpezar(){
+  const pill=id=>P[id]?'<a class="pill u-'+useOf(P[id])+'" href="#p-'+id+'" data-tab="'+(P[id].huerto?'hue':'cult')+'"><span class="dot" style="background:'+P[id].col+'"></span>'+esc(P[id].es.split(' (')[0])+'</a>':'';
+  const G={'emp-maceta':['alfabrega','julivert','herba-sana','tarongina','calendula','enciam','rave','cibulet','farigola','romani'],'emp-seco':['romani','farigola','espigol','sajolida','salvia','espernallac','sempreviva','llentiscle'],'emp-sombra':['tarongina','violeta','maduixera','vinagrella','julivert','galzeran','ortiga'],'emp-rapido':['rave','ruca','espinac','enciam','borratja','calendula','camamilla','carbasso'],'emp-nunca':['cicuta','aconit','belladona','colquic','estramoni','rici']};
+  for(const k in G)if($(k))$(k).innerHTML=G[k].map(pill).join('');
+  const now=PL.filter(p=>{const c=CULTIVO[p.id];return c&&c.d===1&&!isTox(p)&&!USO.NO[p.id]&&(c.ms.includes(NOW)||c.me.includes(NOW))});
+  const peq=now.filter(p=>CULTIVO[p.id].g!=='arbol'),arb=now.filter(p=>CULTIVO[p.id].g==='arbol');$('emp-mes').innerHTML=(peq.length?'<p>Plantas fáciles que puedes sembrar o plantar en '+MESL[NOW-1]+':</p><div class="pills">'+peq.map(p=>pill(p.id)).join('')+'</div>':'<p>En '+MESL[NOW-1]+' es mejor preparar la tierra y los tiestos.</p>')+(arb.length?'<p>Árboles y arbustos, si tienes terreno:</p><div class="pills">'+arb.map(p=>pill(p.id)).join('')+'</div>':'')+'<p>Para verduras, mira «Mi huerto» → «Qué se puede sembrar este mes».</p>';
 }
 function maderaHTML(p){const m=p.madera;if(!m)return '';
   const rows=[['Dureza',m.dureza],['Densidad (seca)',m.densidad],['Color y veta',m.veta],['Talla (gubia y formón)',m.talla],['Secado',m.secado],['Defectos',m.defectos],['Leña',m.lena],['Carbón',m.carbon],['Polvo y serrín',m.polvo],['Usos',m.usos]].filter(x=>x[1]);
@@ -1130,22 +1320,22 @@ function renderFicha(p){
   const r=recs[p.id]||{};
   const panes={
     id:sec('Rasgos clave','<ul>'+p.keys.map(k=>'<li>'+esc(k)+'</li>').join('')+'</ul>')+sec('Dónde vive','<p>'+esc(p.hab)+'</p>')+sec('Con qué se puede confundir','<p>'+esc(p.conf)+'</p>')+confHTML(p)+sec('Floración','<p>'+(p.flor.length?p.flor.map(n=>MESL[n-1]).join(', '):((p.tr&&p.tr.porte||[]).includes('sinflor')?'No florece: se reproduce por esporas':'En nuestro clima casi nunca florece'))+'.</p>'),
-    rec:sec('Parte que se usa','<p>'+esc(p.parts)+'. Época de recolección: '+p.harv.map(n=>MESL[n-1]).join(', ')+'.</p>')+sec('Cómo recolectar','<p>'+esc(p.rec)+'</p>')+sec('Cómo preparar','<p>'+esc(p.prep)+'</p>')+sec('Usos tradicionales','<p>'+esc(p.uses)+'</p>'),
-    cult:sec('En casa','<p>'+esc(p.cult)+'</p>'),
+    rec:sec('Parte que se usa','<p>'+esc(p.parts)+'. Época de recolección: '+p.harv.map(n=>MESL[n-1]).join(', ')+'.</p>')+sec('Cómo recolectar','<p>'+esc(p.rec)+'</p>')+sec('Cómo preparar','<p>'+esc(p.prep)+'</p>')+usosHTML(p),
+    cult:cultivoHTML(p),
     cul:sec('Conocimiento y cultura','<p>'+esc(p.cul)+'</p>')+sec('Familia','<p>'+esc(p.fam)+'</p>'),
-    rem:REM[p.id]?remHTML(REM[p.id]):'',
+    rem:REM[p.id]?remHTML(REM[p.id],solCoc(p)):'',
     lam:hasLam(p.id)?lamHTML(p):'',
     hue:huertoHTML(p),
     pel:peligroHTML(p),
     mad:maderaHTML(p)
   };
-  const T=isTox(p)?[['id','Identificar'],['pel','Peligro'],['cult','Tenerla en casa'],['cul','Cultura']]:p.huerto?[['id','Identificar'],['hue','Huerto'],['rec','Cosechar y cocinar'],['cul','Cultura']]:[['id','Identificar'],['rec','Recolectar y preparar'],['cult','Cultivar'],['cul','Cultura']];
-  if(REM[p.id])T.splice(2,0,['rem','Remedios']);
+  const T=isTox(p)?[['id','Identificar'],['pel','Peligro'],['cult','Tenerla en casa'],['cul','Cultura']]:p.huerto?[['id','Identificar'],['hue','Huerto'],['rec','Cosechar y cocinar'],['cul','Cultura']]:[['id','Identificar'],['rec',solCoc(p)?'Recolectar y cocinar':'Recolectar y preparar'],['cult','Cultivar'],['cul','Cultura']];
+  if(REM[p.id])T.splice(2,0,['rem',USO.NO[p.id]?'Avisos':solCoc(p)?'Recetas':useOf(p)==='coc'?'Recetas y remedios':'Remedios']);
   if(p.madera)T.splice(T.length-1,0,['mad','Madera']);
   if(hasLam(p.id))T.splice(1,0,['lam','Láminas']);
   if(!panes[tab]||!T.some(t=>t[0]===tab))tab='id';
   const sq=encodeURIComponent(p.sci.split(/[,(]/)[0].trim());
-  $('v-ficha').innerHTML='<a class="back" href="#plantas">← Todas las plantas</a><div class="fhead"><div><h2>'+esc(p.ca)+'</h2><p class="es">'+esc(p.es)+'</p><p class="sci">'+esc(p.sci)+' · '+esc(p.fam)+'</p></div><span class="swatch" style="background:'+p.col+'" title="Color de la flor"></span></div>'+
+  $('v-ficha').innerHTML='<a class="back" href="#plantas">← Todas las plantas</a><div class="fhead"><div><h2>'+esc(p.ca)+'</h2><p class="es">'+esc(p.es)+'</p><p class="sci">'+esc(p.sci)+' · '+esc(p.fam)+'</p><p class="meta" style="margin:8px 0 0">'+ubadge(p)+use2(p)+'</p></div><span class="swatch" style="background:'+p.col+'" title="Color de la flor"></span></div>'+
   '<div class="fbody"><div>'+strip(p)+banner(p)+'<div class="prec'+(p.risk===3||isTox(p)?' r3':'')+'"><b>'+riskL(p)+'</b>'+esc(p.prec)+((isTox(p)||p.risk>=2||/PELIGRO|MORTAL/.test(p.conf||'')||/112/.test((p.huerto&&p.huerto.toxico)||''))?' <a class="sos-link" href="#emergencia-'+esc(p.id)+'">¿Alguien se la ha comido? Qué hacer</a>':'')+'</div><div class="tabs" role="tablist">'+T.map(([k,v])=>'<button type="button" role="tab" data-tab="'+k+'" aria-selected="'+(tab===k)+'">'+v+'</button>').join('')+'</div><div class="pane" role="tabpanel">'+panes[tab]+'</div>'+fuentesHTML(p)+'</div>'+
   '<div class="side"><div class="panel"><h2 style="font-size:22px">Mi herbario</h2><form id="rf"><label class="opt" style="margin:0;color:var(--ink);font-size:16px"><input type="checkbox" id="f-known"'+(r.known?' checked':'')+'> La he conocido</label><label for="f-date">Fecha</label><input type="date" id="f-date" value="'+esc(r.date||'')+'"><label for="f-place">Lugar</label><input type="text" id="f-place" placeholder="Ej.: Montsant, camino de la ermita" value="'+esc(r.place||'')+'"><label for="f-notes">Notas</label><textarea id="f-notes" rows="3">'+esc(r.notes||'')+'</textarea><p><button class="btn" type="submit">Guardar</button></p><p class="msg" id="fmsg" aria-live="polite"></p></form></div>'+
   photoPanel(p)+'<div class="panel"><h2 style="font-size:22px">Ver más</h2>'+(isTox(p)?'':'<p><a class="pill" href="#despensa" data-dpre="'+p.id+'">Añadir a mi despensa</a></p>')+'<div class="links"><a class="pill" href="https://www.google.com/search?tbm=isch&q='+sq+'" target="_blank" rel="noopener">Fotos para identificarla</a><a class="pill" href="https://es.wikipedia.org/w/index.php?search='+sq+'" target="_blank" rel="noopener">Wikipedia</a></div></div></div></div>';
@@ -1304,12 +1494,12 @@ function lamPage(p){
   return '<section class="sheet lm"><div class="hd"><div><h2>'+esc(p.ca)+' · láminas</h2><div class="sci">'+esc(p.es)+' · '+esc(p.sci)+'</div></div></div><div class="lg6">'+
     LAMP.map(([k,v])=>d[k]?'<figure>'+d[k].svg+'<figcaption><b>'+v+'.</b> '+(Array.isArray(d[k].txt)?d[k].txt.map(esc).join(' '):esc(d[k].txt))+'</figcaption></figure>':'').join('')+'</div><p class="lg" style="margin-top:1mm">Dibujos esquemáticos: compáralos siempre con la planta real y con todas las claves de la ficha.</p></section>';
 }
-function remHTML(r){
+function remHTML(r,coc){
   const d=r.dosis||{},s=r.sobre||{};
-  const dl=[['Adultos',d.adulto],['Máximo al día',d.max],['Niños',d.ninos],['Duración del tratamiento',d.duracion],['Precauciones e interacciones',d.inter]].filter(x=>x[1]).map(([k,v])=>'<dt>'+k+'</dt><dd>'+esc(v)+'</dd>').join('');
-  return '<div class="rem">'+sec('Para qué se usa','<p>'+esc(r.resumen)+'</p>')+sec('Cantidades','<dl class="dl">'+dl+'</dl>')+
+  const dl=[['Adultos',d.adulto],[coc?'Máximo':'Máximo al día',d.max],['Niños',d.ninos],[coc?'Cada cuánto':'Duración del tratamiento',d.duracion],['Precauciones e interacciones',d.inter]].filter(x=>x[1]).map(([k,v])=>'<dt>'+k+'</dt><dd>'+esc(v)+'</dd>').join('');
+  return '<div class="rem">'+sec(coc?'En la cocina':'Para qué se usa','<p>'+esc(r.resumen)+'</p>')+sec('Cantidades','<dl class="dl">'+dl+'</dl>')+
   sec('Recetas',L(r.recetas).map(c=>'<div class="rcp"><h4>'+esc(c.t)+'</h4>'+(c.para?'<p class="para">'+esc(c.para)+'</p>':'')+'<b>Ingredientes</b><ul>'+L(c.ing).map(i=>'<li>'+esc(i)+'</li>').join('')+'</ul><b>Preparación</b><ol>'+L(c.pasos).map(i=>'<li>'+esc(i)+'</li>').join('')+'</ol>'+(c.consejo?'<p class="tip"><b>Consejo.</b> '+esc(c.consejo)+'</p>':'')+(c.conserva?'<p style="margin:0"><b>Se conserva:</b> '+esc(c.conserva)+'</p>':'')+'</div>').join(''))+
-  '<div class="od"><h3 style="margin-top:0">¿Hay sobredosis?</h3><p>'+esc(s.hay)+'</p>'+(s.sintomas?'<p><b>Síntomas:</b> '+esc(s.sintomas)+'</p>':'')+(s.consecuencias?'<p><b>Consecuencias:</b> '+esc(s.consecuencias)+'</p>':'')+'<b>Qué hacer</b><ol>'+L(s.hacer).map(i=>'<li>'+esc(i)+'</li>').join('')+'</ol>'+(s.frenar?'<p style="margin:0"><b>Cómo se frena:</b> '+esc(s.frenar)+'</p>':'')+'</div>'+(r.fuente?'<p class="src">'+esc(r.fuente)+'</p>':'')+'</div>';
+  '<div class="od"><h3 style="margin-top:0">'+(coc?'¿Puede sentar mal?':'¿Hay sobredosis?')+'</h3><p>'+esc(s.hay)+'</p>'+(s.sintomas?'<p><b>Síntomas:</b> '+esc(s.sintomas)+'</p>':'')+(s.consecuencias?'<p><b>Consecuencias:</b> '+esc(s.consecuencias)+'</p>':'')+'<b>Qué hacer</b><ol>'+L(s.hacer).map(i=>'<li>'+esc(i)+'</li>').join('')+'</ol>'+(s.frenar?'<p style="margin:0"><b>Cómo se frena:</b> '+esc(s.frenar)+'</p>':'')+'</div>'+(r.fuente?'<p class="src">'+esc(r.fuente)+'</p>':'')+'</div>';
 }
 function photoPanel(p){
   const l=ph(p.id);
@@ -1496,7 +1686,7 @@ async function buildOffline(){
       for(const id of ids){const r1=await fetch('ilus/'+encodeURIComponent(id)+'.js',{cache:'no-store'});if(r1.ok)lj+='\n'+(await r1.text())}}}catch(e){}
     html=html.split(ltag).join('<script>'+lj.replace(/<\/script/gi,'<\\/script')+'</'+'script>')}
   try{const rg=await fetch('glosario.js',{cache:'no-store'});if(rg.ok){const gj=(await rg.text()).replace(/<\/script/gi,'<\\/script');const bi=html.lastIndexOf('</body>');if(bi>0)html=html.slice(0,bi)+'<script>'+gj+'</'+'script>'+html.slice(bi)}}catch(e){}
-  for(const fn of ['confus.js','fuentes.js']){const ctag='<script src="'+fn+'"></'+'script>';
+  for(const fn of ['confus.js','fuentes.js','cultivo.js']){const ctag='<script src="'+fn+'"></'+'script>';
   if(html.includes(ctag)){let cj='';try{const r2=await fetch(fn,{cache:'no-store'});if(r2.ok)cj=await r2.text()}catch(e){}html=html.split(ctag).join('<script>'+cj.replace(/<\/script/gi,'<\\/script')+'</'+'script>')}}
   html=html.replace('<title>Cuaderno de plantas medicinales</title>','<title>Cuaderno de plantas medicinales (sin conexión)</title>');
   return html;
@@ -1511,10 +1701,10 @@ function route(keep){
   const isP=h.startsWith('p-')&&P[h.slice(2)];
   const isS=h==='emergencia'||h.startsWith('emergencia-');
   const isG=h.startsWith('peligro-');
-  const v=isP?'ficha':isS?'emergencia':isG?'peligro':h==='peligrosas'?'peligrosas':h==='glosario'?'glosario':h==='huerto'?'huerto':(['plantas','problemas','identificar','aprender','remedios','despensa','calendario','herbario','guia'].includes(h)?h:'plantas');
+  const v=isP?'ficha':isS?'emergencia':isG?'peligro':h==='peligrosas'?'peligrosas':h==='glosario'?'glosario':h==='huerto'?'huerto':(['empezar','plantas','problemas','identificar','aprender','remedios','despensa','calendario','herbario','guia'].includes(h)?h:'plantas');
   document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
   document.body.classList.toggle('sos-on',isS);if(isS){renderSOS(h.slice(11));if(!keep)window.scrollTo(0,0)}
-  if(isG){renderPel(h.slice(8));if(!keep)window.scrollTo(0,0)}if(v==='peligrosas')renderPels();if(v==='glosario')renderGlos();if(v==='huerto')renderHuerto();
+  if(isG){renderPel(h.slice(8));if(!keep)window.scrollTo(0,0)}if(v==='peligrosas')renderPels();if(v==='glosario')renderGlos();if(v==='huerto')renderHuerto();if(v==='empezar')renderEmpezar();
   document.querySelectorAll('#nav a').forEach(a=>{if(isG&&a.dataset.v==='peligrosas')a.classList.add('cur')});
   document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('cur',a.dataset.v===v||(isP&&a.dataset.v==='plantas')));
   if(isP){const id=h.slice(2);if(id!==curFicha){tab=nextTab||'id';nextTab='';curFicha=id;if(!keep)window.scrollTo(0,0)}if(!(keep&&document.activeElement&&document.activeElement.closest&&document.activeElement.closest('#rf')))renderFicha(P[id])}else curFicha='';
@@ -1526,7 +1716,7 @@ function foot(r){return '<div class="ft"><div><b>Encontrada el</b> <span class="
 const PASTE='<div class="paste"><div><span>Pega aquí la hoja</span></div><div><span>Pega aquí la flor</span></div></div>';
 function recPage(p){
   const r=REM[p.id],d=r.dosis||{},s=r.sobre||{};
-  return '<section class="sheet flow rc"><div class="hd"><div><h2>'+esc(p.ca)+' · remedios</h2><div class="sci">'+esc(p.es)+' · '+esc(p.sci)+'</div></div></div><p><b>Para qué:</b> '+esc(r.resumen)+'</p><table class="dt">'+[['Adultos',d.adulto],['Máximo al día',d.max],['Niños',d.ninos],['Duración',d.duracion],['Precauciones',d.inter]].filter(x=>x[1]).map(([k,v])=>'<tr><th>'+k+'</th><td>'+esc(v)+'</td></tr>').join('')+'</table>'+
+  return '<section class="sheet flow rc"><div class="hd"><div><h2>'+esc(p.ca)+(solCoc(p)?' · recetas':' · remedios')+'</h2><div class="sci">'+esc(p.es)+' · '+esc(p.sci)+'</div></div></div><p><b>Para qué:</b> '+esc(r.resumen)+'</p><table class="dt">'+[['Adultos',d.adulto],['Máximo al día',d.max],['Niños',d.ninos],['Duración',d.duracion],['Precauciones',d.inter]].filter(x=>x[1]).map(([k,v])=>'<tr><th>'+k+'</th><td>'+esc(v)+'</td></tr>').join('')+'</table>'+
   L(r.recetas).map(c=>'<div class="rr"><h3>'+esc(c.t)+(c.para?' <span>· '+esc(c.para)+'</span>':'')+'</h3><p><b>Ingredientes:</b> '+L(c.ing).map(esc).join(' · ')+'</p><ol>'+L(c.pasos).map(i=>'<li>'+esc(i)+'</li>').join('')+'</ol>'+(c.consejo?'<p><b>Consejo:</b> '+esc(c.consejo)+'</p>':'')+(c.conserva?'<p><b>Se conserva:</b> '+esc(c.conserva)+'</p>':'')+'</div>').join('')+
   '<div class="pr" style="margin-top:3mm"><b>¿Hay sobredosis?</b> '+esc(s.hay)+(s.sintomas?' <b>Síntomas:</b> '+esc(s.sintomas):'')+(s.consecuencias?' <b>Consecuencias:</b> '+esc(s.consecuencias):'')+'<ol>'+L(s.hacer).map(i=>'<li>'+esc(i)+'</li>').join('')+'</ol>'+(s.frenar?'<b>Cómo se frena:</b> '+esc(s.frenar):'')+'</div>'+(r.fuente?'<p class="lg" style="margin-top:1mm">'+esc(r.fuente)+'</p>':'')+'</section>';
 }
