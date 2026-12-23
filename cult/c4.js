@@ -90,4 +90,10 @@ datiler|2|De joven: 50 litros|4–6 años desde hijuelo|Podarla «en plumero» e
 morera|1|Difícil: 60 litros|2–4 años|Ponerla sobre una terraza o donde aparcas: mancha.
 figuera-de-moro|0|No la plantes|—|Plantarla: es invasora y está prohibido moverla. Aprovecha las que ya hay.
 atzeroler|1|Difícil: 50 litros|3–5 años|Comprar uno de semilla: tarda muchísimo. Pídelo injertado.
+taronger-dolc|2|Sí: 50 litros, con tierra para cítricos|3–4 años desde el injerto|Regar poco y a menudo: hojas amarillas. Riega a fondo y deja secar un poco. Y no plantes el injerto enterrado.
+xirimoier|3|Difícil: 60 litros|3–4 años injertado|No polinizar a mano: florece mucho y no da casi nada.
+nabiu-america|2|Sí, es lo mejor: 40 litros con tierra ácida|2–3 años|Regar con agua del grifo con cal: amarillea y muere en dos años.
+fonoll-dolc|2|Sí: 10 litros por planta|3–3,5 meses|Sembrarlo en primavera: se espiga sin hacer bulbo. Siembra en julio–agosto.
+bitxo|1|Sí: 10–15 litros|3 meses desde el trasplante|Sacarla a la terraza en abril: con frío se queda parada. Espera a mayo.
+tramus|2|Sí: 15 litros para 3 plantas|7–8 meses|Comerlos sin desamargar del todo. Si amarga, no se come. Y sembrarlos en tierra con cal.
 `.trim().split('\n').map(l=>l.split('|'));

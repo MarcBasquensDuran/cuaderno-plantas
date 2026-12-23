@@ -24,7 +24,7 @@ a{color:var(--flor)}
 button,input,select,textarea{font:inherit;font-size:16px}
 .wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
+.meter{flex-wrap:nowrap;align-items:center}.mbar{flex:1;max-width:320px;height:8px;border-radius:99px;background:rgba(255,255,255,.22);overflow:hidden}.mbar i{display:block;height:100%;background:#d9ecc4;border-radius:99px}.meter .mcount{white-space:nowrap}</style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#2c5234">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -1235,7 +1235,7 @@ async function saveRec(id,data){
 let tagSel='',q='',mSel=0,tab='id';
 function strip(p){return '<div class="strip" aria-hidden="true">'+MES.map((m,i)=>{const n=i+1;return '<i class="'+(p.harv.includes(n)?'h ':'')+(p.flor.includes(n)?'f ':'')+(n===NOW?'now':'')+'"></i>'}).join('')+'</div>'}
 function card(p){const r=recs[p.id];const v=verdict(p);return '<a class="card u-'+useOf(p)+'" href="#p-'+p.id+'">'+(v.lv!=='ok'?'<span class="cflag '+v.lv+'" title="'+VTXT[v.lv]+' para tu situación"></span>':'')+'<div class="chead"><div><h3><span class="dot" style="background:'+p.col+'"></span>'+esc(p.ca)+'</h3><p class="es">'+esc(p.es)+' · <span class="sci">'+esc(p.sci.split(' (')[0])+'</span></p></div>'+(ph(p.id).length?'<img class="cth" alt="" loading="lazy" src="'+phSrc(ph(p.id)[0])+'">':'')+'</div>'+strip(p)+'<div class="meta">'+(r&&r.known?'<span class="tag" style="color:var(--h);font-weight:700">Conocida</span>':'')+ubadge(p)+use2(p)+(REM[p.id]&&!USO.NO[p.id]?'<span class="tag" style="color:var(--flor);font-weight:700">'+(useOf(p)==='coc'?'Recetas':'Remedios')+'</span>':'')+p.tags.filter(t=>!USETAGS.includes(t)&&t!=='coc'&&!solCoc(p)).map(t=>'<span class="tag">'+TAGS[t]+'</span>').join('')+(p.risk>1||isTox(p)?'<span class="tag r'+Math.max(2,p.risk)+'">'+riskL(p)+'</span>':'')+'</div></a>'}
-function renderMeter(){const k=known().length;$('meter').innerHTML=PL.map(p=>'<svg viewBox="0 0 24 24" class="'+(recs[p.id]&&recs[p.id].known?'on':'off')+'"><title>'+esc(p.ca)+'</title><use href="#leaf"/></svg>').join('')+'<span class="mcount">'+k+' de '+PL.length+' conocidas</span>'}
+function renderMeter(){const k=known().length,n=PL.length;$('meter').innerHTML='<svg viewBox="0 0 24 24" class="'+(k?'on':'off')+'" aria-hidden="true"><use href="#leaf"/></svg><span class="mbar" role="progressbar" aria-label="Plantas conocidas" aria-valuemin="0" aria-valuemax="'+n+'" aria-valuenow="'+k+'"><i style="width:'+(k?Math.max(2,k/n*100):0).toFixed(1)+'%"></i></span><span class="mcount">'+k+' de '+n+' conocidas</span>'}
 function renderMonth(){const l=PL.filter(p=>p.harv.includes(NOW));
   const g=Object.keys(USES).map(u=>[u,l.filter(p=>useOf(p)===u)]).filter(x=>x[1].length);
   $('month').innerHTML='<h2>Para recoger en '+MESL[NOW-1]+'</h2><p>'+(l.length?l.length+' plantas están en su momento este mes, por su uso principal.':'Este mes no hay recolección prevista; buen momento para preparar el herbario.')+'</p>'+

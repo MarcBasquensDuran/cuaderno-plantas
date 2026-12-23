@@ -1,4 +1,4 @@
-require('./c1.js');require('./c2.js');require('./c3.js');
+require('./c1.js');require('./c2.js');require('./c3.js');require('./c5.js');
 const {C}=require('./_a.js'),H=require('./c4.js'),U=require('./gastro.js');
 const {PL}=require('./dump.js');const fs=require('fs');
 let bad=[];

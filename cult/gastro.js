@@ -1,10 +1,21 @@
 // USO: principal (coc = gastronómico), usos en cocina, y plantas desaconsejadas como remedio
 // COC: su uso principal es la cocina
-module.exports.COC=['borratja','fonoll-mari','lletso','colitxos','vinagrella','blet','estrago','alfabrega','orenga','sajolida','llorer','julivert','coriandre','anet','marduix'];
+module.exports.COC=['borratja','fonoll-mari','lletso','colitxos','vinagrella','blet','estrago','alfabrega','orenga','sajolida','llorer','julivert','coriandre','anet','marduix','safra','taperera','comi-cuina','caputxina','rave-rusti','pimpinella'];
 // además tienen un uso como remedio, secundario
-module.exports.MED2=['fonoll-mari','alfabrega','orenga','sajolida','llorer','julivert','coriandre','anet','marduix'];
+module.exports.MED2=['fonoll-mari','alfabrega','orenga','sajolida','llorer','julivert','coriandre','anet','marduix','comi-cuina'];
 module.exports.NO={celidonia:'No se usa: puede dañar el hígado',ruda:'No se usa: es tóxica y abortiva',poliol:'No se recomienda tomarlo: su esencia es tóxica para el hígado',pulmonaria:'No se recomienda tomarla',donzell:'Mejor no usarlo: lleva tuyona y hay alternativas más seguras'};
 module.exports.G={
+safra:'Unas hebras por persona, en caldo caliente 20 minutos antes: arroces, guisos, pescado y postres.',
+taperera:'Capullos curados en sal o vinagre, bien lavados: pescados, ensaladas, salsas y pizza.',
+'comi-cuina':'Grano tostado y molido en legumbres, mojos, morcilla, quesos y hummus.',
+caputxina:'Flores y hojas crudas en ensaladas y bocadillos; frutos verdes en vinagre, como alcaparras.',
+'rave-rusti':'Raíz rallada en el momento, con limón o vinagre: carnes, pescado ahumado y remolacha. Muy poca cantidad.',
+pimpinella:'Hojas tiernas crudas, con sabor a pepino: ensaladas, queso fresco, salsas verdes y bebidas.',
+curcuma:'Media cucharadita en arroces, legumbres, sopas y currys. Mancha.',
+'te-verd':'Bebida; hojas en polvo (matcha) en postres.',
+citronella:'La base blanca del tallo, machacada, en caldos, currys y arroces; se retira antes de comer.',
+levistic:'Una o dos hojas en sopas, caldos y guisos: sabe a apio muy concentrado.',
+roser:'Pétalos sin tratar en azúcar, mermelada, yogur y postres.',
 borratja:'Pencas y hojas tiernas, siempre cocidas: con patata, en tortilla, en sopa o rebozadas. Las flores, para adornar. Solo de vez en cuando (1–2 veces por semana como mucho).',
 'fonoll-mari':'Hojas tiernas en vinagre, como las alcaparras; en ensaladas y con pescado.',
 lletso:'Hojas jóvenes en ensalada; las mayores, hervidas o salteadas con ajo.',
@@ -71,4 +82,4 @@ plantatge:'Hojas muy tiernas en ensalada o cocidas.',
 
 };
 
-module.exports.M={'fonoll-mari':'Uso popular: abrir el apetito y ayudar a la digestión.',coriandre:'Los frutos, tradicionalmente, para digestiones pesadas y gases.',anet:'Los frutos, tradicionalmente, para gases y digestiones pesadas.',marduix:'Uso popular para digestiones pesadas y gases.'};
+module.exports.M={'comi-cuina':'Tradicionalmente, para gases y digestiones pesadas.','fonoll-mari':'Uso popular: abrir el apetito y ayudar a la digestión.',coriandre:'Los frutos, tradicionalmente, para digestiones pesadas y gases.',anet:'Los frutos, tradicionalmente, para gases y digestiones pesadas.',marduix:'Uso popular para digestiones pesadas y gases.'};
