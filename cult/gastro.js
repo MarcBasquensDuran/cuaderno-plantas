@@ -1,10 +1,18 @@
 // USO: principal (coc = gastronómico), usos en cocina, y plantas desaconsejadas como remedio
 // COC: su uso principal es la cocina
-module.exports.COC=['borratja','fonoll-mari','lletso','colitxos','vinagrella','blet','estrago','alfabrega','orenga','sajolida','llorer','julivert','coriandre','anet','marduix','safra','taperera','comi-cuina','caputxina','rave-rusti','pimpinella','aritjol','trevol-roig','alfals','stevia','all-ursi','barretets','cerverina','ravenissa','blet-blanc','repunxo','cerfull','shiso','agastache','sesam','nigella','sumac'];
+module.exports.COC=['borratja','fonoll-mari','lletso','colitxos','vinagrella','blet','estrago','alfabrega','orenga','sajolida','llorer','julivert','coriandre','anet','marduix','safra','taperera','comi-cuina','caputxina','rave-rusti','pimpinella','aritjol','trevol-roig','alfals','stevia','all-ursi','barretets','cerverina','ravenissa','blet-blanc','repunxo','cerfull','shiso','agastache','sesam','nigella','sumac','pebre-bord','cardamom','vainilla'];
 // además tienen un uso como remedio, secundario
-module.exports.MED2=['fonoll-mari','alfabrega','orenga','sajolida','llorer','julivert','coriandre','anet','marduix','comi-cuina'];
+module.exports.MED2=['fonoll-mari','alfabrega','orenga','sajolida','llorer','julivert','coriandre','anet','marduix','comi-cuina','cardamom'];
 module.exports.NO={ginkgo:'Solo en medicamentos de farmacia: la hoja cruda y las semillas son tóxicas',artemisa:'No se recomienda tomarla: puede provocar contracciones, alergia y lleva tuyona',eufrasia:'No se recomienda: nunca en los ojos, porque puede infectarlos',celidonia:'No se usa: puede dañar el hígado',ruda:'No se usa: es tóxica y abortiva',poliol:'No se recomienda tomarlo: su esencia es tóxica para el hígado',pulmonaria:'No se recomienda tomarla',donzell:'Mejor no usarlo: lleva tuyona y hay alternativas más seguras'};
 module.exports.G={
+'pebre-bord':'Unas bolitas rosas compradas, sobre queso, fruta o pescado.',
+'cardamom':'Semillas de la vaina en curris, café, arroz con leche y bollería.',
+'vainilla':'Vaina abierta en cremas, natillas, helados y azúcar.',
+'angelica':'Tallos tiernos cultivados, confitados o en compotas.',
+'pimpinella-gran':'Hojas tiernas en ensalada, con sabor a pepino.',
+'bambu':'Brotes pelados y bien hervidos, tirando el agua.',
+'moixera':'Frutos muy maduros, en mermelada colada.',
+
 'guixa':'Harina tostada en gachas, muy de vez en cuando.',
 'xaiota':'Fruto pelado y hervido en guisos, cremas y gratinados.',
 'garrofo':'Tierno y bien cocido en la paella; seco, en guisos.',
@@ -115,4 +123,4 @@ plantatge:'Hojas muy tiernas en ensalada o cocidas.',
 
 };
 
-module.exports.M={'comi-cuina':'Tradicionalmente, para gases y digestiones pesadas.','fonoll-mari':'Uso popular: abrir el apetito y ayudar a la digestión.',coriandre:'Los frutos, tradicionalmente, para digestiones pesadas y gases.',anet:'Los frutos, tradicionalmente, para gases y digestiones pesadas.',marduix:'Uso popular para digestiones pesadas y gases.'};
+module.exports.M={'cardamom':'Tradicionalmente, para digestiones pesadas y gases.','comi-cuina':'Tradicionalmente, para gases y digestiones pesadas.','fonoll-mari':'Uso popular: abrir el apetito y ayudar a la digestión.',coriandre:'Los frutos, tradicionalmente, para digestiones pesadas y gases.',anet:'Los frutos, tradicionalmente, para gases y digestiones pesadas.',marduix:'Uso popular para digestiones pesadas y gases.'};

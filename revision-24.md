@@ -20,3 +20,12 @@
 - Garrofón (Phaseolus lunatus), cianuro y cocción (Universidad de Oregón): https://extension.oregonstate.edu/ask-extension/featured/there-cyanide-lima-beans
 - Sorgo (Sorghum bicolor), cianuro en hojas y brotes (Ministerio de Industrias Primarias de Nueva Zelanda): https://www.mpi.govt.nz/dmsdocument/25688/direct
 - Espinos cervales (Rhamnus alaternus y afines), bayas purgantes (Gobierno de Alberta): https://www1.agric.gov.ab.ca/$department/deptdocs.nsf/all/agdex13352
+
+## Packs 110–113
+- Caña (Arundo donax), ficha del Ministerio (catálogo de invasoras, ámbito de Canarias): https://www.miteco.gob.es:443/content/dam/miteco/es/biodiversidad/temas/conservacion-de-especies/arundo_donax_2013_tcm30-69809.pdf
+- Bambú (Phyllostachys), cianuro en brotes crudos y cocción (agencia alimentaria de Australia y Nueva Zelanda): https://foodstandards.gov.au/consumer/chemicals/cassava
+- Enebro de la miera (Juniperus oxycedrus), recién nacido muerto por aceite de cada en la piel: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11338636/
+- Enebro de la miera (Juniperus oxycedrus), dos niños intoxicados (2025): https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12417266/
+- Angélica (Angelica archangelica), documento de la EMA sobre furanocumarinas: https://www.ema.europa.eu/en/risks-associated-furocoumarins-contained-preparations-angelica-archangelica-l-scientific-guideline
+- Pimienta rosa (Schinus molle y S. terebinthifolia), alergia cruzada con anacardo y pistacho: https://pmc.ncbi.nlm.nih.gov/articles/PMC6676063/
+- Pimienta rosa (Schinus molle y afines), caso de anafilaxia: https://pmc.ncbi.nlm.nih.gov/articles/PMC3512604
