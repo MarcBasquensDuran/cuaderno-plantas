@@ -217,7 +217,7 @@ window.PELIGRO = [
  efecto:'Vómitos, daño de la vista y convulsiones.',
  rasgos:['Hojas grandes en EMBUDO, partidas DOS veces','Sale de la tierra, no de rocas ni troncos','Bolitas de esporas en forma de riñón'],
  hab:'Bosques frescos y umbríos.'},
-{k:'camedrio',es:'Camedrio',ca:'Camedris, alzineta',sci:'Teucrium chamaedrys',fam:'Lamiáceas',nivel:2,rx:'Teucrium chamaedrys|[cC]amedrio',
+{k:'camedrio',ficha:'camedris',es:'Camedrio',ca:'Camedris, alzineta',sci:'Teucrium chamaedrys',fam:'Lamiáceas',nivel:2,rx:'Teucrium chamaedrys|[cC]amedrio',
  partes:'Toda la planta.',
  efecto:'Daña el hígado tras días o semanas de infusiones.',
  rasgos:['Matita leñosa con hojas brillantes como de ROBLE pequeño','Flores rosas con un solo labio','Tallo cuadrado y peludo'],

@@ -1,10 +1,16 @@
 // USO: principal (coc = gastronómico), usos en cocina, y plantas desaconsejadas como remedio
 // COC: su uso principal es la cocina
-module.exports.COC=['borratja','fonoll-mari','lletso','colitxos','vinagrella','blet','estrago','alfabrega','orenga','sajolida','llorer','julivert','coriandre','anet','marduix','safra','taperera','comi-cuina','caputxina','rave-rusti','pimpinella','aritjol','trevol-roig','alfals','stevia','all-ursi','barretets','cerverina','ravenissa','blet-blanc','repunxo','cerfull','shiso','agastache','sesam','nigella','sumac','pebre-bord','cardamom','vainilla'];
+module.exports.COC=['borratja','fonoll-mari','lletso','colitxos','vinagrella','blet','estrago','alfabrega','orenga','sajolida','llorer','julivert','coriandre','anet','marduix','safra','taperera','comi-cuina','caputxina','rave-rusti','pimpinella','aritjol','trevol-roig','alfals','stevia','all-ursi','barretets','cerverina','ravenissa','blet-blanc','repunxo','cerfull','shiso','agastache','sesam','nigella','sumac','pebre-bord','cardamom','vainilla','farigola-llimonera','salvia-romana','salvia-prats','ull-bou','margarideta'];
 // además tienen un uso como remedio, secundario
-module.exports.MED2=['fonoll-mari','alfabrega','orenga','sajolida','llorer','julivert','coriandre','anet','marduix','comi-cuina','cardamom'];
-module.exports.NO={'orella-os':'No se recoge: solo vive en el nordeste de la península y en el Pirineo francés, crece muy despacio y no está estudiada',ginkgo:'Solo en medicamentos de farmacia: la hoja cruda y las semillas son tóxicas',artemisa:'No se recomienda tomarla: puede provocar contracciones, alergia y lleva tuyona',eufrasia:'No se recomienda: nunca en los ojos, porque puede infectarlos',celidonia:'No se usa: puede dañar el hígado',ruda:'No se usa: es tóxica y abortiva',poliol:'No se recomienda tomarlo: su esencia es tóxica para el hígado',pulmonaria:'No se recomienda tomarla',donzell:'Mejor no usarlo: lleva tuyona y hay alternativas más seguras'};
+module.exports.MED2=['fonoll-mari','alfabrega','orenga','sajolida','llorer','julivert','coriandre','anet','marduix','comi-cuina','cardamom','margarideta'];
+module.exports.NO={'cap-ase':'Solo para aroma: su esencia lleva alcanfor y puede dar convulsiones','olivarda':'No se usa: causa eczema alérgico','enula':'Desaconsejada por la autoridad alemana: alergias y eficacia sin probar','carlina':'No se recoge ni se come: se confunde con el cardo de liga, mortal','orella-os':'No se recoge: solo vive en el nordeste de la península y en el Pirineo francés, crece muy despacio y no está estudiada',ginkgo:'Solo en medicamentos de farmacia: la hoja cruda y las semillas son tóxicas',artemisa:'No se recomienda tomarla: puede provocar contracciones, alergia y lleva tuyona',eufrasia:'No se recomienda: nunca en los ojos, porque puede infectarlos',celidonia:'No se usa: puede dañar el hígado',ruda:'No se usa: es tóxica y abortiva',poliol:'No se recomienda tomarlo: su esencia es tóxica para el hígado',pulmonaria:'No se recomienda tomarla',donzell:'Mejor no usarlo: lleva tuyona y hay alternativas más seguras'};
 module.exports.G={
+'farigola-llimonera':'Pescado, pollo, verduras, postres y limonadas: al final de la cocción.',
+'salvia-romana':'Hojas tiernas rebozadas; flores para azúcar y postres.',
+'salvia-prats':'Flores azules para adornar ensaladas y mantequilla.',
+'ull-bou':'Capullos en vinagre y brotes en tortilla, en poca cantidad.',
+'margarideta':'Flores y hojas tiernas en ensalada; capullos en vinagre.',
+
 'prunella':'Hojas tiernas en ensalada, bien lavadas y en poca cantidad; amargan un poco.',
 'herba-sant-benet':'La raíz, que huele a clavo, aromatiza compotas y vino caliente; se retira antes de servir.',
 
@@ -126,4 +132,4 @@ plantatge:'Hojas muy tiernas en ensalada o cocidas.',
 
 };
 
-module.exports.M={'cardamom':'Tradicionalmente, para digestiones pesadas y gases.','comi-cuina':'Tradicionalmente, para gases y digestiones pesadas.','fonoll-mari':'Uso popular: abrir el apetito y ayudar a la digestión.',coriandre:'Los frutos, tradicionalmente, para digestiones pesadas y gases.',anet:'Los frutos, tradicionalmente, para gases y digestiones pesadas.',marduix:'Uso popular para digestiones pesadas y gases.'};
+module.exports.M={'margarideta':'En la tradición, compresas para golpes leves.','cardamom':'Tradicionalmente, para digestiones pesadas y gases.','comi-cuina':'Tradicionalmente, para gases y digestiones pesadas.','fonoll-mari':'Uso popular: abrir el apetito y ayudar a la digestión.',coriandre:'Los frutos, tradicionalmente, para digestiones pesadas y gases.',anet:'Los frutos, tradicionalmente, para gases y digestiones pesadas.',marduix:'Uso popular para digestiones pesadas y gases.'};

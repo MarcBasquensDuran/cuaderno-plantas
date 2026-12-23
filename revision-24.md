@@ -40,3 +40,14 @@
 - Cincoenrama (Potentilla reptans): la EMA estudió a su pariente la tormentila: https://www.ema.europa.eu/en/medicines/herbal/tormentillae-rhizoma
 - Filipéndula (Filipendula vulgaris): advertencias de la EMA para su pariente la reina de los prados: https://www.e-lactancia.org/media/papers/Ulmaria-EMA2011.pdf
 - Doradilla (Asplenium ceterach), Inventario Español de los Conocimientos Tradicionales: https://www.miteco.gob.es/es/biodiversidad/temas/inventarios-nacionales/iect_ceterach_officinarum_tcm30-164093.pdf
+
+## Packs 118–121
+- Camedrio (Teucrium chamaedrys) y zamarrilla (Teucrium polium), daño del hígado (LiverTox, NIH): https://www.ncbi.nlm.nih.gov/books/NBK548282/
+- Camedrio (Teucrium chamaedrys), siete casos en Francia (1992): https://pubmed.ncbi.nlm.nih.gov/1605427/
+- Zamarrilla (Teucrium polium), hepatitis tras el parto: https://pmc.ncbi.nlm.nih.gov/articles/PMC6074566
+- Cantueso (Lavandula stoechas): convulsiones por alcanfor en niños: https://pubmed.ncbi.nlm.nih.gov/19403490/
+- Olivarda (Dittrichia viscosa), dermatitis alérgica (Actas Dermo-Sifiliográficas, 2016): https://www.actasdermo.org/en-allergic-contact-dermatitis-due-dittrichia-articulo-S1578219015003236
+- Helenio (Inula helenium), valoración negativa de la Comisión E: https://www.altmeyers.org/en/naturopathy/helenii-rhizoma-143217
+- Helenio (Inula helenium), dosis altas (Drugs.com): https://Drugs.com/npp/elecampane.html
+- Cardo santo (Centaurea benedicta), informe de la EMA (2023): https://www.ema.europa.eu/en/documents/herbal-report/final-assessment-report-cnicus-benedictus-l-herba_en.pdf
+- Carlina (Carlina acanthifolia) y cardo de liga (Atractylis gummifera), datos de Marruecos: https://pubmed.ncbi.nlm.nih.gov/21243460
