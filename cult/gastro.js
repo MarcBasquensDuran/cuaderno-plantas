@@ -1,10 +1,19 @@
 // USO: principal (coc = gastronómico), usos en cocina, y plantas desaconsejadas como remedio
 // COC: su uso principal es la cocina
-module.exports.COC=['borratja','fonoll-mari','lletso','colitxos','vinagrella','blet','estrago','alfabrega','orenga','sajolida','llorer','julivert','coriandre','anet','marduix','safra','taperera','comi-cuina','caputxina','rave-rusti','pimpinella','aritjol','trevol-roig','alfals','stevia'];
+module.exports.COC=['borratja','fonoll-mari','lletso','colitxos','vinagrella','blet','estrago','alfabrega','orenga','sajolida','llorer','julivert','coriandre','anet','marduix','safra','taperera','comi-cuina','caputxina','rave-rusti','pimpinella','aritjol','trevol-roig','alfals','stevia','all-ursi','barretets','cerverina','ravenissa','blet-blanc','repunxo','cerfull','shiso','agastache'];
 // además tienen un uso como remedio, secundario
 module.exports.MED2=['fonoll-mari','alfabrega','orenga','sajolida','llorer','julivert','coriandre','anet','marduix','comi-cuina'];
 module.exports.NO={ginkgo:'Solo en medicamentos de farmacia: la hoja cruda y las semillas son tóxicas',artemisa:'No se recomienda tomarla: puede provocar contracciones, alergia y lleva tuyona',eufrasia:'No se recomienda: nunca en los ojos, porque puede infectarlos',celidonia:'No se usa: puede dañar el hígado',ruda:'No se usa: es tóxica y abortiva',poliol:'No se recomienda tomarlo: su esencia es tóxica para el hígado',pulmonaria:'No se recomienda tomarla',donzell:'Mejor no usarlo: lleva tuyona y hay alternativas más seguras'};
 module.exports.G={
+'all-ursi':'Hojas en pesto, tortillas, sopas y mantequilla, revisadas una a una.',
+barretets:'Hojas jugosas en ensaladas y bocadillos.',
+cerverina:'Hojas crujientes y algo saladas en ensalada.',
+ravenissa:'Hojas y flores picantes en ensalada, pesto y pasta.',
+'blet-blanc':'Puntas hervidas (tira el agua), como la espinaca.',
+repunxo:'Raíz y hojas de huerto en ensalada o hervidas.',
+cerfull:'Hojas crudas sobre huevos, pescado, patatas y sopas.',
+shiso:'Hojas en sushi, tempura, vinagres y refrescos.',
+agastache:'Hojas y flores anisadas en postres e infusiones frías.',
 aritjol:'Brotes tiernos de primavera, siempre hervidos, en tortilla o revuelto.',
 'trevol-roig':'Florecitas sueltas en ensalada, de vez en cuando.',
 alfals:'Brotes germinados en casa y cocinados: salteados, sopas y tortillas.',
