@@ -51,3 +51,16 @@
 - Helenio (Inula helenium), dosis altas (Drugs.com): https://Drugs.com/npp/elecampane.html
 - Cardo santo (Centaurea benedicta), informe de la EMA (2023): https://www.ema.europa.eu/en/documents/herbal-report/final-assessment-report-cnicus-benedictus-l-herba_en.pdf
 - Carlina (Carlina acanthifolia) y cardo de liga (Atractylis gummifera), datos de Marruecos: https://pubmed.ncbi.nlm.nih.gov/21243460
+
+## Packs 122–125
+- Neguilla (Agrostemma githago), semillas tóxicas (Servicio de Conservación de EE. UU.): https://www.nrcs.usda.gov/sites/default/files/2022-09/CornCockle.pdf
+- Neguilla (Agrostemma githago), síntomas (Universidad de Carolina del Norte): https://plants.ces.ncsu.edu/plants/poisonous-plants/agrostemma-githago/
+- Arañuela (Nigella damascena) y ajenuz (Nigella sativa), semillas comparadas: https://pmc.ncbi.nlm.nih.gov/articles/9863492
+- Aciano (Centaurea cyanus), sin pruebas para los ojos (RxList): https://www.rxlist.com/supplements/cornflower.htm
+- Malva real (Alcea rosea): la EMA estudió a su pariente la malva común: https://www.ema.europa.eu/en/medicines/herbal/malvae-sylvestris-flos
+- Flor de Jamaica (Hibiscus sabdariffa), embarazo y mezclas con medicinas (Drugs.com): https://drugs.com/npp/hibiscus.html
+- Flor de Jamaica (Hibiscus sabdariffa), revisión sobre la tensión: https://termedia.pl/doi_ft/10.5114/fmpcr.2020.98253
+- Menta de agua (Mentha aquatica) y plantas de orilla crudas, duela del hígado (Organización Panamericana de la Salud): https://www.paho.org/es/temas/fascioliasis?page=3
+- Enea (Typha latifolia), metales en humedales con aguas residuales (Sicilia, 2017): https://heronetnext.epa.gov/reference/3987382
+- Lirio amarillo (Iris pseudacorus), tóxico y confusión con la enea (Gobierno de Alberta): https://open.alberta.ca/dataset/a4bf2d0a-6433-417f-a62e-64ec5304f4d2/resource/77ba17e0-ba72-4b3f-b499-38fedd9a572f/download/ard-weeds-pale-yellow-iris.pdf
+- Salicornia (Salicornia europaea), composición y sal: https://pmc.ncbi.nlm.nih.gov/articles/PMC4835422
