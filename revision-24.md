@@ -13,3 +13,10 @@
 - Lima (Citrus × aurantiifolia), quemadura con el sol: https://poison.org/articles/lime-juice-and-sun-can-cause-skin-rashes
 - Maracuyá (Passiflora edulis), sustancias que sueltan cianuro en hojas y tallos (Embrapa): https://www.alice.cnptia.embrapa.br/alice/bitstream/doc/1046808/1/40thISCCP482.pdf
 - Pasionarias con fruto verde tóxico (Passiflora adenopoda; aviso para Passiflora edulis): https://tropicalstudies.org/rbt/attachments/volumes/vol20-1/08-Saenz-Passiflora.pdf
+
+## Packs 106–109
+- Almorta (Lathyrus sativus), informe del Comité Científico de AECOSAN (2018), límite de 25 g al día en consumo esporádico: https://idus.us.es/server/api/core/bitstreams/ff7d2505-d63e-4c5d-b2bf-30f5bb24d5c5/content
+- Almorta (Lathyrus sativus), situación legal y quién debe evitarla (OCU): https://www.ocu.org/alimentacion/seguridad-alimentaria/consejos/harina-almortas-riesgos
+- Garrofón (Phaseolus lunatus), cianuro y cocción (Universidad de Oregón): https://extension.oregonstate.edu/ask-extension/featured/there-cyanide-lima-beans
+- Sorgo (Sorghum bicolor), cianuro en hojas y brotes (Ministerio de Industrias Primarias de Nueva Zelanda): https://www.mpi.govt.nz/dmsdocument/25688/direct
+- Espinos cervales (Rhamnus alaternus y afines), bayas purgantes (Gobierno de Alberta): https://www1.agric.gov.ab.ca/$department/deptdocs.nsf/all/agdex13352

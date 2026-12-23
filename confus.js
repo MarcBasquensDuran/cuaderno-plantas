@@ -112,7 +112,7 @@ window.PELIGRO = [
  efecto:'Vómitos y diarrea.',
  rasgos:['ARBUSTO de flores amarillas','Vainas grandes, hinchadas y transparentes como globos de papel','Hojas de folíolos redondeados'],
  hab:'Matorrales y márgenes de toda Cataluña.'},
-{k:'almorta',es:'Almorta',ca:'Guixa',sci:'Lathyrus sativus',fam:'Leguminosas',nivel:2,rx:'almorta|Lathyrus sativus|guija',
+{k:'almorta',ficha:'guixa',es:'Almorta',ca:'Guixa',sci:'Lathyrus sativus',fam:'Leguminosas',nivel:2,rx:'almorta|Lathyrus sativus|guija',
  partes:'Semillas, tomadas a menudo y durante mucho tiempo.',
  efecto:'Latirismo: parálisis de las piernas, que no se cura.',
  rasgos:['Tallo con ALAS','Hojas de solo 2 folíolos largos, con zarcillo','Flores azules o blancas'],

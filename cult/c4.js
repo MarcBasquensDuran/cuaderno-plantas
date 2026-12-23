@@ -102,4 +102,13 @@ plataner-fruiter|3|Sí: 60–80 litros, sin esperar fruta|2–3 años, si los da
 feijoa|1|Sí: 50 litros|3–4 años|Plantar una sola: florece mucho y da poco. Pon dos variedades.
 maracuja|2|Sí: 50 litros con valla|1–2 años|Coger los frutos verdes: no se comen. Espera a que caigan.
 pacaner|3|No|6–8 años desde el injerto|Plantarlo en un jardín pequeño: pasa de 20 metros.
+guixa|1|Poco práctico|7 meses|Comerlas como si fueran garbanzos: solo de vez en cuando y poca cantidad.
+xaiota|2|Difícil: 60 litros|6–7 meses|Desesperarse en agosto: no florece hasta septiembre.
+garrofo|2|Sí: 25 litros para 2 matas|3–4 meses|Sembrarlo pronto: con la tierra fría se pudre. Y nunca probarlo crudo.
+mill|1|Poco práctico|80–100 días|Dejarlo sin malla: los pájaros se lo comen antes que tú.
+melca|1|Poco práctico|4 meses|Hacer germinados con la semilla: sueltan cianuro.
+espelta|2|No|8–9 meses|No saber cómo quitar la cáscara: busca antes un molino que la descascare.
+barballa|2|Sí: 40 cm de hondo|5–7 meses|Usar semilla vieja: no nace. Cómprala cada año.
+escurconera|2|Sí: 45 cm de hondo|5–8 meses|Tirar de las hojas: la raíz se parte. Cava al lado.
+crosne|1|Sí, es lo mejor: 20 litros|7–8 meses|Plantarlo en arcilla: imposible lavar los anillos. Y se extiende: usa maceta.
 `.trim().split('\n').map(l=>l.split('|'));

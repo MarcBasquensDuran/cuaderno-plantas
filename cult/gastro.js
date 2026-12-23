@@ -5,6 +5,16 @@ module.exports.COC=['borratja','fonoll-mari','lletso','colitxos','vinagrella','b
 module.exports.MED2=['fonoll-mari','alfabrega','orenga','sajolida','llorer','julivert','coriandre','anet','marduix','comi-cuina'];
 module.exports.NO={ginkgo:'Solo en medicamentos de farmacia: la hoja cruda y las semillas son tóxicas',artemisa:'No se recomienda tomarla: puede provocar contracciones, alergia y lleva tuyona',eufrasia:'No se recomienda: nunca en los ojos, porque puede infectarlos',celidonia:'No se usa: puede dañar el hígado',ruda:'No se usa: es tóxica y abortiva',poliol:'No se recomienda tomarlo: su esencia es tóxica para el hígado',pulmonaria:'No se recomienda tomarla',donzell:'Mejor no usarlo: lleva tuyona y hay alternativas más seguras'};
 module.exports.G={
+'guixa':'Harina tostada en gachas, muy de vez en cuando.',
+'xaiota':'Fruto pelado y hervido en guisos, cremas y gratinados.',
+'garrofo':'Tierno y bien cocido en la paella; seco, en guisos.',
+'mill':'Grano hervido como guarnición, gachas y albóndigas.',
+'melca':'Grano maduro hervido, inflado o en harina sin gluten.',
+'espelta':'Panes, pasta y grano cocido; lleva gluten.',
+'barballa':'Raíz hervida, rebozada o en crema.',
+'escurconera':'Raíz hervida, gratinada o en crema.',
+'crosne':'Tubérculos salteados o en encurtido.',
+
 'aranger':'Fresco, en ensalada o zumo, si no tomas medicinas que choquen.',
 'llimer':'Zumo y ralladura en ceviches, currys, postres y bebidas.',
 'plataner-fruiter':'Fresco, en batidos y repostería; el macho, frito o cocido.',
