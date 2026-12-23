@@ -32,3 +32,12 @@
 - Hortensia (Hydrangea macrophylla), sustancia sin aclarar (Ministerio de Sanidad de Japón): https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000082116.html
 - Hortensia (Hydrangea macrophylla), eccema e intoxicaciones (Hospital Authority, Hong Kong): https://www3.ha.org.hk/toxicplant/en/hydrangea_macrophylla.html
 - Ciclamen (Cyclamen), toxicidad en mascotas (Toxins 2023): https://mdpi-res.com/d_attachment/toxins/toxins-15-00346/article_deploy/toxins-15-00346.pdf
+
+## Repaso R23 (packs 92–101)
+Repasadas las 30 fichas: toxicología, dosis, embarazo, niños y confusiones. Corregido:
+- Ispágula: aviso de alergia al polvo y de cambio brusco del ritmo intestinal (resumen de la EMA). La dosis de la ficha (5–10 g, 2–3 veces al día) está dentro de los 8–40 g diarios de la monografía (https://www.ema.europa.eu/en/documents/herbal-monograph/superseded-community-herbal-monograph-plantago-ovata-forssk-semen_en.pdf).
+- Ajenuz: la semilla que huele a fresa es la de la arañuela, no la comestible.
+- Ajo de oso: el margen de aparición de síntomas del cólquico pasa a 1–12 horas (serie de Liubliana: https://pubmed.ncbi.nlm.nih.gov/33156711/).
+- Ciclamen: el spray nasal existe como producto de farmacia; no se imita en casa.
+- Perifollo: el olor no basta. Zumaque: avisos de niños y embarazo.
+Sin fuente propia (conocimiento general, prudente): estepa, aritjol, veronica, artemisa, barretets, cerverina, ravenissa, repunxo, cerfull, agastache y sesam.
