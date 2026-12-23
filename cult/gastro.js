@@ -3,8 +3,11 @@
 module.exports.COC=['borratja','fonoll-mari','lletso','colitxos','vinagrella','blet','estrago','alfabrega','orenga','sajolida','llorer','julivert','coriandre','anet','marduix','safra','taperera','comi-cuina','caputxina','rave-rusti','pimpinella','aritjol','trevol-roig','alfals','stevia','all-ursi','barretets','cerverina','ravenissa','blet-blanc','repunxo','cerfull','shiso','agastache','sesam','nigella','sumac','pebre-bord','cardamom','vainilla'];
 // además tienen un uso como remedio, secundario
 module.exports.MED2=['fonoll-mari','alfabrega','orenga','sajolida','llorer','julivert','coriandre','anet','marduix','comi-cuina','cardamom'];
-module.exports.NO={ginkgo:'Solo en medicamentos de farmacia: la hoja cruda y las semillas son tóxicas',artemisa:'No se recomienda tomarla: puede provocar contracciones, alergia y lleva tuyona',eufrasia:'No se recomienda: nunca en los ojos, porque puede infectarlos',celidonia:'No se usa: puede dañar el hígado',ruda:'No se usa: es tóxica y abortiva',poliol:'No se recomienda tomarlo: su esencia es tóxica para el hígado',pulmonaria:'No se recomienda tomarla',donzell:'Mejor no usarlo: lleva tuyona y hay alternativas más seguras'};
+module.exports.NO={'orella-os':'No se recoge: solo vive en el nordeste de la península y en el Pirineo francés, crece muy despacio y no está estudiada',ginkgo:'Solo en medicamentos de farmacia: la hoja cruda y las semillas son tóxicas',artemisa:'No se recomienda tomarla: puede provocar contracciones, alergia y lleva tuyona',eufrasia:'No se recomienda: nunca en los ojos, porque puede infectarlos',celidonia:'No se usa: puede dañar el hígado',ruda:'No se usa: es tóxica y abortiva',poliol:'No se recomienda tomarlo: su esencia es tóxica para el hígado',pulmonaria:'No se recomienda tomarla',donzell:'Mejor no usarlo: lleva tuyona y hay alternativas más seguras'};
 module.exports.G={
+'prunella':'Hojas tiernas en ensalada, bien lavadas y en poca cantidad; amargan un poco.',
+'herba-sant-benet':'La raíz, que huele a clavo, aromatiza compotas y vino caliente; se retira antes de servir.',
+
 'pebre-bord':'Unas bolitas rosas compradas, sobre queso, fruta o pescado.',
 'cardamom':'Semillas de la vaina en curris, café, arroz con leche y bollería.',
 'vainilla':'Vaina abierta en cremas, natillas, helados y azúcar.',

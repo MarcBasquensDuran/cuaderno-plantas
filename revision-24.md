@@ -29,3 +29,14 @@
 - Angélica (Angelica archangelica), documento de la EMA sobre furanocumarinas: https://www.ema.europa.eu/en/risks-associated-furocoumarins-contained-preparations-angelica-archangelica-l-scientific-guideline
 - Pimienta rosa (Schinus molle y S. terebinthifolia), alergia cruzada con anacardo y pistacho: https://pmc.ncbi.nlm.nih.gov/articles/PMC6676063/
 - Pimienta rosa (Schinus molle y afines), caso de anafilaxia: https://pmc.ncbi.nlm.nih.gov/articles/PMC3512604
+
+## Packs 114–117
+- Oreja de oso (Ramonda myconi), dónde vive (Enciclopèdia Catalana): https://www.enciclopedia.cat/historia-natural-dels-paisos-catalans/les-gesneriacies
+- Oreja de oso (Ramonda myconi), planta que resucita y reliquia tropical (Universidad del País Vasco): https://www.ehu.eus/es/web/campusa/-/la-oreja-de-oso-una-joya-del-pirineo-que-guarda-el-secreto-de-la-resurreccion
+- Oreja de oso (Ramonda myconi), refugios glaciales (UAB y CREAF): https://ddd.uab.cat/pub/uabdivulga/uabdivulga_a2009m5/uabdivulga_a2009m5a13.pdf
+- Escrofularia (Scrophularia nodosa), falta de datos de seguridad (RxList): https://www.rxlist.com/supplements/figwort.htm
+- Escrofularia (Scrophularia nodosa), choque con diuréticos y litio: https://pharmasave.com/natural-products/carpenters-square/
+- Argentina (Potentilla anserina), monografía de la Comisión E, dosis y efectos: https://www.altmeyers.org/en/naturopathy/potentillae-anserinae-herba-143563
+- Cincoenrama (Potentilla reptans): la EMA estudió a su pariente la tormentila: https://www.ema.europa.eu/en/medicines/herbal/tormentillae-rhizoma
+- Filipéndula (Filipendula vulgaris): advertencias de la EMA para su pariente la reina de los prados: https://www.e-lactancia.org/media/papers/Ulmaria-EMA2011.pdf
+- Doradilla (Asplenium ceterach), Inventario Español de los Conocimientos Tradicionales: https://www.miteco.gob.es/es/biodiversidad/temas/inventarios-nacionales/iect_ceterach_officinarum_tcm30-164093.pdf
