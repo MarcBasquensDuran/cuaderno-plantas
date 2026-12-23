@@ -18,3 +18,17 @@
 - Cenizo (Chenopodium album), oxalatos en crudo y hervido: https://agris.fao.org/search/en/records/687a98129d6e0577321f6c66
 - Verduras silvestres del sureste, oxalatos y nitratos (incluye Chenopodium album): https://doi.org/10.1023%2FA%3A1007988815888
 - Shiso (Perilla frutescens), tóxico para el ganado (Universidad de Auburn): https://www.aces.edu/blog/topics/farming/perilla-mint-a-toxic-threat-to-livestock/
+
+## Packs 99–101
+- Zumaque (Rhus coriaria), reacción grave en persona alérgica al anacardo y al pistacho (EAACI): https://virtual.eaaci.org/media/6458
+- Ajenuz (Nigella sativa), revisión de seguridad de 2020: https://pmc.ncbi.nlm.nih.gov/articles/PMC10373399
+- Glicina (Wisteria floribunda), intoxicación de siete niños con una semilla o media: https://www.pubmed.gov/27973698/
+- Glicina (Wisteria), síntomas en adultos: https://pubmed.ncbi.nlm.nih.gov/8433406/
+- Laurel cerezo (Prunus laurocerasus), confusión con el laurel de cocina (Toxins 2022): https://www.mdpi.com/2072-6651/14/11/726/xml
+- Laurel cerezo (Prunus laurocerasus), cianuro y ganado (Massey University): https://poisonousplants.massey.ac.nz/data/laurel/laurel.html
+- Lluvia de oro (Laburnum anagyroides), ficha del Instituto alemán BfR: https://www.bfr.bund.de/en/risk-communication/dialog-formats/bfr-poisonous-plants-garden/common-laburnum/
+- Narciso (Narcissus), familia intoxicada por bulbos tomados por cebollas: https://pmc.ncbi.nlm.nih.gov/articles/PMC7648252
+- Narciso (Narcissus), información del centro de toxicología de EE. UU.: https://poison.org/articles/daffodils
+- Hortensia (Hydrangea macrophylla), sustancia sin aclarar (Ministerio de Sanidad de Japón): https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000082116.html
+- Hortensia (Hydrangea macrophylla), eccema e intoxicaciones (Hospital Authority, Hong Kong): https://www3.ha.org.hk/toxicplant/en/hydrangea_macrophylla.html
+- Ciclamen (Cyclamen), toxicidad en mascotas (Toxins 2023): https://mdpi-res.com/d_attachment/toxins/toxins-15-00346/article_deploy/toxins-15-00346.pdf
