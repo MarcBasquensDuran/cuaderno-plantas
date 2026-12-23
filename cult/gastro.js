@@ -5,6 +5,13 @@ module.exports.COC=['borratja','fonoll-mari','lletso','colitxos','vinagrella','b
 module.exports.MED2=['fonoll-mari','alfabrega','orenga','sajolida','llorer','julivert','coriandre','anet','marduix','comi-cuina'];
 module.exports.NO={ginkgo:'Solo en medicamentos de farmacia: la hoja cruda y las semillas son tóxicas',artemisa:'No se recomienda tomarla: puede provocar contracciones, alergia y lleva tuyona',eufrasia:'No se recomienda: nunca en los ojos, porque puede infectarlos',celidonia:'No se usa: puede dañar el hígado',ruda:'No se usa: es tóxica y abortiva',poliol:'No se recomienda tomarlo: su esencia es tóxica para el hígado',pulmonaria:'No se recomienda tomarla',donzell:'Mejor no usarlo: lleva tuyona y hay alternativas más seguras'};
 module.exports.G={
+'aranger':'Fresco, en ensalada o zumo, si no tomas medicinas que choquen.',
+'llimer':'Zumo y ralladura en ceviches, currys, postres y bebidas.',
+'plataner-fruiter':'Fresco, en batidos y repostería; el macho, frito o cocido.',
+'feijoa':'Pulpa con cuchara; pétalos en ensalada.',
+'maracuja':'Pulpa del fruto maduro con yogur, en zumos y postres.',
+'pacaner':'Nuez cruda, tostada, en tartas y ensaladas.',
+
 sesam:'Semillas tostadas en panes, humus, tahini y ensaladas.',
 nigella:'Semillas negras en panes, quesos y curris.',
 sumac:'Fruto molido, ácido, en ensaladas, carnes, arroces y humus. Mejor comprado.',

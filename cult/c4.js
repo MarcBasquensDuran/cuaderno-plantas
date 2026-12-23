@@ -96,4 +96,10 @@ nabiu-america|2|Sí, es lo mejor: 40 litros con tierra ácida|2–3 años|Regar 
 fonoll-dolc|2|Sí: 10 litros por planta|3–3,5 meses|Sembrarlo en primavera: se espiga sin hacer bulbo. Siembra en julio–agosto.
 bitxo|1|Sí: 10–15 litros|3 meses desde el trasplante|Sacarla a la terraza en abril: con frío se queda parada. Espera a mayo.
 tramus|2|Sí: 15 litros para 3 plantas|7–8 meses|Comerlos sin desamargar del todo. Si amarga, no se come. Y sembrarlos en tierra con cal.
+aranger|2|Sí: 60 litros|3–4 años desde el injerto|Cosecharlo pronto: amarga mucho. Déjalo en el árbol hasta enero o febrero.
+llimer|2|Sí, es lo mejor: 40 litros|2–3 años|Dejarla fuera en una noche de helada: muere. Guárdala en noviembre.
+plataner-fruiter|3|Sí: 60–80 litros, sin esperar fruta|2–3 años, si los da|Comprar Musa basjoo creyendo que dará plátanos: es ornamental.
+feijoa|1|Sí: 50 litros|3–4 años|Plantar una sola: florece mucho y da poco. Pon dos variedades.
+maracuja|2|Sí: 50 litros con valla|1–2 años|Coger los frutos verdes: no se comen. Espera a que caigan.
+pacaner|3|No|6–8 años desde el injerto|Plantarlo en un jardín pequeño: pasa de 20 metros.
 `.trim().split('\n').map(l=>l.split('|'));
