@@ -8782,3 +8782,108 @@ prob:[],ci:{},tr:{porte:['arbol'],flor:['ninguna'],umb:['no'],hoja:['lineal'],ol
 madera:{dureza:'Media: la más dura de las coníferas europeas corrientes.',densidad:'Unos 590–650 kg/m³ seca.',veta:'Rojiza, con anillos muy marcados.',talla:'Difícil: anillos duros y blandos, y astillas que se clavan hondo.',secado:'Se tuerce si va deprisa.',defectos:'Resina y nudos; se astilla.',lena:'Buena, pero chispea: nunca en chimenea abierta.',carbon:'Regular.',polvo:'Puede irritar piel y nariz: FFP2.',usos:'Fachadas, tarimas de exterior, tejas, vallas, bancales.',evitar:'Guantes: sus astillas se infectan con facilidad.'}}
 );
 window.PACKS.push({n:158,fecha:'2026-12-24 10:54',titulo:'Madera 14 (montaña): pino negro, pinaza y alerce',ids:['pi-negre','pinassa','larix'],nota:'Con perro, cuidado con la procesionaria de enero a mayo. Para exterior sin tratar, alerce.'});
+
+/* ===== Pack 159 · MADERA 15 (retamas): ginesta, godua, argelaga ===== */
+window.NEWPL.push(
+{id:'ginesta',ca:'Ginesta',es:'Gayomba (retama de olor)',sci:'Spartium junceum',fam:'Leguminosas (Fabáceas)',col:'#f4cc18',risk:2,tags:['toxica','taller'],parts:'Ninguna para comer. Tallos, para fibra y atar',harv:[],flor:[4,5,6,7],
+hab:'Taludes, bordes de carretera y monte soleado con cal, de toda Cataluña.',
+keys:['Tallos verdes, REDONDOS y lisos como juncos, casi sin hojas','Flores amarillas GRANDES, muy perfumadas','Mata de 1–3 m','Vaina plana y negra, con muchas semillas'],
+conf:'La escoba (gódua) tiene los tallos con CANTOS y hojas de tres. Las dos son tóxicas. No la confundas con «retama» de herbolario.',
+rec:'Para fibra: varas de un año, en agosto, con guantes.',prep:'No se come ni se toma.',uses:'Fibra, ataduras, ramos.',cult:'Al sol, en suelo pobre. No necesita riego.',
+cul:'Sus pétalos alfombran las calles en el Corpus de Sitges y de otros pueblos. Su fibra se tejía ya en la Grecia antigua.',
+prec:'TÓXICA, sobre todo la SEMILLA: lleva citisina, parecida a la nicotina. Nunca flores ni semillas en infusión.',
+prob:[],ci:{},tr:{porte:['arbusto'],flor:['amarilla'],umb:['no'],hoja:['lineal','entera'],olor:['si'],cuad:['no'],def:['no'],hab:['seco','ruderal']},
+peligro:{partes:'Toda la planta; la que más, la semilla.',sustancia:'Citisina y otros alcaloides, que actúan como la nicotina.',sintomas:'Ardor en la boca, babeo y vómitos violentos; dolor de cabeza, confusión, pupilas grandes. Grave: temblor, convulsiones, parálisis y no poder respirar.',tiempo:'Casi siempre, en menos de 1 hora.',
+auxilios:['Quita los restos de la boca y enjuágala.','No provoques el vómito.','Llama a Toxicología: 91 562 04 20, y di cuántas semillas.','Convulsiones, desmayo o respira mal: 112.','Guarda la vaina para enseñarla.'],mascotas:'Perros, cabras y ovejas: vómitos, temblores y muerte. También seca. Veterinario.',casa:'En un parque infantil, no. Corta las vainas en junio, antes de que se abran.'},
+taller:{tipo:'fibra',da:'Fibra fuerte, parecida al lino basto.',parte:'Varas verdes de un año.',cantidad:'Sale poca: reúne un buen haz para una madeja. Haz antes una prueba.',aguanta:'Muy resistente, también mojada.',usos:'Cuerda, saco, tela basta; las varas, para atar viñas y haces.',
+pasos:['Corta varas de un año en agosto, con guantes.','Átalas en haces y sécalas una semana.','Ponlas en agua, con peso encima, unos 8–10 días (orientativo): huele mal.','Lávalas en agua corriente.','Pela la piel con los dedos: esa es la fibra.','Sécala al sol y golpéala con un mazo.','Peina e hila como el lino.'],
+falla:['No se pela: le falta agua; 3 días más.','Se rompe: ha estado de más en el agua.'],
+seguro:'Guantes, y manos lavadas antes de comer. El agua de remojo es TÓXICA: lejos de animales y niños; no la eches al río. Si alguien la bebe: 91 562 04 20; si está mal, 112.'}},
+{id:'godua',ca:'Gódua (ginestell)',es:'Escoba (retama negra)',sci:'Cytisus scoparius',fam:'Leguminosas (Fabáceas)',col:'#f0c418',risk:2,tags:['toxica','madera'],parts:'Ninguna para comer. Ramas, para escobas y leña',harv:[],flor:[4,5,6],
+hab:'Suelos SIN cal: Montseny, Guilleries, Montnegre, Pirineo.',
+keys:['Tallos verdes con 5 CANTOS','Hojitas de TRES en tres, abajo','Flores amarillas sin perfume fuerte','Vaina negra con PELOS solo en el borde'],
+conf:'La gayomba tiene el tallo redondo y liso, y la flor perfumada.',
+rec:'Ramas para escobas, en invierno, con guantes.',prep:'No se come ni se toma.',uses:'Escobas, techos de cabaña, leña menuda.',cult:'Al sol, en suelo sin cal.',
+cul:'Dio nombre a los Plantagenet, reyes de Inglaterra: «planta genista», la rama que llevaban en el sombrero.',
+prec:'TÓXICA PARA EL CORAZÓN: la esparteína altera el ritmo y provoca contracciones. NUNCA en el embarazo ni con medicinas del corazón. Aún se vende para el corazón o para orinar: no la tomes.',
+prob:[],ci:{},tr:{porte:['arbusto'],flor:['amarilla'],umb:['no'],hoja:['compuesta'],olor:['no'],cuad:['no'],def:['no'],hab:['bosque','seco']},
+peligro:{partes:'Toda la planta: ramas, flores y semillas.',sustancia:'Esparteína, que frena el corazón y contrae el útero, y algo de citisina.',sintomas:'Náuseas, mareo, visión borrosa, pulso lento o irregular, palpitaciones. Grave: desmayo.',tiempo:'De 30 minutos a unas horas.',
+auxilios:['Quita los restos de la boca.','No provoques el vómito.','Llama a Toxicología: 91 562 04 20.','Desmayo, pulso raro, dolor de pecho o embarazo: 112.'],mascotas:'Perros, caballos y ganado: vómitos, debilidad y pulso raro. Veterinario.',casa:'Las flores parecen comestibles: enseña a los niños que no.'},
+madera:{dureza:'Dura, pero muy delgada.',densidad:'Sin dato fiable.',veta:'Fuera, amarillenta; el corazón, pardo verdoso y bonito.',talla:'Solo piezas pequeñas.',secado:'Se raja: séllala por las puntas.',defectos:'Troncos finos y torcidos.',lena:'Leña menuda que arde muy viva: buena para encender hornos.',carbon:'Sin datos fiables.',polvo:'FFP2: planta tóxica.',usos:'Escobas, mangos pequeños, chapa fina antigua.',evitar:'Nada que vaya a la boca: ni cucharas, ni pinchos, ni palillos.'}},
+{id:'argelaga',ca:'Argelaga',es:'Aliaga (aulaga)',sci:'Genista scorpius',fam:'Leguminosas (Fabáceas)',col:'#f0c830',risk:1,tags:['madera'],parts:'Ramas, para encender',harv:[],flor:[2,3,4,5],
+hab:'Monte seco con cal de media Cataluña y Aragón, donde hubo fuego o rebaños.',
+keys:['Mata gris de PINCHOS fuertes, de 0,5–2 m','Flores amarillas en pleno febrero','Hojas sencillas, pequeñas, que caen pronto','Pinchos que llevan flores'],
+conf:'El tojo (gatosa, Ulex parviflorus) es verde y pincha en todas direcciones; sus flores van en una bolsa peluda. Ninguna se come.',
+rec:'Ramas secas, con guantes de cuero.',prep:'No se come.',uses:'Encender hornos, vallas de espinos.',cult:'Sale sola. Sujeta laderas pobres.',
+cul:'Era la leña de los hornos de pan y con ella se socarraba el cerdo en la matanza.',
+prec:'No la tomes: es pariente de retamas tóxicas y no hay estudios. Pincho clavado que se hincha: médico. ARDE como gasolina: ni junto a casa ni con riesgo de incendio.',
+prob:[],ci:{emb:'x',lact:'x',nin:'x'},tr:{porte:['arbusto'],flor:['amarilla'],umb:['no'],hoja:['entera'],olor:['no'],cuad:['no'],def:['espinas'],hab:['seco']},
+madera:{dureza:'Dura, muy delgada.',densidad:'Sin dato fiable.',veta:'Amarillenta.',talla:'No sirve para tallar.',secado:'—',defectos:'Todo ramas finas.',lena:'Llamarada muy fuerte y corta: solo para encender, y en horno o estufa cerrada.',carbon:'No.',polvo:'FFP2.',usos:'Encender hornos de leña, cercas de espinos.',evitar:'Del 15 de marzo al 15 de octubre, en el bosque o a menos de 500 m, no se puede hacer fuego sin permiso en Cataluña.'}}
+);
+window.PACKS.push({n:159,fecha:'2026-12-24 11:10',titulo:'Madera 15 (retamas): gayomba, escoba y aliaga',ids:['ginesta','godua','argelaga'],nota:'Tres «retamas» amarillas: ninguna en infusión. La semilla de gayomba intoxica a niños.'});
+
+/* ===== Pack 160 · MATORRAL 2: espinavessa, bufalaga, foixarda ===== */
+window.NEWPL.push(
+{id:'espinavessa',ca:'Espinavessa',es:'Espina santa (espina de Cristo)',sci:'Paliurus spina-christi',fam:'Ramnáceas',col:'#c8c040',risk:1,tags:['madera'],parts:'Madera; la planta viva, como cerca',harv:[],flor:[5,6,7],
+hab:'Márgenes y setos del Empordà, Gironès, Garrotxa y Vallès.',
+keys:['Ramas en ZIGZAG','Espinas de DOS en dos: una recta y otra en GANCHO','Fruto como un SOMBRERO mexicano','Hojas con 3 nervios desde la base'],
+conf:'El azufaifo (gínjol) es de su familia y pincha igual, pero su fruto es una «aceituna» parda que se come.',
+rec:'Madera de podas, con guantes de cuero.',prep:'No se come.',uses:'Cercas que no cruza nadie; mangos pequeños.',cult:'Muy fácil. Seto defensivo, al sol y sin riego.',
+cul:'Una de las candidatas a corona de Cristo. Con ella se cerraban los campos antes del alambre.',
+prec:'La espina en gancho RASGA: gafas y guantes de cuero. Herida honda: lava y mira la vacuna del tétanos. El fruto se usó para orinar; no hay estudios: no lo tomes.',
+prob:[],ci:{emb:'x',lact:'x',nin:'x'},tr:{porte:['arbusto','arbol'],flor:['amarilla'],umb:['no'],hoja:['entera'],olor:['no'],cuad:['no'],def:['espinas'],hab:['seco','ruderal']},
+madera:{dureza:'Dura.',densidad:'Sin dato fiable.',veta:'Rojiza.',talla:'Buena para piezas pequeñas.',secado:'Lento, con las puntas selladas.',defectos:'Ramas finas y torcidas.',lena:'Buena, pero pincha.',carbon:'Sin datos fiables.',polvo:'FFP2.',usos:'Mangos, bastones, cercas secas.',evitar:'Quita las espinas antes de guardarla.'}},
+{id:'bufalaga',ca:'Bufalaga marina (pala marina)',es:'Bolaga (boalaga)',sci:'Thymelaea hirsuta',fam:'Timeleáceas',col:'#e8d860',risk:2,tags:['toxica'],parts:'Ninguna: toda la planta es tóxica',harv:[],flor:[10,11,12,1,2,3,4],
+hab:'Arenales, roquedos y campos abandonados del litoral.',
+keys:['Mata de 0,5–1,5 m, de ramas blandas que CUELGAN','Hojitas como ESCAMAS gruesas, pegadas al tallo','Tallo con pelusa BLANCA, como algodón','Florecitas amarillas de cuatro puntas, en invierno'],
+conf:'Las SIEMPREVIVAS y el tomillo huelen; esta no. La SOSA (salicornia) es jugosa y sin pelusa.',
+rec:'No se recoge.',prep:'Ninguno.',uses:'Ninguno: solo sujeta dunas y taludes.',cult:'Jardín de costa sin riego, si no hay niños pequeños.',
+cul:'Con su corteza, muy fuerte, se hacían cuerdas. Los pescadores la usaban para barrer y atar.',
+prec:'PURGANTE VIOLENTO: vómitos y diarrea, incluso con sangre. Es prima del torvisco y del matapollo. Su jugo irrita la piel y los ojos.',
+prob:[],ci:{},tr:{porte:['arbusto'],flor:['amarilla'],umb:['no'],hoja:['lineal','entera'],olor:['no'],cuad:['no'],def:['no'],hab:['seco']},
+peligro:{partes:'Toda la planta.',sustancia:'Diterpenos muy irritantes, como los del torvisco.',sintomas:'Ardor en la boca y la garganta, vómitos, diarrea fuerte, a veces con sangre, y deshidratación. En la piel, ampollas.',tiempo:'De minutos a pocas horas.',piel:'Agua y jabón; quítate la ropa manchada. Ojos: agua 15 minutos y urgencias.',
+auxilios:['Quita los restos de la boca y enjuágala.','No provoques el vómito.','Llama a Toxicología: 91 562 04 20.','Sangre, mucha debilidad o le cuesta tragar o respirar: 112.'],mascotas:'Perros: babas y vómitos. Las cabras la evitan. Veterinario.',casa:'Guantes y gafas al podar. No la quemes: su humo irrita.'}},
+{id:'foixarda',ca:'Foixarda',es:'Coronilla de fraile (globularia)',sci:'Globularia alypum',fam:'Plantagináceas',col:'#7a90e0',risk:1,tags:['toxica'],parts:'Ninguna: es un purgante',harv:[],flor:[10,11,12,1,2,3,4],
+hab:'Monte soleado y seco con cal, de todo el litoral y prelitoral.',
+keys:['Mata de 30–80 cm, dura y verde azulada','BOLAS de flores AZULES en pleno invierno','Hojas pequeñas acabadas en 1 o 3 PUNTAS','Sin olor'],
+conf:'El ROMERO, con flor azul también en invierno, tiene hojas como agujas y huele MUCHO.',
+rec:'No se recoge.',prep:'Ninguno.',uses:'Ninguno; jardín seco.',cult:'Al sol, en suelo pobre y drenado.',
+cul:'La montaña de Montjuïc tiene un lugar con su nombre: la Foixarda. En el Magreb se usa contra la diabetes.',
+prec:'PURGANTE. No la uses para el azúcar: en animales lo baja, en personas faltan ensayos, y con tus pastillas podría bajarlo de más.',
+prob:[],ci:{},tr:{porte:['arbusto'],flor:['lila'],umb:['no'],hoja:['entera'],olor:['no'],cuad:['no'],def:['no'],hab:['seco']},
+peligro:{partes:'Hojas y flores.',sustancia:'Iridoides como la globularina, de efecto laxante fuerte.',sintomas:'Retortijones, diarrea y vómitos. Con diabetes tratada: sudor, temblor y mareo por bajada de azúcar.',tiempo:'De 2 a 12 horas.',
+auxilios:['Bebe agua o suero a sorbos.','Llama a Toxicología: 91 562 04 20.','Con diabetes: mídete el azúcar y toma algo dulce si está baja.','Desmayo, confusión o sangre: 112.'],mascotas:'Sin datos: si vomita, veterinario.',casa:'Segura en el jardín: solo es un problema si se toma.'}}
+);
+window.PACKS.push({n:160,fecha:'2026-12-24 11:12',titulo:'Matorral 2: espina santa, bolaga y coronilla de fraile',ids:['espinavessa','bufalaga','foixarda'],nota:'Bolaga y foixarda florecen en invierno y son purgantes: no se toman.'});
+
+/* ===== Pack 161 · ALTA MONTAÑA: flor-neu, genepi, liquen-islandia ===== */
+window.NEWPL.push(
+{id:'flor-neu',ca:'Flor de neu',es:'Edelweiss (flor de las nieves)',sci:'Leontopodium nivale subsp. alpinum',fam:'Compuestas (Asteráceas)',col:'#f0f0e8',risk:2,tags:['resp'],parts:'Ninguna: está protegida',harv:[],flor:[7,8],
+hab:'Prados y rocas con cal de la alta montaña; en Cataluña, en muy pocos sitios.',
+keys:['ESTRELLA blanca de FIELTRO','Lo blanco son hojas; las flores, los botones amarillos del centro','Mata de 5–20 cm','Hojas estrechas, blancas por debajo'],
+conf:'Las patas de gato (Antennaria dioica) son más bajas, rosadas y sin estrella.',
+rec:'PROHIBIDO COGERLA en Cataluña. Una foto pesa menos.',prep:'Ninguno.',uses:'Ninguno. Las cremas de «edelweiss» usan planta cultivada.',cult:'De vivero, en rocalla con sol y grava.',
+cul:'Arrancarla para demostrar valor casi acabó con ella. Su nombre alemán es «blanco noble».',
+prec:'Está PROTEGIDA. En los Alpes se tomaba con leche para la barriga; no hay pruebas de que sirva.',
+prob:[],ci:{emb:'x',lact:'x',nin:'x'},tr:{porte:['hierba'],flor:['blanca','amarilla'],umb:['no'],hoja:['entera'],olor:['no'],cuad:['no'],def:['no'],hab:['seco']}},
+{id:'genepi',ca:'Genepí',es:'Genepí blanco',sci:'Artemisia umbelliformis',fam:'Compuestas (Asteráceas)',col:'#e0e0b0',risk:3,tags:['dig'],parts:'Ninguna: no se recoge',harv:[],flor:[7,8,9],
+hab:'Grietas y pedregales por encima de 2.300 m: Alpes, algún punto del Pirineo y Sierra Nevada.',
+keys:['Matita PLATEADA de 5–20 cm','Hojas partidas en dedos finos, sedosas','Botoncitos amarillos en espiga','Olor MUY fuerte, como a ajenjo'],
+conf:'Otras artemisas de roca son casi iguales: solo las separa un botánico.',
+rec:'NO se recoge: es rarísima aquí. El licor se hace con planta cultivada en los Alpes.',prep:'Ninguno en casa.',uses:'Licor alpino comprado.',cult:'De vivero alpino, en maceta con grava. Solo en montaña.',
+cul:'El licor de genepí es la bebida de los refugios de Saboya y el Piamonte. Coger la planta ha costado muchas caídas.',
+prec:'Lleva TUYONA, que en cantidad da convulsiones. La Unión Europea limita cuánta puede llevar el licor; el CASERO no lo controla nadie. No, con epilepsia, embarazo ni niños.',
+prob:[],ci:{emb:'x',lact:'x',nin:'x',ado:'x',epi:'x',comp:'x'},tr:{porte:['hierba'],flor:['amarilla'],umb:['no'],hoja:['dividida'],olor:['si'],cuad:['no'],def:['no'],hab:['seco']}},
+{id:'liquen-islandia',ca:"Liquen d'Islàndia",es:'Liquen de Islandia',sci:'Cetraria islandica',fam:'Parmeliáceas (líquenes)',col:'#8a6a44',risk:1,tags:['resp','dig'],parts:'El liquen entero, seco y COMPRADO',harv:[],flor:[],
+hab:'Suelos fríos y pobres de alta montaña: Pirineo.',
+keys:['No es planta ni musgo: es un LÍQUEN','Tiras pardas, tiesas y ramificadas, de 3–10 cm','Borde con PESTAÑAS oscuras','La base, a menudo ROJIZA'],
+conf:'Hay cientos de líquenes y alguno es TÓXICO, como el liquen del lobo (Letharia vulpina), amarillo LIMÓN. No recojas: compra en farmacia.',
+rec:'No se recoge: crece milímetros al año y guarda metales y contaminación del aire.',prep:'Infusión de liquen comprado.',uses:'Garganta irritada y tos seca; falta de apetito.',cult:'No se cultiva.',
+cul:'En Islandia, en las hambrunas, se remojaba y se hacía pan con él.',
+prec:'Solo comprado y para ADULTOS. Toma las medicinas al menos 1 hora aparte: retrasa que se absorban. Fiebre, ahogo o moco verde: médico.',
+prob:['tos','garganta'],ci:{emb:'x',lact:'x',nin:'x',ado:'x',med:'p'},tr:{porte:['sinflor'],flor:['ninguna'],umb:['no'],hoja:['dividida'],olor:['no'],cuad:['no'],def:['no'],hab:['seco','bosque']}}
+);
+window.REM['flor-neu']={resumen:'No se usa: está protegida y no hay pruebas de que cure nada.',dosis:{adulto:'Ninguna.',max:'Ninguna.',ninos:'No.',duracion:'—',inter:'Sin estudios.'},recetas:[{t:'En su lugar: manzanilla',para:'Digestión pesada',ing:['1 cucharadita de manzanilla seca','150 ml de agua'],pasos:['Vierte el agua recién hervida.','Tapa 10 minutos y cuela.','Tómala después de comer.'],consejo:'No, con alergia a las margaritas. Mira la ficha de la manzanilla.',conserva:'Recién hecha.'},{t:'La foto perfecta',para:'Conocerla',ing:['Cámara'],pasos:['Búscala en julio o agosto, con un guía o agente del parque.','No te salgas del camino.','No digas el sitio exacto en las redes.'],consejo:'El sitio exacto, solo a los agentes rurales.',conserva:'—'},{t:'Tenerla en casa',para:'Rocalla',ing:['Planta de vivero','Grava y tierra pobre'],pasos:['Compra la planta con etiqueta.','Plántala al sol, con mucha grava.','Riega poco y sin mojarla.'],consejo:'En la costa dura poco: necesita frío.',conserva:'—'}],sobre:{hay:'No se conoce.',sintomas:'No descritos.',consecuencias:'No se sabe.',hacer:['Dudas: 91 562 04 20.','Urgencias: 112.'],frenar:'No tomar más.'},fuente:'Uso popular alpino, sin estudios en personas. Sin monografía de la EMA.'};
+window.REM['genepi']={resumen:'No se hace en casa: es rarísima y lleva tuyona.',dosis:{adulto:'Ninguna en infusión. Licor comprado: una copita (30 ml), de tarde en tarde.',max:'Una copita.',ninos:'NUNCA.',duracion:'Nada de tomarlo a diario.',inter:'No, con epilepsia, medicinas para dormir o para los nervios, ni antes de conducir.'},recetas:[{t:'En su lugar: melisa',para:'Digestión pesada',ing:['1 cucharadita de melisa seca','150 ml de agua'],pasos:['Vierte el agua recién hervida.','Tapa 10 minutos y cuela.','Tómala después de comer.'],consejo:'Mira la ficha de la melisa.',conserva:'Recién hecha.'},{t:'Comprar licor con garantía',para:'Saber elegir',ing:['Botella con etiqueta y fabricante'],pasos:['Busca «génépi» de Saboya o del Piamonte.','Mira que lleve etiqueta y registro.','No compres botellas caseras.'],consejo:'El casero puede llevar demasiada tuyona o la planta equivocada.',conserva:'Años, cerrada.'},{t:'Si la ves en el monte',para:'Excursión',ing:['Cámara'],pasos:['Haz una foto.','No la toques ni pises la repisa.','No te asomes: la roca suelta mata cada año.'],consejo:'Terreno de caídas: vale más la vista desde el camino.',conserva:'—'}],sobre:{hay:'Sí: tuyona y, en el licor, alcohol.',sintomas:'Mareo, inquietud, temblor, vómitos.',consecuencias:'Convulsiones.',hacer:['Convulsiones o desmayo: 112.','Con síntomas leves: 91 562 04 20.','No conduzcas.'],frenar:'No tomar más.'},fuente:'Tradición alpina. Límite de tuyona en bebidas: Unión Europea. Sin monografía de la EMA.'};
+window.REM['liquen-islandia']={resumen:'Garganta irritada con tos seca. También, falta de apetito pasajera. Uso tradicional reconocido por la EMA.',dosis:{adulto:'1,5 g de liquen troceado (1 cucharada rasa) en 150 ml de agua hirviendo, 3 veces al día.',max:'6 g al día (4 tazas).',ninos:'La infusión, solo desde los 18 años. Pastillas de farmacia: desde los 6, según el prospecto.',duracion:'Si en 1 semana no mejoras, médico.',inter:'Deja 1 hora entre el liquen y cualquier medicina.'},recetas:[{t:'Infusión para la garganta',para:'Garganta irritada y tos seca',ing:['1,5 g de liquen comprado (1 cucharada rasa)','150 ml de agua'],pasos:['Vierte el agua hirviendo sobre el liquen.','Tapa 10 minutos y cuela.','Bebe a sorbos, templada, haciendo que toque la garganta.'],consejo:'Es AMARGA: una cucharadita de miel ayuda (no a menores de 1 año).',conserva:'Recién hecha.'},{t:'Maceración en frío',para:'Garganta irritada, menos amarga',ing:['1,5 g de liquen comprado','150 ml de agua fría'],pasos:['Lava el liquen.','Déjalo en el agua fría 1 hora, en la nevera.','Cuela y bebe en el momento.'],consejo:'La EMA pide tomarla recién hecha: no la guardes.',conserva:'No se guarda.'},{t:'Amargo antes de comer',para:'Falta de apetito pasajera, adultos',ing:['1–2 g de liquen comprado','150 ml de agua'],pasos:['Vierte el agua hirviendo sobre el liquen.','Tapa 10 minutos y cuela.','Toma una taza media hora antes de comer, hasta 3 al día.'],consejo:'Si pierdes peso sin querer, médico: no lo tapes con amargos.',conserva:'Recién hecha.'}],sobre:{hay:'No se han descrito casos.',sintomas:'Con mucha cantidad, molestias de barriga.',consecuencias:'El liquen silvestre puede llevar plomo y otros metales.',hacer:['Hinchazón de cara o ahogo: 112.','Dudas: 91 562 04 20.'],frenar:'No tomar más.'},fuente:'EMA/HMPC, monografía de Cetraria islandica (2014): uso tradicional.'};
+window.PACKS.push({n:161,fecha:'2026-12-24 11:14',titulo:'Alta montaña: edelweiss, genepí y liquen de Islandia',ids:['flor-neu','genepi','liquen-islandia'],nota:'Edelweiss y genepí, solo foto. El liquen, comprado y para adultos.'});

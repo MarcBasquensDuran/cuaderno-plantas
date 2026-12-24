@@ -95,3 +95,9 @@ Buscado y abierto (24-12-2026):
 - Procesionaria: más peligrosa de febrero a principios de mayo (Madrid); la OCU habla de finales de enero. La ficha pone de enero a mayo.
 - Tala: en terreno forestal privado de Cataluña hace falta comunicación previa, también para uso doméstico (hasta 2 t de madera o 12 t de leña). Visto en el resumen del buscador de la Generalitat; la página no dejó abrirse, así que no se enlaza.
 De conocimiento general, sin fuente propia: magnolio; densidad y dureza de fresno de flor, carpe, temblón, alerce y magnolio; cultivo; datos históricos.
+
+## Packs 159–161 (retamas, matorral 2, alta montaña)
+- Fuentes abiertas: IPCS (Spartium), PubMed 28992874, Drugs.com (Cytisus), Clot de Galvany (Thymelaea), PMC12693977 (Globularia), diba (flor-neu y Paliurus), AGRIS (genepí), EMA (Cetraria), bando de Terrassa (fuego), Govern (teléfono de los Agents Rurals 93 561 70 00).
+- SIN CONFIRMAR: protección legal del genepí en Cataluña (la ficha dice «no se recoge» por rareza, no por ley); toxicidad de argelaga (sin fuente: «no la tomes»); usos medicinales de espinavessa; días de enriado de la ginesta (orientativo).
+- Fuente débil: bufalaga (página divulgativa). La foixarda es poco tóxica en animales: va en Tóxicas por purgante y por la bajada de azúcar, con riesgo 1.
+- La monografía EMA de Cetraria consultada es el borrador; la página de la EMA la confirma como uso tradicional.
