@@ -1380,7 +1380,7 @@ function renderFicha(p){
     mad:maderaHTML(p),
     tal:tallerHTML(p)
   };
-  const T=isTox(p)?[['id','Identificar'],['pel','Peligro'],['cult','Tenerla en casa'],['cul','Cultura']]:p.huerto?[['id','Identificar'],['hue','Huerto'],['rec','Cosechar y cocinar'],['cul','Cultura']]:[['id','Identificar'],['rec',solCoc(p)?'Recolectar y cocinar':'Recolectar y preparar'],['cult','Cultivar'],['cul','Cultura']];
+  const T=isTox(p)?[['id','Identificar'],['pel','Peligro'],['cult','Tenerla en casa'],['cul','Cultura']]:p.huerto?[['id','Identificar'],['hue','Huerto'],['rec',p.tags.includes('coc')||p.tags.includes('frutal')?'Cosechar y cocinar':'Para qué sirve'],['cul','Cultura']]:[['id','Identificar'],['rec',solCoc(p)?'Recolectar y cocinar':'Recolectar y preparar'],['cult','Cultivar'],['cul','Cultura']];
   if(hasRem(p.id))T.splice(2,0,['rem',USO.NO[p.id]?'Avisos':solCoc(p)?'Recetas':useOf(p)==='coc'?'Recetas y remedios':'Remedios']);
   if(p.madera)T.splice(T.length-1,0,['mad','Madera']);
   if(p.taller)T.splice(p.peligro?2:1,0,['tal',p.taller.tipo==='fibra'?'Fibra':'Tinte']);

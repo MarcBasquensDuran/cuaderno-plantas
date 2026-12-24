@@ -5,6 +5,10 @@ module.exports.COC=['borratja','fonoll-mari','lletso','colitxos','vinagrella','b
 module.exports.MED2=['fonoll-mari','alfabrega','orenga','sajolida','llorer','julivert','coriandre','anet','marduix','comi-cuina','cardamom','margarideta','karkade','menta-aigua'];
 module.exports.NO={'panical-mar':'No se recoge: sujeta la duna y escasea','trevol-pudent':'No se usa: su jugo, con el sol, quema la piel','cap-ase':'Solo para aroma: su esencia lleva alcanfor y puede dar convulsiones','olivarda':'No se usa: causa eczema alérgico','enula':'Desaconsejada por la autoridad alemana: alergias y eficacia sin probar','carlina':'No se recoge ni se come: se confunde con el cardo de liga, mortal','orella-os':'No se recoge: solo vive en el nordeste de la península y en el Pirineo francés, crece muy despacio y no está estudiada',ginkgo:'Solo en medicamentos de farmacia: la hoja cruda y las semillas son tóxicas',artemisa:'No se recomienda tomarla: puede provocar contracciones, alergia y lleva tuyona',eufrasia:'No se recomienda: nunca en los ojos, porque puede infectarlos',celidonia:'No se usa: puede dañar el hígado',ruda:'No se usa: es tóxica y abortiva',poliol:'No se recomienda tomarlo: su esencia es tóxica para el hígado',pulmonaria:'No se recomienda tomarla',donzell:'Mejor no usarlo: lleva tuyona y hay alternativas más seguras'};
 module.exports.G={
+'dalia':'Pétalos en ensaladas y postres.',
+'crisantem':'Hoja en sopa o tempura; pétalos.',
+'hemerocallis':'Capullos cocidos, pocos; salteado y sopa.',
+
 'teff':'Tortitas (injera), gachas, pan sin gluten.',
 'amarant':'Grano hervido o inflado; hoja, como espinaca.',
 'chia':'Remojada: pudin, yogur, espesar.',

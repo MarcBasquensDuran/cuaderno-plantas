@@ -141,4 +141,13 @@ mongeta-pintada|2|Sí: 30 litros para 2 matas|3–4 meses|Ponerla donde pasa de 
 teff|2|Sí, pero da muy poco|3–4 meses|Sembrar a voleo: no distingues el teff de las hierbas. Siembra en líneas.
 amarant|1|Sí: 20 litros|4–5 meses|Dejar que grane en el suelo: sale por todas partes.
 chia|3|Sí: 15 litros|5–6 meses|Cultivarla donde hiela en noviembre: florece tarde y no da grano.
+veca|1|Sí, para abonar la tierra de un bancal; en maceta, no vale la pena|6 meses|Segarla tarde: grana y se hace mala hierba. En abril, con la primera flor.
+esparceta|1|No|1–3 años|Sembrarla en suelo ácido o encharcado.
+facelia|1|Sí: 10 litros, por la flor|6–8 semanas|Dejar la semilla al sol: nace a oscuras; tápala 1 cm.
+tagetes|1|Sí: 3–5 litros|2 meses|Poner cuatro matas entre los tomates y esperar que quiten los nematodos: hay que llenar el bancal 2 meses antes.
+alis|1|Sí: 3 litros|6–8 semanas|Enterrar la semilla: necesita luz.
+cosmos|1|Sí: 10 litros las bajas|2–3 meses|Abonarlo: hojas y pocas flores.
+dalia|1|Sí: 15 litros las bajas|3–4 meses|Dejar el tubérculo en tierra helada: se pudre.
+crisantem|1|Sí, es lo mejor: 10 litros|5–6 semanas|Cortarlo tarde o cocerlo mucho: amarga.
+hemerocallis|1|Sí: 15 litros|1–2 años|Plantarla en una casa con gato: lo mata.
 `.trim().split('\n').map(l=>l.split('|'));

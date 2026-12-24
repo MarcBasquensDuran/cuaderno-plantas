@@ -69,3 +69,16 @@ Buscado y abierto (24-12-2026):
 - Índigo: en muestras de I. tinctoria de Zimbabue NO se detectó indospicina; en otras especies del género sí, y daña el hígado. El aviso de no dar a animales es por prudencia.
 - Cártamo: la flor, probablemente insegura en el embarazo; aumenta el sangrado con anticoagulantes.
 De conocimiento general, sin fuente enlazada: teff y amaranto; recetas de tinte (cantidades, temperaturas, pH, tina 1-2-3), datos históricos, cultivo y fechas. En Andalucía el algodón tiene normas contra el gusano rosado: no se han consultado.
+
+## Packs 152–155 (abono verde, flores aliadas, flores comestibles y madera 11)
+Buscado y abierto (24-12-2026):
+- Veza: el veneno de la semilla aguanta la cocción. Se ha usado para falsificar lentejas.
+- Facelia: los alérgenos de contacto se encontraron en OTRAS especies (P. crenulata y parientes). Para P. tanacetifolia es prudencia.
+- Tagetes: la Universidad de Florida NO recomienda intercalarlo: hay que llenar el bancal al menos 2 meses antes. La ficha lo dice así, contra la creencia popular.
+- Aliso: atrae sírfidos y ayuda contra el pulgón de la lechuga; con muchas matas, la lechuga sale algo menor.
+- Flores comestibles: la Universidad de Colorado desaconseja las de floristería y vivero. La DALIA no sale en su lista: que se coman los pétalos es de conocimiento general.
+- Lirio de día: mortal para gatos (FDA). Colorado da todas sus partes por comestibles, con moderación; una autora de recolección cita cuatro personas con vómitos o diarrea. La ficha pide hervir, tirar el agua, probar una sola y no comer brotes ni raíces, y lo desaconseja en el embarazo y a niños: es más estricta que la fuente.
+- Melia: todo el árbol es tóxico, más los frutos maduros; los casos graves son casi todos de animales.
+- Mimosa: en el Catálogo de Especies Exóticas Invasoras, salvo Canarias y Baleares. El artículo 7 (texto consolidado del BOE) prohíbe posesión, transporte y comercio de ejemplares vivos y propágulos.
+- Árbol del amor: flores comestibles (varias fuentes botánicas). Vainas y semillas se desaconsejan por prudencia.
+De conocimiento general, sin fuente propia: esparceta, cosmos, datos de madera, dosis de siembra, fechas y cultivo.
