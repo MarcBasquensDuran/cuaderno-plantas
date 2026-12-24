@@ -7512,7 +7512,7 @@ window.NEWPL.push(
 {id:'salicornia',ca:'Salicòrnia, cirialera',es:'Salicornia (espárrago de mar)',sci:'Salicornia europaea y S. patula; Sarcocornia fruticosa',fam:'Amarantáceas',col:'#7ab050',risk:2,tags:['coc'],parts:'Puntas tiernas compradas o cultivadas',harv:[5,6,7,8],flor:[8,9,10],
 hab:'Marismas y salinas: delta del Ebro, Empordà.',
 keys:['Tallos CARNOSOS por trozos, como cuentas, sin hojas visibles','Sabor SALADO y crujiente','De 10 a 40 cm; en otoño se vuelve ROJA','Crece en barro salado'],
-conf:'No tiene parecidas tóxicas en la marisma; la sosa y otras plantas saladas se le parecen y no son dañinas en pequeña cantidad, pero son duras.',
+conf:'¡OJO! La BOLAGA (Thymelaea hirsuta), TÓXICA, vive en las arenas de al lado: es seca, con hojitas como escamas y pelusa blanca. Aprieta una ramita: si no suelta agua, no es salicornia. La sosa y otras plantas saladas se le parecen y no son dañinas en pequeña cantidad, pero son duras.',
 rec:'Las marismas suelen ser espacio PROTEGIDO: no la recojas. Se vende cultivada en pescaderías.',prep:'Lavada en dos aguas; cruda o escaldada 1 minuto, SIN sal.',uses:'Acompaña pescado y arroces.',cult:'En maceta, regando con agua con sal.',
 cul:'Sus cenizas daban la sosa para hacer vidrio y jabón: por eso en inglés es «glasswort», hierba del vidrio.',
 prec:'MUCHA SAL: no con tensión alta, corazón o riñón delicados, ni niños pequeños. No le eches sal al plato.',
@@ -8405,7 +8405,7 @@ conf:'Sin fruto se confunde con hibiscos y malvas. La ASCLEPIA y la adelfa tambi
 rec:'La borra, seca y bien abierta, de la cápsula a la bolsa.',prep:'Separa las semillas a mano; carda e hila.',uses:'Hilar, tejer, relleno. No se come ni se usa como remedio.',cult:'Semillero en abril a 25 °C; planta en mayo al sol. Borra a los 5–6 meses.',
 cul:'Se hila desde hace unos 7.000 años en la India y en América, por separado.',
 prec:'SEMILLA CON GOSIPOL: no se come, ni se da a perros, gallinas o cerdos. El aceite de algodón de la tienda va refinado, y es otra cosa. El polvo de cardar irrita los pulmones: mascarilla.',
-prob:[],ci:{nin:'p'},tr:{porte:['arbusto'],flor:['blanca','rosa'],umb:['no'],hoja:['lobulada'],olor:['no'],cuad:['no'],def:['no'],hab:['cultivada']},
+prob:[],ci:{nin:'x',emb:'x',lact:'x'},tr:{porte:['arbusto'],flor:['blanca','rosa'],umb:['no'],hoja:['lobulada'],olor:['no'],cuad:['no'],def:['no'],hab:['cultivada']},
 taller:{tipo:'fibra',da:'Fibra blanca, corta y suave, de 2–3 cm.',parte:'La borra de la cápsula.',cantidad:'Una mata da 10–20 cápsulas: unos 30–60 g de borra.',aguanta:'Lavados a 60 °C. Encoge la primera vez.',usos:'Hilo fino, relleno, mechas; muy buen tejido para teñir con índigo.',
 pasos:['Recoge las cápsulas abiertas con tiempo seco.','Saca las semillas con los dedos o apretando con un rodillo.','Carda la borra con dos cepillos hasta que quede en una capa.','Enrolla la capa en un churro flojo.','Hila con huso ligero, con mucha torsión y tirando poco.','Hierve el hilo 30 minutos con jabón neutro: así coge el tinte.'],
 falla:['El hilo se rompe: falta torsión o la borra está húmeda.','No coge el tinte: no se ha hervido con jabón.'],
@@ -8458,7 +8458,7 @@ conf:'En flor se confunde con la colza y las mostazas: esas tienen vainas finas,
 rec:'Corta hojas del primer año en verano. En flor ya no dan azul.',prep:'Solo para teñir.',uses:'Azul índigo.',cult:'Siembra en marzo, al sol, en suelo rico y con cal. Da 2–3 cortes el primer año.',
 cul:'Fue el azul de Europa hasta que llegó el índigo de la India. Se vendía en bolas, las «cocagnes»: de ahí, el «país de Jauja» francés.',
 prec:'No se toma. Se resiembra mucho: corta el tallo antes de que grane; en otros países es invasora.',
-prob:[],ci:{emb:'x',lact:'x'},tr:{porte:['hierba','roseta'],flor:['amarilla'],umb:['no'],hoja:['entera'],olor:['no'],cuad:['no'],def:['no'],hab:['seco','ruderal','cultivada']},
+prob:[],ci:{emb:'x',lact:'x',nin:'x'},tr:{porte:['hierba','roseta'],flor:['amarilla'],umb:['no'],hoja:['entera'],olor:['no'],cuad:['no'],def:['no'],hab:['seco','ruderal','cultivada']},
 taller:{tipo:'tinte',da:'Azul, de cielo a marino según los baños.',parte:'Hoja fresca, usada el mismo día.',cantidad:'1 kg de hojas da solo 1–3 g de azul.',fija:'No necesita: el azul se agarra solo. Hace falta una tina con cal y fructosa.',aguanta:'Muy bien el sol. Con el roce se gasta, como un vaquero.',usos:'Lana, seda, algodón y lino.',
 pasos:['Rompe las hojas y cúbrelas con agua a 80 °C, 10 minutos.','Cuela deprisa y enfría hasta 50 °C.','Añade carbonato de sodio poco a poco, hasta pH 9–10.','Bate 10 minutos: la espuma pasa de verde a AZUL y luego a blanca.','Deja posar una noche: el azul queda abajo.','Quita el agua y seca el poso.','Para teñir: tina templada con ese azul, cal apagada y fructosa, hasta que el agua se vea amarilla verdosa.','Mete la tela mojada 5 minutos, sácala y mira cómo se vuelve azul al aire. Repite.'],
 falla:['No sale azul: hojas viejas, o agua hirviendo.','La tina se queda azul: le falta fructosa o calor.'],
@@ -8470,7 +8470,7 @@ conf:'La reseda amarilla (Reseda lutea) tiene las hojas PARTIDAS en 3 y tiñe mu
 rec:'Corta la vara cuando la mitad de la espiga está en flor. Deja una de cada tres.',prep:'Seca colgada, a la sombra. Solo para teñir.',uses:'El amarillo más limpio y resistente.',cult:'Siembra en agosto donde vaya a quedarse; se corta al junio siguiente.',
 cul:'Con ella y con el pastel se hacía el verde «Lincoln» de Robin Hood. De aquí sale «gualda», el color de la bandera.',
 prec:'No se come ni se usa como remedio.',
-prob:[],ci:{},tr:{porte:['hierba','roseta'],flor:['amarilla','verde'],umb:['no'],hoja:['entera','lineal'],olor:['no'],cuad:['no'],def:['no'],hab:['seco','ruderal','cultivada']},
+prob:[],ci:{emb:'x',lact:'x',nin:'x'},tr:{porte:['hierba','roseta'],flor:['amarilla','verde'],umb:['no'],hoja:['entera','lineal'],olor:['no'],cuad:['no'],def:['no'],hab:['seco','ruderal','cultivada']},
 taller:{tipo:'tinte',da:'Amarillo limón; con pastel o índigo encima, VERDE.',parte:'Hojas, tallos finos y flores.',cantidad:'El mismo peso de planta seca que de tela.',fija:'Alumbre: 12 g por cada 100 g de lana, en agua caliente 1 hora.',aguanta:'Muy bien: es el amarillo vegetal que menos se va.',usos:'Lana, seda y algodón.',
 pasos:['Da el alumbre a la lana el día antes.','Pica la planta y cuécela 45 minutos, sin que hierva fuerte.','Cuela.','Añade una pizca de tiza: el amarillo se aviva.','Mete la lana mojada y mantén 45 minutos a 70–80 °C.','Aclara y seca a la sombra.','Para verde: tiñe primero de azul y después de amarillo.'],
 falla:['Sale mostaza apagado: ha hervido demasiado.','Sale flojo: planta ya granada.'],
@@ -8501,7 +8501,7 @@ conf:'Se parece a la galega y a la indigofera de jardín (Indigofera heterantha)
 rec:'Corta las ramas en agosto, por la mañana.',prep:'Solo para teñir.',uses:'Azul índigo.',cult:'Semillero en marzo a 25 °C, con la semilla lijada. Muere con frío.',
 cul:'Es el azul de los primeros vaqueros. El índigo sintético, desde 1897, acabó con sus plantaciones.',
 prec:'No se toma. Algunas plantas de su género envenenan el HÍGADO de caballos y perros: no la des a ningún animal.',
-prob:[],ci:{emb:'x',lact:'x'},tr:{porte:['arbusto'],flor:['rosa'],umb:['no'],hoja:['compuesta'],olor:['no'],cuad:['no'],def:['no'],hab:['cultivada']},
+prob:[],ci:{emb:'x',lact:'x',nin:'x'},tr:{porte:['arbusto'],flor:['rosa'],umb:['no'],hoja:['compuesta'],olor:['no'],cuad:['no'],def:['no'],hab:['cultivada']},
 taller:{tipo:'tinte',da:'Azul, de cielo a casi negro.',parte:'Hoja fresca; o polvo de índigo comprado.',cantidad:'Con polvo: 5–10 g por cada 100 g de tela.',fija:'No necesita. Hace falta una tina con cal y fructosa.',aguanta:'Muy bien el sol; se gasta con el roce.',usos:'Algodón, lino, lana y seda; reservas y nudos (shibori).',
 pasos:['Tina fácil «1-2-3»: 1 parte de índigo, 2 de cal apagada y 3 de fructosa.','Moja el índigo en polvo con agua templada, con mascarilla.','Echa la cal al agua a 50 °C y remueve; luego, la fructosa y el índigo.','Tapa 1–2 horas: el agua queda amarilla verdosa, con espuma cobriza.','Mete la tela MOJADA 3–5 minutos, sin agitar.','Sácala: sale verde y se vuelve azul al aire en 10 minutos.','Repite 3–6 veces.','Aclara con un chorro de vinagre y lava.'],
 falla:['Agua azul: aún no está lista; calor y más fructosa.','Destiñe mucho: pocas inmersiones largas en vez de muchas cortas.'],
@@ -8513,7 +8513,7 @@ conf:'Sus pétalos se venden como AZAFRÁN: el azafrán son hebras rojas que se 
 rec:'Pellizca los pétalos cuando pasan de naranja a rojo, de mañana y con guantes.',prep:'Seca a la sombra. Para teñir.',uses:'Tinte rosa y amarillo; aceite; flor seca.',cult:'Siembra en marzo, directa, al sol. Casi no necesita riego.',
 cul:'El rosa del maquillaje japonés antiguo salía del cártamo. También se usó en vendas de momias.',
 prec:'EMBARAZO: NO tomes la flor, se ha usado para provocar abortos. Con Sintrom u otros anticoagulantes, tampoco. Puede dar alergia si te la dan la ambrosía o las margaritas. El aceite de cocina de su semilla es otra cosa.',
-prob:[],ci:{emb:'x',lact:'x',antic:'x'},tr:{porte:['hierba'],flor:['naranja','amarilla','roja'],umb:['no'],hoja:['entera'],olor:['no'],cuad:['no'],def:['espinas'],hab:['seco','cultivada']},
+prob:[],ci:{emb:'x',lact:'x',antic:'x',nin:'x'},tr:{porte:['hierba'],flor:['naranja','amarilla','roja'],umb:['no'],hoja:['entera'],olor:['no'],cuad:['no'],def:['espinas'],hab:['seco','cultivada']},
 taller:{tipo:'tinte',da:'Primero, amarillo; después, ROSA.',parte:'Pétalos secos.',cantidad:'Para rosa: el mismo peso de pétalos que de tela, o el doble.',fija:'El rosa no lleva alumbre: se fija al agriar el baño con limón.',aguanta:'El rosa se va con el sol. Para bufandas y papel, no para cortinas.',usos:'Seda y algodón.',
 pasos:['Mete los pétalos en una bolsa y lávalos en agua fría hasta que salga clara: ese es el amarillo.','Pon la bolsa en agua nueva, FRÍA, con carbonato de sodio (pH 10–11), 1 hora.','Estruja: el agua sale marrón rojiza.','Añade zumo de limón poco a poco, hasta pH 6: se vuelve roja y hace burbujas.','Mete la tela mojada 2 horas, en frío.','Aclara y seca a la sombra.'],
 falla:['No sale rosa: has calentado el baño.','Sale naranja: falta lavar el amarillo.'],
@@ -8655,7 +8655,7 @@ window.PACKS.push({n:154,fecha:'2026-12-24 10:34',titulo:'Flores comestibles: da
 
 /* ===== Pack 155 · MADERA 11: melia, mimosa, arbre-amor ===== */
 window.NEWPL.push(
-{id:'melia',ca:'Mèlia',es:'Melia (cinamomo, árbol del paraíso)',sci:'Melia azedarach',fam:'Meliáceas',col:'#b8a0e0',risk:2,tags:['madera','toxica'],parts:'Ninguna para comer. Madera de poda',harv:[],flor:[4,5,6],
+{id:'melia',ca:'Mèlia',es:'Melia (cinamomo, árbol del paraíso)',sci:'Melia azedarach',fam:'Meliáceas',col:'#b8a0e0',risk:3,tags:['madera','toxica'],parts:'Ninguna para comer. Madera de poda',harv:[],flor:[4,5,6],
 hab:'Calles, plazas y patios de colegio de todo el litoral.',
 keys:['Hojas grandes, dos veces en pluma','Flores LILA con tubo morado oscuro, perfumadas','BOLITAS AMARILLAS en racimo, que cuelgan todo el INVIERNO','Dentro, un hueso con surcos: se hacían rosarios'],
 conf:'El ALMEZ (lledoner) tiene hoja sencilla y bolitas NEGRUZCAS de una en una, comestibles. El fresno y el ailanto no dan bolitas amarillas.',
@@ -8663,7 +8663,7 @@ rec:'Madera de podas municipales, con guantes.',prep:'No se come ni se toma.',us
 cul:'Con sus huesos, que ya traen agujero, se hacían las cuentas de los rosarios. De ahí, «árbol de los rosarios».',
 prec:'BOLITAS TÓXICAS, más las amarillas y maduras. Recógelas del suelo si hay niños, perros o cerdos.',
 prob:[],ci:{},tr:{porte:['arbol'],flor:['lila'],umb:['no'],hoja:['compuesta'],olor:['si'],cuad:['no'],def:['no'],hab:['cultivada','ruderal']},
-peligro:{partes:'Todo el árbol; sobre todo, los frutos maduros.',sustancia:'Meliatoxinas, que irritan el intestino y atacan el sistema nervioso.',sintomas:'Pocas bolitas: vómitos y diarrea leves. Muchas: sueño, debilidad, convulsiones, daño del hígado y dificultad para respirar.',tiempo:'Desde 1 hora; a veces, varias horas después.',
+peligro:{partes:'Todo el árbol; sobre todo, los frutos maduros.',sustancia:'Meliatoxinas, que irritan el intestino y atacan el sistema nervioso.',sintomas:'Pocas bolitas: vómitos y diarrea leves. Muchas: sueño, debilidad, convulsiones, daño del hígado y dificultad para respirar; en los casos más graves, la muerte.',tiempo:'Desde 1 hora; a veces, varias horas después.',
 auxilios:['Quita los restos de la boca y enjuágala.','No provoques el vómito.','Llama a Toxicología: 91 562 04 20, y di cuántas ha comido.','Muy dormido, débil, con convulsiones o respira mal: 112.'],mascotas:'PERROS: vómitos, temblores y convulsiones a las 2–4 horas. Veterinario ya. También cerdos y gatos.',casa:'Barre los frutos del suelo en invierno. Enseña a los niños que esas bolitas no se comen.'},
 madera:{dureza:'Media.',densidad:'Unos 500–650 kg/m³ seca.',veta:'Rojiza y vistosa, con anillos marcados; recuerda al cedro o al fresno teñido.',talla:'Buena y agradecida; se cepilla y pule bien.',secado:'Rápido y con pocas grietas.',defectos:'Ramas quebradizas y madera joven blanda.',lena:'Arde bien, calor medio.',carbon:'Correcto; sin datos fiables de uso destacado.',polvo:'Puede irritar ojos y nariz: FFP2 y aspiración.',usos:'Muebles, cajas, torno, chapas, tallas.',evitar:'No hagas con ella cucharas, cuencos ni juguetes para la boca: el árbol es tóxico.'}},
 {id:'mimosa',ca:'Mimosa',es:'Mimosa',sci:'Acacia dealbata',fam:'Leguminosas (Fabáceas)',col:'#f4d428',risk:1,tags:['madera'],parts:'Madera de árboles que se quitan',harv:[],flor:[1,2,3],
@@ -8785,10 +8785,10 @@ window.PACKS.push({n:158,fecha:'2026-12-24 10:54',titulo:'Madera 14 (montaña): 
 
 /* ===== Pack 159 · MADERA 15 (retamas): ginesta, godua, argelaga ===== */
 window.NEWPL.push(
-{id:'ginesta',ca:'Ginesta',es:'Gayomba (retama de olor)',sci:'Spartium junceum',fam:'Leguminosas (Fabáceas)',col:'#f4cc18',risk:2,tags:['toxica','taller'],parts:'Ninguna para comer. Tallos, para fibra y atar',harv:[],flor:[4,5,6,7],
+{id:'ginesta',ca:'Ginesta',es:'Gayomba (retama de olor)',sci:'Spartium junceum',fam:'Leguminosas (Fabáceas)',col:'#f4cc18',risk:3,tags:['toxica','taller'],parts:'Ninguna para comer. Tallos, para fibra y atar',harv:[],flor:[4,5,6,7],
 hab:'Taludes, bordes de carretera y monte soleado con cal, de toda Cataluña.',
 keys:['Tallos verdes, REDONDOS y lisos como juncos, casi sin hojas','Flores amarillas GRANDES, muy perfumadas','Mata de 1–3 m','Vaina plana y negra, con muchas semillas'],
-conf:'La escoba (gódua) tiene los tallos con CANTOS y hojas de tres. Las dos son tóxicas. No la confundas con «retama» de herbolario.',
+conf:'La escoba (gódua) tiene los tallos con CANTOS y hojas de tres. Las dos son tóxicas. Si en una bolsa pone «retama», tampoco la tomes: ese nombre junta varias plantas tóxicas.',
 rec:'Para fibra: varas de un año, en agosto, con guantes.',prep:'No se come ni se toma.',uses:'Fibra, ataduras, ramos.',cult:'Al sol, en suelo pobre. No necesita riego.',
 cul:'Sus pétalos alfombran las calles en el Corpus de Sitges y de otros pueblos. Su fibra se tejía ya en la Grecia antigua.',
 prec:'TÓXICA, sobre todo la SEMILLA: lleva citisina, parecida a la nicotina. Nunca flores ni semillas en infusión.',
@@ -8852,7 +8852,7 @@ cul:'La montaña de Montjuïc tiene un lugar con su nombre: la Foixarda. En el M
 prec:'PURGANTE. No la uses para el azúcar: en animales lo baja, en personas faltan ensayos, y con tus pastillas podría bajarlo de más.',
 prob:[],ci:{},tr:{porte:['arbusto'],flor:['lila'],umb:['no'],hoja:['entera'],olor:['no'],cuad:['no'],def:['no'],hab:['seco']},
 peligro:{partes:'Hojas y flores.',sustancia:'Iridoides como la globularina, de efecto laxante fuerte.',sintomas:'Retortijones, diarrea y vómitos. Con diabetes tratada: sudor, temblor y mareo por bajada de azúcar.',tiempo:'De 2 a 12 horas.',
-auxilios:['Bebe agua o suero a sorbos.','Llama a Toxicología: 91 562 04 20.','Con diabetes: mídete el azúcar y toma algo dulce si está baja.','Desmayo, confusión o sangre: 112.'],mascotas:'Sin datos: si vomita, veterinario.',casa:'Segura en el jardín: solo es un problema si se toma.'}}
+auxilios:['Bebe agua o suero a sorbos.','Llama a Toxicología: 91 562 04 20.','Con diabetes: mídete el azúcar y toma algo dulce si está baja (solo si estás despierto y tragas bien).','Desmayo, confusión o sangre: 112.'],mascotas:'Sin datos: si vomita, veterinario.',casa:'Segura en el jardín: solo es un problema si se toma.'}}
 );
 window.PACKS.push({n:160,fecha:'2026-12-24 11:12',titulo:'Matorral 2: espina santa, bolaga y coronilla de fraile',ids:['espinavessa','bufalaga','foixarda'],nota:'Bolaga y foixarda florecen en invierno y son purgantes: no se toman.'});
 
@@ -8877,7 +8877,7 @@ prob:[],ci:{emb:'x',lact:'x',nin:'x',ado:'x',epi:'x',comp:'x'},tr:{porte:['hierb
 {id:'liquen-islandia',ca:"Liquen d'Islàndia",es:'Liquen de Islandia',sci:'Cetraria islandica',fam:'Parmeliáceas (líquenes)',col:'#8a6a44',risk:1,tags:['resp','dig'],parts:'El liquen entero, seco y COMPRADO',harv:[],flor:[],
 hab:'Suelos fríos y pobres de alta montaña: Pirineo.',
 keys:['No es planta ni musgo: es un LÍQUEN','Tiras pardas, tiesas y ramificadas, de 3–10 cm','Borde con PESTAÑAS oscuras','La base, a menudo ROJIZA'],
-conf:'Hay cientos de líquenes y alguno es TÓXICO, como el liquen del lobo (Letharia vulpina), amarillo LIMÓN. No recojas: compra en farmacia.',
+conf:'Hay cientos de líquenes y alguno es TÓXICO, como el liquen del lobo (Letharia vulpina), amarillo LIMÓN, que crece en la corteza de pinos y alerces. No recojas: compra en farmacia.',
 rec:'No se recoge: crece milímetros al año y guarda metales y contaminación del aire.',prep:'Infusión de liquen comprado.',uses:'Garganta irritada y tos seca; falta de apetito.',cult:'No se cultiva.',
 cul:'En Islandia, en las hambrunas, se remojaba y se hacía pan con él.',
 prec:'Solo comprado y para ADULTOS. Toma las medicinas al menos 1 hora aparte: retrasa que se absorban. Fiebre, ahogo o moco verde: médico.',

@@ -101,3 +101,12 @@ De conocimiento general, sin fuente propia: magnolio; densidad y dureza de fresn
 - SIN CONFIRMAR: protección legal del genepí en Cataluña (la ficha dice «no se recoge» por rareza, no por ley); toxicidad de argelaga (sin fuente: «no la tomes»); usos medicinales de espinavessa; días de enriado de la ginesta (orientativo).
 - Fuente débil: bufalaga (página divulgativa). La foixarda es poco tóxica en animales: va en Tóxicas por purgante y por la bajada de azúcar, con riesgo 1.
 - La monografía EMA de Cetraria consultada es el borrador; la página de la EMA la confirma como uso tradicional.
+
+## R25 final: packs 132–161 (90 fichas releídas)
+- Riesgo: gayomba y melia suben a 3 («puede matar»): IPCS describe muerte por parada respiratoria en Spartium; Queensland Poisons Information Centre cita convulsiones y muerte en Melia.
+- Contradicciones corregidas: salicornia decía «sin parecidas tóxicas» (ahora, bolaga); romero decía «sin confusiones peligrosas» (ahora, coronilla de fraile).
+- Embarazo, lactancia y niños: marcados en las plantas de taller que no se toman (algodón, pastel, índigo, cártamo, gualda).
+- Coronilla de fraile: lo dulce, solo si la persona está despierta y traga bien.
+- Tarjetas de peligro nuevas (8): gayomba, escoba, bolaga, coronilla de fraile, liquen del lobo, dulcamara, castaño de Indias, regaliz americano.
+- Liquen del lobo: tóxico para mamíferos carnívoros (Wikipedia); SIN datos claros en personas, y así lo dice la tarjeta.
+- Fuentes abiertas: poisonsinfo.health.qld.gov.au (Melia), en.wikipedia.org/wiki/Letharia_vulpina. Vistas en búsqueda: MedlinePlus 002888 (dulcamara), PubMed 25754813 y poison.org (Abrus).

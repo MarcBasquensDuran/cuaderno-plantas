@@ -117,7 +117,7 @@ def liquen_islandia():
         tallo=(lq_plant(150, 284, 1.22), 'Liquen', 'Pardo y tieso', 'Matita parda y tiesa, a menudo rojiza en la base.'),
         raiz=(mug, 'Infusión', 'Garganta y tos seca', 'Un gramo y medio en agua hirviendo, a sorbos. Hasta cuatro tazas al día.'),
         fruto=(grow, 'No lo recojas', 'Lentísimo', 'Crece milímetros al año y guarda metales del aire. Cómpralo.'),
-        evitar=(ev(lq_plant(150, 256, 0.72), 'PARDO, con pestañas', 'Liquen de Islandia', 'comprado', lq_plant(150, 256, 0.72, '#d8e030', None), 'amarillo LIMÓN', 'Liquen del lobo', 'VENENO', 'Qué evitar: liquen del lobo'),
+        evitar=(ev(lq_plant(150, 256, 0.72), 'PARDO, con pestañas', 'Liquen de Islandia', 'comprado', lq_plant(150, 256, 0.72, '#d8e030', None), 'amarillo LIMÓN', 'Liquen del lobo', 'TÓXICO', 'Qué evitar: liquen del lobo'),
                 ['No recojas líquenes: los hay tóxicos, y todos guardan contaminación.', 'Has tomado otro liquen: 91 562 04 20. Urgencias: 112.']))
 
 
