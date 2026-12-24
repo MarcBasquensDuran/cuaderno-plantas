@@ -82,7 +82,7 @@
 - Amarilis (Hippeastrum) en perros y gatos (ASPCA): https://www.aspca.org/Pet-care/poison-control/Plants/barbados-lily
 
 ## R24 · Revisión de los packs 102–131 (24-12-2026)
-Repasadas las 90 fichas: tóxicos, dosis y máximos, embarazo, niños, medicinas y confusiones. Corregido:
+Alcance: en las 36 fichas de los packs 102–113 se releyeron todos los campos de seguridad (tóxicos, dosis y máximos, embarazo, niños, medicinas y confusiones). En las 54 de los packs 114–131 se repasaron las dosis; el resto se comprobó al escribirlas, no se ha vuelto a leer entero en esta revisión. Corregido:
 - Mostajo (Sorbus aria): decía que el durillo tiene bayas rojas; son azules. Las dos (acebo y durillo) se marcan como tóxicas.
 - Hierba de San Benito: el máximo al día (4 g) no cuadraba con la dosis (3 × 1,5 g). Ahora, 4,5 g.
 - Malva real: la dosis (hasta 2 g, 3 veces) pasaba del máximo (5 g). Ahora, 1–1,5 g por taza.
