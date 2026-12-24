@@ -56,3 +56,16 @@ Buscado y contrastado (24-12-2026):
 - Carilla: el aviso del regaliz americano (Abrus) es de conocimiento general, sin fuente enlazada.
 - Mizuna: sin fuente propia. El senecio en ensaladas se basa en la ficha de senecio.
 - Fechas, marcos y temperaturas: orientativos.
+
+## Packs 148–151 (granos, fibras y tintes)
+Categoría nueva «Tintes y fibras» (etiqueta `taller`), con pestaña «Tinte» o «Fibra», pasos y seguridad. No se han metido en Medicinales, Huerto ni Madera porque ninguna de las tres las describe.
+Buscado y abierto (24-12-2026):
+- Chía: seca puede atascar el esófago; hay un caso publicado en 2014. La cucharada al día es una norma prudente, no un límite legal comprobado.
+- Algodón: gosipol en toda la planta, sobre todo en la semilla; fallo del corazón en terneros, corderos y perros.
+- Esparto: se arranca de julio a octubre (inventario del Ministerio). Neumonitis por Aspergillus en esparto con moho.
+- Margalló: la Orden del 5-11-1984 prohíbe su recolección en Cataluña, según la Diputació de Barcelona. No se ha abierto el texto legal; otra lista (Enciclopèdia) la da como regulada. La ficha usa lo más estricto.
+- Rubia: la IARC la pone en el grupo 3 (sin clasificar en personas) con prueba limitada en animales: tumores de hígado y riñón en ratas. La lucidina es genotóxica.
+- Retama de tintoreros: citisina y anagirina en los brotes. No se ha encontrado un caso humano publicado; los síntomas son los de la citisina.
+- Índigo: en muestras de I. tinctoria de Zimbabue NO se detectó indospicina; en otras especies del género sí, y daña el hígado. El aviso de no dar a animales es por prudencia.
+- Cártamo: la flor, probablemente insegura en el embarazo; aumenta el sangrado con anticoagulantes.
+De conocimiento general, sin fuente enlazada: teff y amaranto; recetas de tinte (cantidades, temperaturas, pH, tina 1-2-3), datos históricos, cultivo y fechas. En Andalucía el algodón tiene normas contra el gusano rosado: no se han consultado.

@@ -130,7 +130,7 @@ main{padding:22px 0 60px}
 .legend em{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--flor);vertical-align:middle;margin-right:4px}
 .empty{padding:30px;text-align:center;color:var(--mute)}
 /* uso principal: color + icono (+ rayas en las tóxicas) */
-.u-med{--u:light-dark(#2f7d5b,#5cc49a)}.u-coc{--u:light-dark(#8a6d00,#e0c04a)}.u-hue{--u:light-dark(#c26a12,#f0a050)}.u-fru{--u:light-dark(#b8336a,#f07aa8)}.u-mad{--u:light-dark(#7a5230,#c89a6a)}.u-tox{--u:light-dark(#4a4a4a,#b0b0b0)}
+.u-med{--u:light-dark(#2f7d5b,#5cc49a)}.u-coc{--u:light-dark(#8a6d00,#e0c04a)}.u-hue{--u:light-dark(#c26a12,#f0a050)}.u-fru{--u:light-dark(#b8336a,#f07aa8)}.u-mad{--u:light-dark(#7a5230,#c89a6a)}.u-tal{--u:light-dark(#5a4ab0,#b0a4f0)}.u-tox{--u:light-dark(#4a4a4a,#b0b0b0)}
 .card[class*=" u-"]{padding-left:22px;overflow:hidden}
 .card[class*=" u-"]::before{content:"";position:absolute;left:0;top:0;bottom:0;width:7px;background:var(--u)}
 .card.u-tox::before{background:repeating-linear-gradient(45deg,var(--u) 0 4px,transparent 4px 8px)}
@@ -846,17 +846,17 @@ main{padding:22px 0 60px}
 try{const O=window.__OFFLINE;if(O&&O.stamp&&localStorage.getItem('cpm-offline-seed')!==O.stamp){if(O.recs)localStorage.setItem('cpm-recs-v1',JSON.stringify(O.recs));if(O.perfil)localStorage.setItem('cpm-perfil-v1',JSON.stringify(O.perfil));if(O.desp)localStorage.setItem('cpm-despensa-v1',JSON.stringify(O.desp));if(O.quiz)localStorage.setItem('cpm-quiz-v1',JSON.stringify(O.quiz));if(O.apuntes)localStorage.setItem('cpm-apuntes-v1',JSON.stringify(O.apuntes));localStorage.setItem('cpm-offline-seed',O.stamp)}}catch(e){}
 const MES=['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
 const MESL=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
-const TAGS={dig:'Digestiva',resp:'Respiratoria',rel:'Relajante',piel:'Piel y heridas',diu:'Diurética',cor:'Corazón y circulación',coc:'Se puede comer',huerto:'Huerto',frutal:'Frutal',toxica:'Tóxica',madera:'Madera'};
+const TAGS={dig:'Digestiva',resp:'Respiratoria',rel:'Relajante',piel:'Piel y heridas',diu:'Diurética',cor:'Corazón y circulación',coc:'Se puede comer',huerto:'Huerto',frutal:'Frutal',toxica:'Tóxica',madera:'Madera',taller:'Tintes y fibras'};
 const RISK={1:'Uso común',2:'Con precauciones',3:'Precaución alta'};
 const TOXL={1:'Tóxica leve o irritante',2:'Tóxica: puede dar una intoxicación seria',3:'Muy tóxica: puede matar'};
-const USES={med:['🌿','Medicinales'],coc:['🍲','Cocina'],hue:['🥕','Huerto'],fru:['🍎','Frutales'],mad:['🪵','Madera y leña'],tox:['⚠','Tóxicas']};
+const USES={med:['🌿','Medicinales'],coc:['🍲','Cocina'],hue:['🥕','Huerto'],fru:['🍎','Frutales'],mad:['🪵','Madera y leña'],tal:['🧶','Tintes y fibras'],tox:['⚠','Tóxicas']};
 const USO=window.USO||{COC:[],MED2:[],NO:{},G:{},M:{}},CULTIVO=window.CULTIVO||{},HUERTO1=window.HUERTO1||{};
-const useOf=p=>{const t=p.tags||[];if(USO.COC.includes(p.id))return 'coc';if(p.id==='ruda'||p.id==='celidonia')return 'tox';if(t.includes('toxica')&&!t.includes('madera'))return 'tox';if(t.includes('madera'))return 'mad';if(t.includes('frutal'))return 'fru';if(t.includes('huerto'))return 'hue';return 'med'};
-const USE1={med:'Medicinal',coc:'Cocina',hue:'Huerto',fru:'Frutal',mad:'Madera',tox:'Tóxica'};
+const useOf=p=>{const t=p.tags||[];if(USO.COC.includes(p.id))return 'coc';if(p.id==='ruda'||p.id==='celidonia')return 'tox';if(t.includes('toxica')&&!t.includes('madera')&&!t.includes('taller'))return 'tox';if(t.includes('madera'))return 'mad';if(t.includes('taller'))return 'tal';if(t.includes('frutal'))return 'fru';if(t.includes('huerto'))return 'hue';return 'med'};
+const USE1={med:'Medicinal',coc:'Cocina',hue:'Huerto',fru:'Frutal',mad:'Madera',tal:'Taller',tox:'Tóxica'};
 const ubadge=p=>{const u=useOf(p);return '<span class="ub u-'+u+'"><span aria-hidden="true">'+USES[u][0]+'</span>'+USE1[u]+'</span>'};
 const solCoc=p=>useOf(p)==='coc'&&!USO.MED2.includes(p.id);
-const use2=p=>USO.NO[p.id]&&useOf(p)!=='tox'?'<span class="tag" style="color:#b3261e;font-weight:700">Desaconsejada</span>':USO.MED2.includes(p.id)?'<span class="tag">También medicinal</span>':useOf(p)==='med'&&USO.G[p.id]?'<span class="tag">También en la cocina</span>':'';
-const USETAGS=['huerto','frutal','toxica','madera'];
+const use2=p=>isTox(p)&&useOf(p)!=='tox'?'<span class="tag" style="color:#b3261e;font-weight:700">⚠ Tóxica</span>':USO.NO[p.id]&&useOf(p)!=='tox'?'<span class="tag" style="color:#b3261e;font-weight:700">Desaconsejada</span>':USO.MED2.includes(p.id)?'<span class="tag">También medicinal</span>':useOf(p)==='med'&&USO.G[p.id]?'<span class="tag">También en la cocina</span>':'';
+const USETAGS=['huerto','frutal','toxica','madera','taller'];
 const isTox=p=>!!(p&&p.peligro);const riskL=p=>isTox(p)?TOXL[p.risk]:RISK[p.risk];
 const R=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i);
 const PL=[
@@ -1351,6 +1351,14 @@ function maderaHTML(p){const m=p.madera;if(!m)return '';
   (m.evitar?'<h3>Atención</h3><p class="hwarn">'+esc(m.evitar)+'</p>':'')+
   '<p class="hwarn">Todo serrín es dañino si se respira a menudo. El de las maderas duras de árboles de hoja ancha (haya, roble, almez, falsa acacia y la mayoría de frondosas) está clasificado como cancerígeno para la nariz y los senos nasales. Trabaja con aspiración y mascarilla FFP2 o, mejor, FFP3, y limpia con aspirador, no con escoba.</p>'+
   '<p class="sos-src">Datos orientativos: la madera cambia mucho según el árbol, el sitio y el secado. Cuando no hay un dato fiable, se dice.</p>';}
+function tallerHTML(p){const m=p.taller;if(!m)return '';
+  const rows=[['Qué da',m.da],['Parte que se usa',m.parte],['Cantidad',m.cantidad],['Cómo se fija',m.fija],['Aguanta',m.aguanta],['Para qué va bien',m.usos]].filter(x=>x[1]);
+  return sec(m.tipo==='fibra'?'La fibra':'El tinte','<dl class="dl">'+rows.map(([k,v])=>'<dt>'+k+'</dt><dd>'+esc(v)+'</dd>').join('')+'</dl>')+
+  sec('Paso a paso','<ol>'+m.pasos.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol>')+
+  (m.falla?sec('Si algo va mal','<ul>'+m.falla.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>'):'')+
+  '<h3>Seguridad</h3><p class="hwarn">'+esc(m.seguro)+'</p>'+
+  (m.tipo==='fibra'?'':'<p class="hwarn">Olla, colador y cucharas SOLO para teñir: nunca vuelven a la cocina. Guantes, ventana abierta y, al pesar polvos, mascarilla FFP2. Para fijar, solo alumbre: nada de cromo ni estaño. Todo con etiqueta y lejos de niños y animales.</p>')+
+  '<p class="sos-src">Cantidades orientativas: el resultado cambia con el agua, la tela y la cosecha. Prueba antes con un retal.</p>';}
 function peligroHTML(p){const g=p.peligro;if(!g)return '';
   return sec('Qué partes son tóxicas','<p>'+esc(g.partes)+'</p>')+sec('Qué la hace tóxica','<p>'+esc(g.sustancia)+'</p>'+activosDe(p,true))+
   sec('Síntomas','<p>'+esc(g.sintomas)+'</p><p><b>Cuándo aparecen:</b> '+esc(g.tiempo)+'</p>')+
@@ -1362,18 +1370,20 @@ function renderFicha(p){
   const r=recs[p.id]||{};
   const panes={
     id:sec('Rasgos clave','<ul>'+p.keys.map(k=>'<li>'+esc(k)+'</li>').join('')+'</ul>')+sec('Dónde vive','<p>'+esc(p.hab)+'</p>')+sec('Con qué se puede confundir','<p>'+esc(p.conf)+'</p>')+confHTML(p)+sec('Floración','<p>'+(p.flor.length?p.flor.map(n=>MESL[n-1]).join(', '):((p.tr&&p.tr.porte||[]).includes('sinflor')?'No florece: se reproduce por esporas':'En nuestro clima casi nunca florece'))+'.</p>'),
-    rec:sec('Parte que se usa','<p>'+esc(p.parts)+'. Época de recolección: '+p.harv.map(n=>MESL[n-1]).join(', ')+'.</p>')+sec('Cómo recolectar','<p>'+esc(p.rec)+'</p>')+sec('Cómo preparar','<p>'+esc(p.prep)+'</p>')+usosHTML(p)+activosDe(p),
+    rec:sec('Parte que se usa','<p>'+esc(p.parts)+'.'+(p.harv.length?' Época de recolección: '+p.harv.map(n=>MESL[n-1]).join(', ')+'.':'')+'</p>')+sec('Cómo recolectar','<p>'+esc(p.rec)+'</p>')+sec('Cómo preparar','<p>'+esc(p.prep)+'</p>')+usosHTML(p)+activosDe(p),
     cult:cultivoHTML(p),
     cul:sec('Conocimiento y cultura','<p>'+esc(p.cul)+'</p>')+sec('Familia','<p>'+esc(p.fam)+'</p>'),
     rem:REM[p.id]?remHTML(REM[p.id],solCoc(p)):hasRem(p.id)?remFalta():'',
     lam:hasLam(p.id)?lamHTML(p):'',
     hue:huertoHTML(p),
     pel:peligroHTML(p),
-    mad:maderaHTML(p)
+    mad:maderaHTML(p),
+    tal:tallerHTML(p)
   };
   const T=isTox(p)?[['id','Identificar'],['pel','Peligro'],['cult','Tenerla en casa'],['cul','Cultura']]:p.huerto?[['id','Identificar'],['hue','Huerto'],['rec','Cosechar y cocinar'],['cul','Cultura']]:[['id','Identificar'],['rec',solCoc(p)?'Recolectar y cocinar':'Recolectar y preparar'],['cult','Cultivar'],['cul','Cultura']];
   if(hasRem(p.id))T.splice(2,0,['rem',USO.NO[p.id]?'Avisos':solCoc(p)?'Recetas':useOf(p)==='coc'?'Recetas y remedios':'Remedios']);
   if(p.madera)T.splice(T.length-1,0,['mad','Madera']);
+  if(p.taller)T.splice(p.peligro?2:1,0,['tal',p.taller.tipo==='fibra'?'Fibra':'Tinte']);
   if(hasLam(p.id))T.splice(1,0,['lam','Láminas']);
   if(!panes[tab]||!T.some(t=>t[0]===tab))tab='id';
   const sq=encodeURIComponent(p.sci.split(/[,(]/)[0].trim());

@@ -138,4 +138,7 @@ xufa|1|Sí, es lo mejor: 20 litros, con arena|5–6 meses|Plantarla en arcilla, 
 fesolet|1|Sí: 20 litros para 3 matas|3–4 meses|Abonarlo mucho: hojas y ninguna vaina.
 mungo|1|Sí; brotes, en un tarro|3 meses (brotes, 5 días)|Comer los brotes crudos.
 mongeta-pintada|2|Sí: 30 litros para 2 matas|3–4 meses|Ponerla donde pasa de 30 °C: caen las flores. Y nunca cruda.
+teff|2|Sí, pero da muy poco|3–4 meses|Sembrar a voleo: no distingues el teff de las hierbas. Siembra en líneas.
+amarant|1|Sí: 20 litros|4–5 meses|Dejar que grane en el suelo: sale por todas partes.
+chia|3|Sí: 15 litros|5–6 meses|Cultivarla donde hiela en noviembre: florece tarde y no da grano.
 `.trim().split('\n').map(l=>l.split('|'));
