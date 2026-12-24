@@ -27,3 +27,17 @@ Buscado y contrastado (24-12-2026):
 - Lichi: 390 niños ingresados en Muzaffarpur en 2014 (Lancet Global Health, 2017). Más sustancia en el fruto verde; peor si no habían cenado.
 - Guayaba: –4 °C se considera letal para la planta adulta (GOexotika).
 - Fechas de cosecha, marcos y riegos de los tres frutales: orientativos.
+
+## Packs 140–143 (frutales 8 a 11)
+Buscado y contrastado (24-12-2026):
+- Goji y anticoagulantes: al menos cuatro casos publicados con warfarina, por zumo, infusión o vino de goji. No se ha buscado un caso con acenocumarol (Sintrom); se avisa igual porque actúa como la warfarina.
+- Macadamia: signos en perros desde 2,4 g/kg; mejoran en 12–48 horas (Manual MSD).
+- Tamarillo: varias fuentes dicen que el fruto verde es algo tóxico, sin dar la sustancia ni casos.
+- Piña: bromelina en cápsulas y sangrado (estudios de laboratorio y un caso); alergia cruzada con látex. Que la piña verde purga se afirma sin fuente propia.
+- Cidro: en 61 cítricos analizados, la piel lleva más furanocumarinas que la pulpa. No hay estudios de choque con medicinas para el cidro.
+- Aronia: una revisión no encontró efectos adversos en los estudios. Los cianógenos de las pipas salen de una web divulgativa.
+- Guillomo: fruta silvestre comestible tradicional en España.
+- Pitahaya: de 10 a 30 °C (Junta de Andalucía); a menudo pide polen de otra variedad, a mano.
+- Minikiwi: hace falta macho y hembra; cosecha de finales de agosto a octubre.
+- Uva americana: la norma europea limita qué variedades sirven para vino. No se ha comprobado el texto vigente.
+- Sin fuente propia: nashi, kumquat y uva fresa. Las fechas, marcos y temperaturas de los doce son orientativos.

@@ -114,4 +114,16 @@ crosne|1|Sí, es lo mejor: 20 litros|7–8 meses|Plantarlo en arcilla: imposible
 papaia|3|Sí: 60 litros, variedad enana, en invernadero|10–14 meses|Regar de más: con agua en la raíz muere en dos días.
 litxi|3|Sí, 80 litros, pero da poco|4–6 años|Plantarlo en tierra con cal o donde hiele. En Cataluña, casi solo de adorno.
 guaiaba|2|Sí: 50 litros|2–4 años|Dejar los frutos sin proteger: los pica la mosca. Bolsa de papel en cada uno.
+pitaia|2|Sí: 50 litros con poste, en galería|2–3 años|Regarla como una planta normal: es un cactus y se pudre.
+pinya|2|Sí, es lo mejor: 20–25 cm, junto a la ventana|2–3 años|Plantar la corona con pulpa: se pudre. Límpiala y sécala 3 días.
+tamarillo|2|Sí: 50 litros|1–2 años|Ponerlo donde da el viento: las ramas se parten.
+goji|1|Sí: 40 litros|2–3 años|Plantarlo en el suelo sin límite: echa hijuelos por todas partes.
+aronia|1|Sí: 40 litros|2–3 años|Comerla en cuanto se pone negra: espera 2 semanas más.
+corner|1|Sí: 40 litros|3–5 años|Arrancarlo del monte: no agarra. Compra planta de vivero.
+nashi|2|Sí: 60 litros|3 años|No aclarar: salen muchos y pequeños, y se rompen las ramas.
+kumquat|1|Sí, es lo mejor: 40 litros|2–3 años|Pelarlo: lo dulce es la piel.
+poncem|2|Sí: 60 litros|3–4 años|Dejarlo fuera con heladas: es el cítrico más friolero.
+kiwi-mini|2|Sí: 60 litros con pérgola|3–4 años|Plantar solo hembras: sin un macho no hay fruto.
+macadamia|3|No|5–7 años|Abonarla como a los demás: el fósforo la quema.
+raim-america|1|Sí: 50 litros|2–3 años|No podarla: se hace una selva y da racimos pequeños.
 `.trim().split('\n').map(l=>l.split('|'));
