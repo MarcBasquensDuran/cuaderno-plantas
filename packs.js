@@ -8686,3 +8686,99 @@ prob:[],ci:{nin:'p'},tr:{porte:['arbol'],flor:['rosa','lila'],umb:['no'],hoja:['
 madera:{dureza:'Dura.',densidad:'Unos 600–700 kg/m³ seca.',veta:'Marrón amarillenta con vetas oscuras, muy bonita.',talla:'Buena, de grano fino; pule muy bien.',secado:'Lento: piezas pequeñas y puntas selladas.',defectos:'Troncos cortos y torcidos.',lena:'Buena.',carbon:'Correcto; sin datos fiables de uso destacado.',polvo:'FFP2 y aspiración.',usos:'Torno, chapa, marquetería, cajitas.',evitar:'Ramas viejas quebradizas: cuidado al podar.'}}
 );
 window.PACKS.push({n:155,fecha:'2026-12-24 10:36',titulo:'Madera 11: melia, mimosa y árbol del amor',ids:['melia','mimosa','arbre-amor'],nota:'Las bolitas amarillas de la melia son tóxicas. La mimosa no se planta: es invasora.'});
+
+/* ===== Pack 156 · MADERA 12: liquidambar, catalpa, magnolia ===== */
+window.NEWPL.push(
+{id:'liquidambar',ca:'Liquidàmbar',es:'Liquidámbar',sci:'Liquidambar styraciflua',fam:'Altingiáceas',col:'#c8302a',risk:1,tags:['madera'],parts:'Madera de poda',harv:[],flor:[3,4],
+hab:'Calles y parques. Viene del este de América del Norte.',
+keys:['Hojas en ESTRELLA de 5 puntas, ALTERNAS','Al romperlas huelen a resina','Otoño rojo, naranja y morado a la vez','Bolas con PINCHOS que cuelgan todo el invierno'],
+conf:'Los ARCES tienen las hojas de dos en dos y semillas con alas, no bolas. El plátano de sombra suelta la corteza en placas.',
+rec:'Madera de podas de parques y jardines.',prep:'No se come ni se toma.',uses:'Torno, chapa, cajas; sombra y color en otoño.',cult:'Al sol, en suelo fresco y sin mucha cal.',
+cul:'Su resina, el estoraque, se usó en perfumes. Los mexicas la llamaban xochiocotzotl y la mezclaban con el tabaco.',
+prec:'Las bolas del suelo hacen resbalar: bárrelas. No es tóxico conocido.',
+prob:[],ci:{},tr:{porte:['arbol'],flor:['verde'],umb:['no'],hoja:['lobulada'],olor:['si'],cuad:['no'],def:['no'],hab:['cultivada']},
+madera:{dureza:'Media.',densidad:'Unos 580 kg/m³ seca.',veta:'Fina y uniforme; el corazón, pardo rojizo, parece cerezo o nogal.',talla:'Regular: la veta cruzada se levanta. Muy bien al torno.',secado:'DIFÍCIL: se tuerce mucho. Pon listones cada 30 cm y peso encima.',defectos:'Se pudre fuera y se mancha de azul.',lena:'Regular; cuesta de partir.',carbon:'Sin datos fiables.',polvo:'FFP2 y aspiración.',usos:'Torno, cajas, chapa, molduras de interior.',evitar:'Nada de exterior.'}},
+{id:'catalpa',ca:'Catalpa',es:'Catalpa',sci:'Catalpa bignonioides',fam:'Bignoniáceas',col:'#f4f0e8',risk:2,tags:['madera'],parts:'Madera. Raíz y vainas, NO',harv:[],flor:[5,6,7],
+hab:'Calles, plazas y jardines. Viene de Estados Unidos.',
+keys:['Hojas ENORMES de corazón, de TRES en tres','Flores BLANCAS con manchas moradas y amarillas, en ramo','VAINAS finas de 20–40 cm, como judías, todo el invierno','Copa ancha y redonda'],
+conf:'La PAULONIA tiene flor lila en abril y cápsulas en punta. Las vainas NO son judías.',
+rec:'Madera de podas de parques y jardines.',prep:'No se come ni se toma.',uses:'Postes, cajas, talla; sombra.',cult:'Muy fácil al sol. Se puede podar fuerte cada invierno.',
+cul:'«Catalpa» viene de una lengua de los pueblos nativos del sureste de Estados Unidos.',
+prec:'La RAÍZ es muy tóxica. Las vainas parecen judías: enseña a los niños que no se comen. A algunas personas, las flores les irritan la piel.',
+prob:[],ci:{emb:'x',lact:'x',nin:'x'},tr:{porte:['arbol'],flor:['blanca'],umb:['no'],hoja:['entera'],olor:['si'],cuad:['no'],def:['no'],hab:['cultivada']},
+madera:{dureza:'Blanda.',densidad:'Ligera: unos 420–460 kg/m³ seca.',veta:'Pardo grisácea, con anillos muy marcados.',talla:'Muy fácil: buena para empezar.',secado:'Rápido, y casi no se mueve.',defectos:'Floja: no sirve para piezas que aguanten peso.',lena:'Pobre.',carbon:'Sin datos fiables.',polvo:'Puede irritar nariz y ojos: FFP2.',usos:'Talla, cajas, señuelos, postes: aguanta bien enterrada.',evitar:'No uses la raíz para nada. No hagas cucharas ni cuencos.'}},
+{id:'magnolia',ca:'Magnòlia',es:'Magnolio',sci:'Magnolia grandiflora',fam:'Magnoliáceas',col:'#faf6ec',risk:1,tags:['madera'],parts:'Madera de poda',harv:[],flor:[5,6,7,8],
+hab:'Jardines y plazas. Viene del sureste de Estados Unidos.',
+keys:['Siempre verde, de hojas grandes, duras y BRILLANTES','Debajo de la hoja, pelo de color CANELA','Flor BLANCA enorme, de hasta 25 cm, que huele a limón','Piña que saca semillas ROJAS colgando de un hilo'],
+conf:'El ficus de hoja grande (Ficus elastica) suelta LECHE blanca al cortarlo; el magnolio, no.',
+rec:'Madera de podas de parques y jardines.',prep:'No se come: ni flor, ni semilla.',uses:'Torno, cajas, muebles; sombra.',cult:'Suelo fresco y sin cal. Crece despacio.',
+cul:'Es de una familia tan antigua que la polinizaban escarabajos antes de que hubiera abejas.',
+prec:'Las semillas rojas llaman la atención de los niños: no se comen. La hoja puede irritar la piel sensible. Las hojas caídas, duras, hacen resbalar.',
+prob:[],ci:{},tr:{porte:['arbol'],flor:['blanca'],umb:['no'],hoja:['entera'],olor:['si'],cuad:['no'],def:['no'],hab:['cultivada']},
+madera:{dureza:'Media.',densidad:'Unos 550–600 kg/m³ seca.',veta:'Clara, a veces con zonas verdosas o moradas.',talla:'Buena, de grano fino; se tornea muy bien.',secado:'Bastante bueno.',defectos:'Se pudre fuera.',lena:'Regular.',carbon:'Sin datos fiables.',polvo:'FFP2 y aspiración.',usos:'Torno, cajas, muebles pintados, persianas.',evitar:'Nada de exterior.'}}
+);
+window.PACKS.push({n:156,fecha:'2026-12-24 10:50',titulo:'Madera 12 (parques): liquidámbar, catalpa y magnolio',ids:['liquidambar','catalpa','magnolia'],nota:'Las vainas de catalpa no son judías, y su raíz es muy tóxica.'});
+
+/* ===== Pack 157 · MADERA 13: freixe-flor, carpi, tremol ===== */
+window.NEWPL.push(
+{id:'freixe-flor',ca:'Freixe de flor',es:'Fresno de flor (orno, fresno del maná)',sci:'Fraxinus ornus',fam:'Oleáceas',col:'#f8f4e0',risk:1,tags:['madera'],parts:'Madera',harv:[],flor:[4,5],
+hab:'Barrancos frescos de Valencia y Alicante; en Cataluña, plantado y escapado.',
+keys:['Plumeros BLANCOS y perfumados en abril y mayo','Hojas en pluma, de 5 a 9 hojuelas, de dos en dos','Yemas GRISES (en el fresno común, negras)','Corteza lisa y gris'],
+conf:'Los otros fresnos no tienen flores vistosas. El AILANTO tiene hojas alternas, mucho más largas y que huelen mal.',
+rec:'Madera de podas y aclareos con permiso.',prep:'No se come.',uses:'Mangos, bastones, arcos; adorno.',cult:'Al sol, aguanta cal y sequía.',
+cul:'En Sicilia le hacen cortes en verano y recogen el «maná», una savia dulce y laxante.',
+prec:'El MANÁ es un LAXANTE: baja el potasio. No, con Sintrom, digoxina o diuréticos, ni en el embarazo. No sangres árboles: cómpralo en farmacia si te lo recomiendan.',
+prob:[],ci:{emb:'x',lact:'x',nin:'x',antic:'x',cor:'x',diur:'x'},tr:{porte:['arbol'],flor:['blanca'],umb:['no'],hoja:['compuesta'],olor:['si'],cuad:['no'],def:['no'],hab:['bosque','cultivada']},
+madera:{dureza:'Dura y muy ELÁSTICA.',densidad:'Unos 700–750 kg/m³ seca.',veta:'Clara, con anillos muy marcados.',talla:'Mejor en verde. Se dobla bien al vapor.',secado:'Bueno, sin prisas.',defectos:'La ataca la carcoma; no aguanta fuera.',lena:'Muy buena, incluso poco seca.',carbon:'Bueno.',polvo:'Puede dar asma: FFP2 y aspiración.',usos:'Mangos de herramienta, bastones, arcos, aros.',evitar:'Mango con un nudo o una grieta: tíralo, se parte de golpe.'}},
+{id:'carpi',ca:'Carpí',es:'Carpe',sci:'Carpinus betulus',fam:'Betuláceas',col:'#b8c070',risk:1,tags:['madera'],parts:'Madera',harv:[],flor:[3,4],
+hab:'Setos y jardines. Silvestre, rarísimo aquí: solo en algún rincón del oeste del Pirineo.',
+keys:['Hojas con nervios muy MARCADOS y borde con doble diente','Tronco gris y liso, como con MÚSCULOS','Frutitos con una hoja de TRES puntas, en racimo que cuelga','La hoja seca aguanta en el árbol todo el invierno'],
+conf:'El HAYA tiene la hoja de borde liso y con pelitos, brillante, y hayucos en cápsula.',
+rec:'Madera de podas de seto y de jardín.',prep:'No se come.',uses:'Mangos, mazos, tornillos de madera, leña.',cult:'Para seto fresco. Aguanta sombra y poda; no la sequía.',
+cul:'Su nombre inglés, «hornbeam», es «viga de cuerno»: por lo dura.',
+prec:'No es tóxico conocido. Su polen puede dar alergia si te la da el avellano o el abedul.',
+prob:[],ci:{},tr:{porte:['arbol'],flor:['verde'],umb:['no'],hoja:['entera'],olor:['no'],cuad:['no'],def:['no'],hab:['bosque','cultivada']},
+madera:{dureza:'MUY dura: de las que más en Europa.',densidad:'Unos 750–800 kg/m³ seca.',veta:'Blanca y sin dibujo.',talla:'Difícil: veta cruzada. Filo perfecto y paciencia.',secado:'Encoge mucho y se raja: sella las puntas y seca despacio.',defectos:'Se pudre fuera.',lena:'EXCELENTE: arde despacio y da mucho calor.',carbon:'Excelente.',polvo:'FFP2 y aspiración.',usos:'Mangos, mazos, cepillos de carpintero, tacos de billar, baquetas, piezas de piano.',evitar:'Embota las herramientas: afila a menudo.'}},
+{id:'tremol',ca:'Trèmol',es:'Álamo temblón',sci:'Populus tremula',fam:'Salicáceas',col:'#e8c840',risk:1,tags:['madera'],parts:'Madera',harv:[],flor:[2,3,4],
+hab:'Bosques frescos del Pirineo, Prepirineo, Montseny y Ports.',
+keys:['Hojas casi REDONDAS que tiemblan sin apenas viento','Rabillo largo y APLANADO','Corteza verde grisácea y lisa','Otoño amarillo dorado; crece en grupos, de la misma raíz'],
+conf:'El chopo tiene la hoja en triángulo. El ABEDUL, corteza blanca que se pela como papel.',
+rec:'Madera de aclareos, con permiso del dueño.',prep:'No se come.',uses:'Cerillas, cajas, cucharas, saunas.',cult:'Solo en sitio fresco y grande: saca brotes a metros.',
+cul:'Un bosque entero puede ser un solo árbol, unido por la raíz.',
+prec:'No es tóxico conocido. Alergia a la aspirina: no tomes su corteza ni sus yemas.',
+prob:[],ci:{},tr:{porte:['arbol'],flor:['roja','verde'],umb:['no'],hoja:['entera'],olor:['no'],cuad:['no'],def:['no'],hab:['bosque','humedo']},
+madera:{dureza:'Blanda.',densidad:'Ligera: unos 450–500 kg/m³ seca.',veta:'Casi blanca, sin olor ni sabor.',talla:'Fácil en verde; seca, saca pelusa. Clásica para cucharas y cuencos.',secado:'Rápido.',defectos:'Se pudre fuera; el corazón suele estar podrido en árboles viejos.',lena:'Pobre, pero arde limpia: buena para encender.',carbon:'Ligero y de buena calidad.',polvo:'FFP2 y aspiración.',usos:'Cucharas, cuencos, cerillas, cajas, bancos de sauna (no quema).',evitar:'Nada de exterior sin tejado.'}}
+);
+window.PACKS.push({n:157,fecha:'2026-12-24 10:52',titulo:'Madera 13: fresno de flor, carpe y álamo temblón',ids:['freixe-flor','carpi','tremol'],nota:'El carpe, durísimo, para mazos y mangos; el temblón, blando y sin sabor, para cucharas.'});
+
+/* ===== Pack 158 · MADERA 14: pi-negre, pinassa, larix ===== */
+window.NEWPL.push(
+{id:'pi-negre',ca:'Pi negre',es:'Pino negro',sci:'Pinus uncinata',fam:'Pináceas',col:'#5a5a50',risk:1,tags:['madera'],parts:'Madera',harv:[],flor:[6,7],
+hab:'El último bosque antes de la roca: Pirineo, de 1.600 a 2.400 m.',
+keys:['Agujas de DOS en dos, cortas (3–7 cm), rígidas y verde OSCURO','Piña torcida, con las escamas en GANCHO','Corteza GRIS oscura hasta arriba','Árbol bajo y recio, a menudo doblado por la nieve'],
+conf:'El PINO ROJO tiene la corteza NARANJA en la parte alta y las agujas azuladas y retorcidas.',
+rec:'Madera de aclareos autorizados. En parques y reservas, ni una rama.',prep:'No se come.',uses:'Vigas, muebles, instrumentos, leña.',cult:'Solo en alta montaña.',
+cul:'En el Pirineo hay pinos negros de más de 700 años. Con sus maderas viejas, hundidas en los lagos, se estudia el clima.',
+prec:'Resina: mancha e irrita la piel. Puede tener PROCESIONARIA: no toques orugas ni bolsas. Tormenta: lejos de los pinos aislados.',
+prob:[],ci:{},tr:{porte:['arbol'],flor:['ninguna'],umb:['no'],hoja:['lineal'],olor:['si'],cuad:['no'],def:['no'],hab:['bosque','seco']},
+madera:{dureza:'Blanda.',densidad:'Unos 500 kg/m³ seca.',veta:'Clara, con anillos muy apretados: crece despacio.',talla:'Buena si no hay nudos: es de los mejores pinos para tallar.',secado:'Rápido; tiende a mancharse de azul.',defectos:'Muchos nudos.',lena:'Buena para encender; seca, y con la chimenea limpia.',carbon:'Regular.',polvo:'Puede dar asma o dermatitis: FFP2.',usos:'Estructura, muebles, instrumentos, torno.',evitar:'La resina arde de golpe: no la quemes verde.'}},
+{id:'pinassa',ca:'Pinassa',es:'Pino laricio (salgareño)',sci:'Pinus nigra subsp. salzmannii',fam:'Pináceas',col:'#7a7a68',risk:1,tags:['madera'],parts:'Madera',harv:[],flor:[4,5],
+hab:'Prepirineo y Ports, de 500 a 1.300 m, sobre cal: Solsonès, Berguedà, Bages, Anoia.',
+keys:['Agujas de DOS en dos, LARGAS (8–16 cm), verde oscuro','Corteza GRIS plateada en grandes placas','Tronco muy recto, de hasta 30 m','Piña pequeña (4–8 cm), sin rabillo'],
+conf:'El PINO BLANCO tiene agujas finas y claras y piña con rabillo. El pino rojo, corteza naranja arriba.',
+rec:'Madera de aclareos autorizados.',prep:'No se come.',uses:'Vigas, tablas, postes, barcos.',cult:'En suelo con cal, al sol; aguanta el frío y la sequía.',
+cul:'Sus bosques son un hábitat protegido de prioridad en Europa. Muchos ardieron en 1994 y 1998 y no han vuelto: no rebrota.',
+prec:'Es de los pinos con más PROCESIONARIA: de enero a mayo, perros atados y niños lejos. Resina: irrita la piel.',
+prob:[],ci:{},tr:{porte:['arbol'],flor:['ninguna'],umb:['no'],hoja:['lineal'],olor:['si'],cuad:['no'],def:['no'],hab:['bosque','seco']},
+madera:{dureza:'Media, para ser pino.',densidad:'Unos 560 kg/m³ seca.',veta:'Fuera, blanco amarillenta; el corazón, rojo pálido.',talla:'Regular: la resina embota el filo. Limpia la hoja con alcohol, lejos del fuego.',secado:'Lento si tiene mucha resina; se mancha de azul.',defectos:'Poco duradera sin tratar; la atacan termitas y carcoma.',lena:'Buena y muy viva; deja hollín.',carbon:'Regular.',polvo:'Puede dar asma o dermatitis: FFP2.',usos:'Vigas, tarimas, postes, embalajes, chapa.',evitar:'No quemes en casa madera tratada (verdosa o con olor fuerte): su humo es tóxico.'}},
+{id:'larix',ca:'Làrix (alerç)',es:'Alerce europeo',sci:'Larix decidua',fam:'Pináceas',col:'#d8a838',risk:1,tags:['madera'],parts:'Madera',harv:[],flor:[3,4,5],
+hab:'De los Alpes. Aquí, plantado en el Pirineo: Cerdanya, Ripollès, Val d’Aran.',
+keys:['CONÍFERA que pierde la hoja: dorada en otoño y PELADA en invierno','Agujas blandas en RAMILLETES de 20–40','Conos hembra ROSAS en primavera, como florecitas','Piñas pequeñas y derechas que duran años'],
+conf:'Los CEDROS también tienen ramilletes, pero son duros y siempre verdes. El TEJO, MORTAL, tiene agujas planas en dos filas y bolas rojas.',
+rec:'Madera de aclareos autorizados, o comprada.',prep:'No se come.',uses:'Fachadas, tejas, cubas, barcos: aguanta fuera.',cult:'Montaña fresca y soleada.',
+cul:'Venecia se apoya en parte en postes de alerce. Su resina es la «trementina de Venecia».',
+prec:'La RESINA irrita la piel y no se toma. En invierno parece muerto: no lo cortes por eso.',
+prob:[],ci:{},tr:{porte:['arbol'],flor:['ninguna'],umb:['no'],hoja:['lineal'],olor:['si'],cuad:['no'],def:['no'],hab:['bosque','cultivada']},
+madera:{dureza:'Media: la más dura de las coníferas europeas corrientes.',densidad:'Unos 590–650 kg/m³ seca.',veta:'Rojiza, con anillos muy marcados.',talla:'Difícil: anillos duros y blandos, y astillas que se clavan hondo.',secado:'Se tuerce si va deprisa.',defectos:'Resina y nudos; se astilla.',lena:'Buena, pero chispea: nunca en chimenea abierta.',carbon:'Regular.',polvo:'Puede irritar piel y nariz: FFP2.',usos:'Fachadas, tarimas de exterior, tejas, vallas, bancales.',evitar:'Guantes: sus astillas se infectan con facilidad.'}}
+);
+window.PACKS.push({n:158,fecha:'2026-12-24 10:54',titulo:'Madera 14 (montaña): pino negro, pinaza y alerce',ids:['pi-negre','pinassa','larix'],nota:'Con perro, cuidado con la procesionaria de enero a mayo. Para exterior sin tratar, alerce.'});

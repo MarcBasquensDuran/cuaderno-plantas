@@ -82,3 +82,16 @@ Buscado y abierto (24-12-2026):
 - Mimosa: en el Catálogo de Especies Exóticas Invasoras, salvo Canarias y Baleares. El artículo 7 (texto consolidado del BOE) prohíbe posesión, transporte y comercio de ejemplares vivos y propágulos.
 - Árbol del amor: flores comestibles (varias fuentes botánicas). Vainas y semillas se desaconsejan por prudencia.
 De conocimiento general, sin fuente propia: esparceta, cosmos, datos de madera, dosis de siembra, fechas y cultivo.
+
+## Packs 156–158 (madera 12 a 14)
+Buscado y abierto (24-12-2026):
+- Pino negro y pinaza: densidad, dureza, secado y usos de la guía de maderas del CTFC (504,7 y 563,8 kg/m³). El color del pino negro en esa guía parece copiado de otra entrada: no se usa.
+- Carpe: madera muy dura, encoge mucho; leña y carbón excelentes (Atlas forestal europeo). El Atlas lo da como casi ausente de la península: la ficha dice «rarísimo».
+- Álamo temblón: clones de raíz; carbón de buena calidad (Atlas).
+- Alerce: madera duradera para exterior (EUFORGEN).
+- Liquidámbar: 36 libras por pie cúbico (unos 577 kg/m³), se tuerce al secar y se pudre (Purdue).
+- Catalpa: madera ligera (0,42); aguanta en contacto con el suelo; raíz «muy tóxica» según el USDA, sin casos concretos citados.
+- Maná: laxante; avisos de digoxina, diuréticos, warfarina, embarazo.
+- Procesionaria: más peligrosa de febrero a principios de mayo (Madrid); la OCU habla de finales de enero. La ficha pone de enero a mayo.
+- Tala: en terreno forestal privado de Cataluña hace falta comunicación previa, también para uso doméstico (hasta 2 t de madera o 12 t de leña). Visto en el resumen del buscador de la Generalitat; la página no dejó abrirse, así que no se enlaza.
+De conocimiento general, sin fuente propia: magnolio; densidad y dureza de fresno de flor, carpe, temblón, alerce y magnolio; cultivo; datos históricos.
