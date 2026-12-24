@@ -64,3 +64,19 @@
 - Enea (Typha latifolia), metales en humedales con aguas residuales (Sicilia, 2017): https://heronetnext.epa.gov/reference/3987382
 - Lirio amarillo (Iris pseudacorus), tóxico y confusión con la enea (Gobierno de Alberta): https://open.alberta.ca/dataset/a4bf2d0a-6433-417f-a62e-64ec5304f4d2/resource/77ba17e0-ba72-4b3f-b499-38fedd9a572f/download/ard-weeds-pale-yellow-iris.pdf
 - Salicornia (Salicornia europaea), composición y sal: https://pmc.ncbi.nlm.nih.gov/articles/PMC4835422
+
+## Packs 126–131
+- Azucena de mar (Pancratium maritimum), alcaloides del bulbo: https://pmc.ncbi.nlm.nih.gov/articles/PMC10222022
+- Cardo marino (Eryngium maritimum), nombres y ficha (Universidad de las Islas Baleares): https://herbarivirtual.uib.cat/en/general/329/especie/card-mari
+- Amapola marina (Glaucium flavum), glaucina y efectos: https://en.wikipedia.org/wiki/Glaucium_flavum
+- Ajo porro (Allium ampeloprasum) y ajo rosado (Allium roseum): confusión con cólquico, 32 casos: https://mediatum.ub.tum.de/1334722
+- Ajos silvestres y cólquico (Colchicum autumnale), caso mortal: https://pubmed.ncbi.nlm.nih.gov/14975056/
+- Nueza negra (Dioscorea communis), agujas de oxalato en bayas y raíz: https://botanical-dermatology-database.info/BotDermFolder/DIOS.html
+- Trompeta de ángel (Brugmansia), síntomas y primeros auxilios (BfR, Alemania): https://www.bfr.bund.de/en/bfr-poison-garden/angels-trumpet/
+- Trompeta de ángel (Brugmansia), serie de casos en Australia: https://pubmed.ncbi.nlm.nih.gov/14631706/
+- Mandrágora (Mandragora autumnalis) confundida con borraja, 50 casos en Italia: https://iris.unige.it/handle/11567/876301
+- Mandrágora (Mandragora), dos casos en Creta y 15 en España: https://casesjournal.biomedcentral.com/articles/10.1186/1757-1626-2-9331
+- Galán de noche (Cestrum nocturnum), partes tóxicas y síntomas: https://globinmed.com/?p=26810
+- Muérdago (Viscum album), declaración pública de la EMA (2012): https://www.ema.europa.eu/en/documents/public-statement/final-public-statement-viscum-album-l-herba_en.pdf
+- Amarilis (Hippeastrum), Tox Info Suisse: https://www.toxinfo.ch/amaryllis_hippeastrum_en
+- Amarilis (Hippeastrum) en perros y gatos (ASPCA): https://www.aspca.org/Pet-care/poison-control/Plants/barbados-lily
