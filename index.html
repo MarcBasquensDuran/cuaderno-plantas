@@ -834,7 +834,7 @@ main{padding:22px 0 60px}
 </main>
 
 <div class="lb" id="lb" hidden><img id="lbimg" alt="Foto ampliada"><button type="button" id="lbx" aria-label="Cerrar">✕</button></div>
-<script src="packs.js"></script>
+<script src="datos.js"></script>
 <script src="confus.js"></script>
 <script src="fuentes.js"></script>
 <script src="cultivo.js"></script>
@@ -1114,7 +1114,20 @@ prec:'Evítalo en embarazo, lactancia y menores de 12 años. Puede bajar el azú
 const NEWPL=Array.isArray(window.NEWPL)?window.NEWPL:[];
 NEWPL.forEach(p=>{if(p&&p.id&&!PL.some(x=>x.id===p.id))PL.push(p)});
 PL.forEach(p=>{if(USO.G[p.id]&&!p.tags.includes('coc'))p.tags.push('coc');if(solCoc(p))p.tags=['coc']});
-const REM=(window.REM&&typeof window.REM==='object')?window.REM:{};
+const REM=window.REM=(window.REM&&typeof window.REM==='object')?window.REM:{};
+/* Los remedios (dosis, recetas y sobredosis) llegan en rem.js, después de pintar la lista. Mientras faltan se avisa: nunca se callan. */
+const REMIDS=new Set(Array.isArray(window.REMIDS)?window.REMIDS:[]);
+let remSt=[...REMIDS].every(i=>REM[i])?'ok':'load',remP=null;
+function hasRem(id){return !!REM[id]||REMIDS.has(id)}
+function remLoad(){
+  if(remSt==='ok')return Promise.resolve(true);
+  if(remP)return remP;
+  remSt='load';
+  return remP=new Promise(res=>{const s=document.createElement('script');s.src='rem.js';
+    const fin=()=>{remSt=[...REMIDS].every(i=>REM[i])?'ok':'err';remP=null;if(remSt==='err')s.remove();renderProbs();if(curFicha)route(true);res(remSt==='ok')};
+    s.onload=fin;s.onerror=fin;document.head.appendChild(s)});
+}
+function remFalta(){return remSt==='err'?'<div class="prec r3"><b>No se han podido cargar las dosis y los avisos</b>No uses la planta sin leerlos. Comprueba la conexión y vuelve a intentarlo.</div><p><button class="btn" type="button" data-remretry="1">Reintentar</button></p>':'<p class="empty">Cargando dosis, recetas y avisos…</p>'}
 const PACKS=Array.isArray(window.PACKS)?window.PACKS:[];
 /* Problemas y contraindicaciones (x = no recomendable, p = con precaución). Criterio prudente. */
 const PROBS=[
@@ -1352,14 +1365,14 @@ function renderFicha(p){
     rec:sec('Parte que se usa','<p>'+esc(p.parts)+'. Época de recolección: '+p.harv.map(n=>MESL[n-1]).join(', ')+'.</p>')+sec('Cómo recolectar','<p>'+esc(p.rec)+'</p>')+sec('Cómo preparar','<p>'+esc(p.prep)+'</p>')+usosHTML(p)+activosDe(p),
     cult:cultivoHTML(p),
     cul:sec('Conocimiento y cultura','<p>'+esc(p.cul)+'</p>')+sec('Familia','<p>'+esc(p.fam)+'</p>'),
-    rem:REM[p.id]?remHTML(REM[p.id],solCoc(p)):'',
+    rem:REM[p.id]?remHTML(REM[p.id],solCoc(p)):hasRem(p.id)?remFalta():'',
     lam:hasLam(p.id)?lamHTML(p):'',
     hue:huertoHTML(p),
     pel:peligroHTML(p),
     mad:maderaHTML(p)
   };
   const T=isTox(p)?[['id','Identificar'],['pel','Peligro'],['cult','Tenerla en casa'],['cul','Cultura']]:p.huerto?[['id','Identificar'],['hue','Huerto'],['rec','Cosechar y cocinar'],['cul','Cultura']]:[['id','Identificar'],['rec',solCoc(p)?'Recolectar y cocinar':'Recolectar y preparar'],['cult','Cultivar'],['cul','Cultura']];
-  if(REM[p.id])T.splice(2,0,['rem',USO.NO[p.id]?'Avisos':solCoc(p)?'Recetas':useOf(p)==='coc'?'Recetas y remedios':'Remedios']);
+  if(hasRem(p.id))T.splice(2,0,['rem',USO.NO[p.id]?'Avisos':solCoc(p)?'Recetas':useOf(p)==='coc'?'Recetas y remedios':'Remedios']);
   if(p.madera)T.splice(T.length-1,0,['mad','Madera']);
   if(hasLam(p.id))T.splice(1,0,['lam','Láminas']);
   if(!panes[tab]||!T.some(t=>t[0]===tab))tab='id';
@@ -1407,7 +1420,7 @@ function buildConf(){
 }
 function fuentesHTML(p){const F=window.FUENTES||{},G=window.FUENTES_GEN||{};const own=F[p.id]||[];
   const tox=isTox(p)||p.risk>=2||/PELIGRO|MORTAL|TÓXIC/.test(p.conf||'')||/91 562/.test((p.huerto&&p.huerto.toxico)||'');
-  const gen=[].concat(REM[p.id]?(G.med||[]):[],tox?(G.tox||[]):[],G.all||[]);
+  const gen=[].concat(hasRem(p.id)?(G.med||[]):[],tox?(G.tox||[]):[],G.all||[]);
   const li=([t,u])=>'<li><a href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(t)+'</a></li>';
   return '<details class="fuentes"><summary>Fuentes</summary>'+(REM[p.id]&&REM[p.id].fuente?'<p><b>Dosis y avisos de los remedios:</b> '+esc(REM[p.id].fuente)+'</p>':'')+
   (own.length?'<p><b>Sobre esta planta</b></p><ul>'+own.map(li).join('')+'</ul>':'')+'<p><b>Fuentes generales</b></p><ul>'+gen.map(li).join('')+'</ul>'+
@@ -1669,7 +1682,7 @@ function renderProbs(){
    return '<div class="res '+v.lv+'"><h3><span class="dot" style="background:'+p.col+'"></span><a href="#p-'+p.id+'">'+esc(p.ca)+'</a> <span class="flag '+v.lv+'">'+VTXT[v.lv]+'</span>'+(p.risk===3?'<span class="flag x">Precaución alta</span>':'')+'</h3><p class="es" style="margin:0;color:var(--mute)">'+esc(p.es)+'</p><p class="why">'+esc(p.uses)+'</p>'+
    (v.x.length?'<p class="why"><b>No recomendable con:</b> '+v.x.map(k=>CI[k].toLowerCase()).join(', ')+'.</p>':'')+(v.p.length?'<p class="why"><b>Precaución con:</b> '+v.p.map(k=>CI[k].toLowerCase()).join(', ')+'.</p>':'')+
    '<p class="why"><b>Precauciones:</b> '+esc(p.prec)+'</p>'+
-   '<div class="recl">'+(rc.length?rc.map(c=>'<a class="pill" href="#p-'+p.id+'" data-gorem="1">Receta: '+esc(c.t)+'</a>').join(''):r?'<a class="pill" href="#p-'+p.id+'" data-gorem="1">Ver remedios</a>':'<span class="note">Recetas detalladas: llegan en un próximo pack. Mientras, mira «Recolectar y preparar».</span>')+'</div></div>'}).join(''):'<p class="empty">Ninguna planta del cuaderno es adecuada para tu situación con este problema. Consulta con tu médico o farmacéutico.</p>');
+   '<div class="recl">'+(rc.length?rc.map(c=>'<a class="pill" href="#p-'+p.id+'" data-gorem="1">Receta: '+esc(c.t)+'</a>').join(''):hasRem(p.id)?'<a class="pill" href="#p-'+p.id+'" data-gorem="1">Ver remedios</a>':'<span class="note">Recetas detalladas: llegan en un próximo pack. Mientras, mira «Recolectar y preparar».</span>')+'</div></div>'}).join(''):'<p class="empty">Ninguna planta del cuaderno es adecuada para tu situación con este problema. Consulta con tu médico o farmacéutico.</p>');
 }
 let ans={};
 function renderKey(){
@@ -1795,7 +1808,7 @@ async function buildOffline(){
   if(!h.ok||!j.ok)throw new Error('fetch');
   let html=await h.text();const js=(await j.text()).replace(/<\/script/gi,'<\\/script');
   const seed=JSON.stringify({stamp:String(Date.now()),recs,perfil,desp:desp.map(x=>Object.assign({},x)),quiz:qs,apuntes:AP}).replace(/</g,'\\u003c');
-  const tag='<script src="packs.js"></'+'script>';
+  const tag='<script src="datos.js"></'+'script>'; /* sin conexión va packs.js, que lo lleva todo */
   if(!html.includes(tag))throw new Error('tag');
   html=html.split(tag).join('<script>'+js+'</'+'script>\n<script>window.__OFFLINE='+seed+';</'+'script>');
   const ltag='<script src="ilus/index.js"></'+'script>';
@@ -1860,6 +1873,7 @@ $('xbtn').addEventListener('click',async()=>{
       for(const f of l){try{const b=await phBlob(f);if(!b)continue;const sm=await shrink(b,700,.8);if(!sm)continue;out.push(await new Promise((ok,ko)=>{const fr=new FileReader();fr.onload=()=>ok(fr.result);fr.onerror=ko;fr.readAsDataURL(sm)}))}catch(e){}}
       if(out.length)phm[p.id]=out}}
   const withL=$('xl').checked;if(withL){for(const p of list)if(hasLam(p.id))await loadLam(p.id)}
+  if($('xr').checked&&!(await remLoad())){m.textContent='No se han podido cargar las dosis y los remedios. Comprueba la conexión y vuelve a intentarlo.';return}
   try{await saveFile('Guia de campo plantas medicinales.html',buildGuide(list,$('xg').checked,blanks,$('xr').checked,phm,withL),'text/html');m.textContent='Guía descargada con '+(list.length?list.length+(list.length===1?' planta':' plantas'):blanks+' fichas en blanco')+'. Ábrela en el navegador y pulsa «Imprimir / Guardar PDF».'}
   catch(e){const c=e&&e.code;m.textContent=c==='declined'?'Descarga cancelada.':c==='host_unavailable'?'Esta app no puede guardar archivos aquí: abre el cuaderno en un navegador o en el ordenador.':c==='rate_limited'?'Hay otra descarga pendiente; espera un momento y vuelve a probar.':'No se pudo descargar la guía. Prueba desde el navegador del ordenador.'}
 });
@@ -1884,6 +1898,7 @@ $('v-ficha').addEventListener('change',e=>{if((e.target.id==='ph-file'||e.target
 $('lb').addEventListener('click',e=>{if(e.target.id!=='lbimg'){$('lb').hidden=true;$('lbimg').removeAttribute('src')}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('lb').hidden){$('lb').hidden=true}});
 $('v-ficha').addEventListener('change',e=>{if(e.target.id==='f-known'){if(e.target.checked&&!$('f-date').value)$('f-date').value=today();$('rf').requestSubmit()}});
+$('v-ficha').addEventListener('click',e=>{if(!e.target.closest('[data-remretry]'))return;const l=remLoad();if(curFicha)renderFicha(P[curFicha]);return l});
 $('v-ficha').addEventListener('click',e=>{const b=e.target.closest('[data-guia]');if(!b)return;const id=b.dataset.guia;GSEL.has(id)?GSEL.delete(id):GSEL.add(id);if(GSEL.size)setGmode('pick');saveGuia();renderHerb();b.setAttribute('aria-pressed',GSEL.has(id));b.textContent=GSEL.has(id)?'✓ En mi guía de campo':'Añadir a mi guía de campo'});
 $('v-ficha').addEventListener('submit',e=>{e.preventDefault();const id=curFicha;const d={known:$('f-known').checked,date:$('f-date').value,place:$('f-place').value.trim(),notes:$('f-notes').value.trim()};const empty=!d.known&&!d.date&&!d.place&&!d.notes;if(document.activeElement)document.activeElement.blur();saveRec(id,empty?null:d);const fm=$('fmsg');if(fm)fm.textContent='Guardado.'});
 $('probs').addEventListener('click',e=>{const b=e.target.closest('[data-prob]');if(!b)return;probSel=probSel===b.dataset.prob?'':b.dataset.prob;renderProbs()});
@@ -1933,7 +1948,7 @@ $('expdl').addEventListener('click',async()=>{const m=$('impmsg');if(!dl&&window
 $('impbtn').addEventListener('click',async()=>{const t=$('impta').value.trim();if(!t){$('impmsg').textContent='Pega primero los datos exportados.';return}$('impmsg').textContent='Importando…';$('impmsg').textContent=await importData(t);$('impta').value=''});
 $('impfile').addEventListener('change',async e=>{const f=e.target.files&&e.target.files[0];if(!f)return;$('impmsg').textContent=await importData(await f.text());e.target.value=''});
 window.addEventListener('hashchange',()=>route(false));
-renderAll();route(false);
+renderAll();route(false);remLoad();
 
 /* --- fotos propias fuera de Claude: guardadas en el móvil (IndexedDB) y copia en Google Drive --- */
 const PHDB='cpm-fotos',PHST='fotos';

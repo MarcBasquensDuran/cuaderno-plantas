@@ -2,9 +2,9 @@
    Lo básico se guarda al instalar; las láminas, al abrirlas o con el botón «Guardar todas las láminas».
    Siempre muestra lo guardado y lo actualiza en segundo plano.
    Las láminas van en una caché aparte que NO se borra al cambiar de versión. */
-const CACHE = 'cuaderno-plantas-v29';
+const CACHE = 'cuaderno-plantas-v30';
 const LAMINAS = 'cuaderno-plantas-laminas'; // el mismo nombre se usa en index.html
-const CORE = ['./', 'index.html', 'packs.js', 'confus.js', 'fuentes.js', 'cultivo.js', 'farma.js', 'glosario.js', 'ilus/index.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
+const CORE = ['./', 'index.html', 'datos.js', 'rem.js', 'packs.js', 'confus.js', 'fuentes.js', 'cultivo.js', 'farma.js', 'glosario.js', 'ilus/index.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
 const esLamina = u => /\/ilus\/[^/]+\.js$/.test(new URL(u).pathname) && !/\/ilus\/index\.js$/.test(new URL(u).pathname);
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));

@@ -80,3 +80,17 @@
 - Muérdago (Viscum album), declaración pública de la EMA (2012): https://www.ema.europa.eu/en/documents/public-statement/final-public-statement-viscum-album-l-herba_en.pdf
 - Amarilis (Hippeastrum), Tox Info Suisse: https://www.toxinfo.ch/amaryllis_hippeastrum_en
 - Amarilis (Hippeastrum) en perros y gatos (ASPCA): https://www.aspca.org/Pet-care/poison-control/Plants/barbados-lily
+
+## R24 · Revisión de los packs 102–131 (24-12-2026)
+Repasadas las 90 fichas: tóxicos, dosis y máximos, embarazo, niños, medicinas y confusiones. Corregido:
+- Mostajo (Sorbus aria): decía que el durillo tiene bayas rojas; son azules. Las dos (acebo y durillo) se marcan como tóxicas.
+- Hierba de San Benito: el máximo al día (4 g) no cuadraba con la dosis (3 × 1,5 g). Ahora, 4,5 g.
+- Malva real: la dosis (hasta 2 g, 3 veces) pasaba del máximo (5 g). Ahora, 1–1,5 g por taza.
+- Carlina: no se ha podido confirmar su protección legal en Cataluña; se dice así.
+- Plan: la «salvia oficinal» del pack 119 ya existía (ficha «Salvia»); en su lugar va la salvia romana.
+
+Lo que queda sin confirmar:
+- Protección legal en Cataluña de la oreja de oso, la carlina y el cardo marino: no se ha encontrado la norma exacta. En las tres se aconseja no recoger.
+- 42 de las 90 plantas no tienen fuente propia enlazada: se apoyan en fuentes generales o de una pariente.
+
+Carga: las dosis y recetas (rem.js) llegan después de pintar la lista. Mientras faltan se avisa, y si fallan se dice «No uses la planta sin leerlos» con un botón para reintentar (pruebas/t16.py).
