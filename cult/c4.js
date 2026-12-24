@@ -111,4 +111,7 @@ espelta|2|No|8–9 meses|No saber cómo quitar la cáscara: busca antes un molin
 barballa|2|Sí: 40 cm de hondo|5–7 meses|Usar semilla vieja: no nace. Cómprala cada año.
 escurconera|2|Sí: 45 cm de hondo|5–8 meses|Tirar de las hojas: la raíz se parte. Cava al lado.
 crosne|1|Sí, es lo mejor: 20 litros|7–8 meses|Plantarlo en arcilla: imposible lavar los anillos. Y se extiende: usa maceta.
+papaia|3|Sí: 60 litros, variedad enana, en invernadero|10–14 meses|Regar de más: con agua en la raíz muere en dos días.
+litxi|3|Sí, 80 litros, pero da poco|4–6 años|Plantarlo en tierra con cal o donde hiele. En Cataluña, casi solo de adorno.
+guaiaba|2|Sí: 50 litros|2–4 años|Dejar los frutos sin proteger: los pica la mosca. Bolsa de papel en cada uno.
 `.trim().split('\n').map(l=>l.split('|'));

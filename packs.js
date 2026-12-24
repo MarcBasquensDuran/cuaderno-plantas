@@ -7859,3 +7859,143 @@ prob:[],ci:{},tr:{porte:['arbusto','roseta'],flor:['ninguna'],umb:['no'],hoja:['
 peligro:{partes:'Toda; sobre todo las semillas.',sustancia:'Cicasina, que destruye el hígado, y otros venenos de los nervios.',sintomas:'VÓMITOS muy fuertes, dolor de vientre, diarrea, mareo y debilidad; después, daño del HÍGADO (piel amarilla) y convulsiones.',tiempo:'De minutos a horas; el hígado, a los 2–3 días.',piel:'Las puntas pinchan: lava la herida y quita la punta.',auxilios:['Ha comido semilla o cogollo: 112 o urgencias YA, aunque esté bien.','Convulsiones o desmayo: 112.','No provoques el vómito.','Mejorar de los vómitos NO es estar curado: el hígado falla después. 91 562 04 20.'],mascotas:'PERRO que muerde una cica: veterinario de urgencias YA, sin esperar síntomas. UNA semilla puede matarlo.',casa:'Con perro, no la tengas. Si ya está, corta los conos de la hembra antes de que haya semillas.'}}
 );
 window.PACKS.push({n:135,fecha:'2026-12-24 09:03',titulo:'Tóxicas 15 (interior): espatifilo, ficus y cica',ids:['espatifil','ficus-interior','cica'],nota:'Si tienes perro, la cica fuera: una semilla puede matarlo. Si eres alérgico al látex, el ficus fuera.'});
+
+/* ===== Pack 136 · TÓXICAS 16 (solares): herba-carmi, cogombre-salvatge, ambrosia ===== */
+window.NEWPL.push(
+{id:'herba-carmi',ca:'Raïm de moro (herba carmí)',es:'Hierba carmín (fitolaca)',sci:'Phytolacca americana',fam:'Fitolacáceas',col:'#6a1a5a',risk:3,tags:['toxica'],parts:'Ninguna: raíz, hojas y tallos, lo peor',harv:[],flor:[6,7,8,9],
+hab:'Invasora en riberas, solares, huertos abandonados y cunetas frescas.',
+keys:['Mata de 1 a 3 m con tallos gruesos ROJO morado','Racimos largos que cuelgan, primero blancos, luego verdes','Bayas NEGRO moradas, aplastadas, con jugo que MANCHA','Hojas grandes, lisas y en punta'],
+conf:'El SAÚCO es leñoso, con hojas de 5–7 folíolos y bolitas en ramillete PLANO. La hierba carmín tiene hojas enteras y las bayas en racimo colgante, como uvas.',
+rec:'No se recoge.',prep:'En EE. UU. se comían los brotes hervidos dos veces: los médicos lo desaconsejan, porque nada garantiza que sean seguros. JAMÁS.',uses:'Antes, tinta y color para vinos: está prohibido por tóxico.',cult:'No: es invasora.',
+cul:'Con su jugo se escribieron cartas en la guerra civil de EE. UU.',
+prec:'A los niños les atraen sus «uvas». Se han descrito muertes.',
+prob:[],ci:{},tr:{porte:['arbusto','hierba'],flor:['blanca','rosa','verde'],umb:['no'],hoja:['entera'],olor:['no'],cuad:['no'],def:['no'],hab:['ruderal','humedo']},
+peligro:{partes:'Toda; sobre todo la raíz, las hojas y los tallos. Las bayas, algo menos.',sustancia:'Fitolacatoxina y otras saponinas; lectinas.',sintomas:'Ardor de boca, VÓMITOS, cólicos y diarrea, a veces con sangre; pulso rápido, tensión baja, debilidad, respiración difícil; en casos graves, convulsiones y desmayo.',tiempo:'Casi siempre, en menos de 6 horas.',piel:'El jugo irrita y entra por heridas: guantes. Agua y jabón.',auxilios:['Respira mal, convulsiona o se desmaya: 112.','Ha comido bayas, raíz u hojas: 91 562 04 20 YA.','No provoques el vómito.','Cuenta las bayas que faltan y guarda una rama.'],mascotas:'Tóxica para perros, caballos, cerdos y ganado.',casa:'Arráncala joven, con guantes y con toda la raíz, antes de que dé bayas.'}},
+{id:'cogombre-salvatge',ca:'Cogombre salvatge',es:'Pepinillo del diablo',sci:'Ecballium elaterium',fam:'Cucurbitáceas',col:'#e8dc78',risk:3,tags:['toxica'],parts:'Ninguna: el jugo del fruto, lo peor',harv:[],flor:[4,5,6,7,8,9,10],
+hab:'Solares, cunetas y escombros de la costa.',
+keys:['Planta rastrera, gris y ÁSPERA, sin zarcillos','Flores amarillo pálido','Pepinillos PELUDOS de 4–5 cm','Al tocarlos maduros, EXPLOTAN y lanzan jugo y semillas'],
+conf:'El PEPINO de huerta trepa con zarcillos, y su fruto es largo y liso o con granitos. Un pepinillo peludo de solar no se come.',
+rec:'No se toca: apunta a los ojos.',prep:'JAMÁS su jugo en la NARIZ para la sinusitis: hincha la garganta y puede AHOGAR. Hay muchos casos en hospitales del Mediterráneo.',uses:'Ninguno en casa.',cult:'No.',
+cul:'Lanza las semillas a varios metros. Es de las plantas que más rápido disparan.',
+prec:'Es un remedio popular peligroso: una sola vez basta para acabar en urgencias.',
+prob:[],ci:{},tr:{porte:['hierba'],flor:['amarilla'],umb:['no'],hoja:['entera','lobulada'],olor:['no'],cuad:['no'],def:['no'],hab:['ruderal','seco']},
+peligro:{partes:'Fruto y su jugo; también la raíz.',sustancia:'Cucurbitacinas, muy amargas e irritantes.',sintomas:'Por la nariz: dolor, nariz tapada, CAMPANILLA y garganta hinchadas, AHOGO. Por la boca: vómitos y diarrea violenta, a veces con sangre. En los ojos: dolor y ojo rojo.',tiempo:'Por la nariz, de minutos a 6 horas. Por la boca, en pocas horas.',piel:'Agua y jabón. Ojos: 15 minutos de agua y a urgencias.',auxilios:['Se ha puesto jugo en la nariz: a urgencias, aunque respire bien. Voz rara, babeo o ahogo: 112.','Lo ha tragado: 91 562 04 20 ya.','No provoques el vómito. Agua a sorbos.','Siéntalo derecho; no lo tumbes si le cuesta respirar.'],mascotas:'Tóxico: vómitos y diarrea.',casa:'Si juegan niños cerca, arráncalo antes del fruto, con gafas y guantes.'}},
+{id:'ambrosia',ca:'Ambròsia',es:'Ambrosía',sci:'Ambrosia artemisiifolia',fam:'Compuestas',col:'#a8b85a',risk:2,tags:['toxica'],parts:'Ninguna: su polen da alergia fuerte',harv:[],flor:[8,9,10],
+hab:'Invasora de campos de girasol y maíz, cunetas y obras. En Cataluña, en pocos sitios de momento.',
+keys:['Hojas muy recortadas, VERDES por los dos lados','Tallo con pelos, a menudo rojizo','Espigas verdes de bolitas colgantes, SIN pétalos','No huele fuerte al frotarla'],
+conf:'La ARTEMISA tiene el envés de la hoja BLANCO y huele fuerte. El clavel de moro (tagetes) también huele y da flor naranja.',
+rec:'No se recoge.',prep:'Ninguno.',uses:'Ninguno.',cult:'No: es invasora.',
+cul:'El nombre es el de la comida de los dioses griegos; no tiene nada que ver.',
+prec:'Una sola planta suelta millones de granos de polen. Alarga la alergia hasta octubre.',
+prob:[],ci:{},tr:{porte:['hierba'],flor:['verde'],umb:['no'],hoja:['dividida'],olor:['no'],cuad:['no'],def:['no'],hab:['ruderal','cultivada']},
+peligro:{partes:'El polen; al tocarla, también la hoja.',sustancia:'Proteínas del polen que dan alergia.',sintomas:'Estornudos, moco, ojos rojos y que pican, tos y ASMA. En la piel, ronchas.',tiempo:'En minutos; dura lo que dure el polen, de agosto a octubre.',piel:'Lava la piel y la cara, y cámbiate de ropa.',auxilios:['Ahogo, pitos al respirar o labios azulados: 112.','Asma: usa tu inhalador y entra en casa, con ventanas cerradas.','Ojos: suero o agua, sin frotar.','Alergia cada septiembre: pide cita y dilo.','Un niño la ha comido: 91 562 04 20.'],mascotas:'Poco tóxica; el pelo trae polen a casa.',casa:'Arráncala con guantes ANTES de que florezca, en junio o julio. En flor no la toques: avisa al ayuntamiento.'}}
+);
+window.PACKS.push({n:136,fecha:'2026-12-24 09:20',titulo:'Tóxicas 16 (solares): hierba carmín, pepinillo del diablo y ambrosía',ids:['herba-carmi','cogombre-salvatge','ambrosia'],nota:'El pepinillo del diablo en la nariz NO cura la sinusitis: hincha la garganta. Ahogo: 112.'});
+
+/* ===== Pack 137 · TÓXICAS 17 (umbelíferas): julivert-gos, canyaferla, tapsia ===== */
+window.NEWPL.push(
+{id:'julivert-gos',ca:'Julivert de gos',es:'Perejil de perro',sci:'Aethusa cynapium',fam:'Umbelíferas',col:'#fbfbf4',risk:3,tags:['toxica'],parts:'Ninguna: toda la planta',harv:[],flor:[6,7,8,9],
+hab:'Mala hierba de huertos y campos; nace ENTRE el perejil.',
+keys:['3 tiras largas que CUELGAN como una barba debajo de cada ramito de flores','Flores BLANCAS','Hojas de perejil, más oscuras y brillantes por debajo','Frotada, huele MAL, no a perejil'],
+conf:'El PEREJIL huele a perejil y da flor amarillo verdosa. Y puede no ser perejil de perro, sino CICUTA de joven, que mata: ante la duda, tira todo el manojo.',
+rec:'No se recoge.',prep:'Ninguno.',uses:'Ninguno.',cult:'Arráncalo del bancal.',
+cul:'En inglés lo llaman «perejil de los tontos», por los que se lo comen.',
+prec:'Los libros antiguos lo dan por mortal. Un análisis sueco de 2026 encontró muy poco veneno de cicuta en él, pero no descarta otros. No se prueba.',
+prob:[],ci:{},tr:{porte:['hierba'],flor:['blanca'],umb:['si'],hoja:['compuesta','dividida'],olor:['si'],cuad:['no'],def:['no'],hab:['cultivada','ruderal']},
+peligro:{partes:'Toda.',sustancia:'Aetusina y otras sustancias poco estudiadas.',sintomas:'Ardor de boca, saliva, vómitos, dolor de vientre, dolor de cabeza y mareo; en cantidad se citan temblor, debilidad de las piernas y ahogo.',tiempo:'De minutos a pocas horas.',piel:'Lávate las manos.',auxilios:['Debilidad, temblor o ahogo: 112. Puede ser CICUTA.','Ha comido: 91 562 04 20 ya, aunque esté bien.','No provoques el vómito.','Guarda TODA la planta, con raíz, flor y tallo: hay que distinguirla de la cicuta.'],mascotas:'Tóxico para perros, gatos y conejos.',casa:'Compra perejil rizado para el huerto: así no hay confusión.'}},
+{id:'canyaferla',ca:'Canyaferla',es:'Cañaheja',sci:'Ferula communis',fam:'Umbelíferas',col:'#e8c820',risk:3,tags:['toxica'],parts:'Ninguna',harv:[],flor:[4,5,6],
+hab:'Cunetas, pastos secos y roquedos cerca del mar.',
+keys:['GIGANTE: de 2 a 3 metros','Grandes bolas de flores AMARILLAS','Hojas en hilos largos y blandos, con VAINAS enormes','Tallo grueso como una caña, con médula blanca; no huele a anís'],
+conf:'El HINOJO mide la mitad, tiene el tallo fino y huele a ANÍS. Si no huele a anís, no es hinojo.',
+rec:'No se recoge.',prep:'Ninguno en casa.',uses:'El tallo seco pesa muy poco: bastones y taburetes.',cult:'No.',
+cul:'Según el mito, Prometeo escondió el fuego de los dioses dentro de un tallo de cañaheja: su médula arde muy despacio.',
+prec:'Hay cañahejas con veneno y sin él, y por fuera son iguales.',
+prob:[],ci:{},tr:{porte:['hierba'],flor:['amarilla'],umb:['si'],hoja:['dividida','compuesta'],olor:['no'],cuad:['no'],def:['no'],hab:['seco','ruderal']},
+peligro:{partes:'Toda; también seca, en el heno.',sustancia:'Ferulenol: actúa como el matarratas, quita la vitamina K y la sangre no coagula.',sintomas:'HEMORRAGIAS: encías, nariz, moratones, sangre en la orina o en las heces. Se conoce sobre todo en ovejas, cabras y caballos.',tiempo:'Tarda DÍAS.',piel:'El jugo puede irritar con el sol.',auxilios:['Sangra y no para, o hay sangre en heces u orina: 112.','Ha comido: 91 562 04 20, aunque esté bien: hay que mirar la sangre a los pocos días.','No tomes aspirina ni ibuprofeno.','Con Sintrom u otro anticoagulante, urgencias directamente.'],mascotas:'Mortal para ovejas, cabras, vacas y caballos.',casa:'Quítala de los prados antes de segar.'}},
+{id:'tapsia',ca:'Fonollassa groga (croca)',es:'Tapsia (zumillo)',sci:'Thapsia villosa',fam:'Umbelíferas',col:'#e8d030',risk:3,tags:['toxica'],parts:'Ninguna: la raíz y su savia, lo peor',harv:[],flor:[5,6,7],
+hab:'Matorral y pinar seco, laderas soleadas.',
+keys:['Mata de 1 a 2 m con flores AMARILLAS en bola','Hojas muy PELUDAS, de trozos anchos y arrugados','Vainas hinchadas en el tallo','Frutos con 4 ALAS, como hélices'],
+conf:'La ZANAHORIA silvestre tiene flor blanca y huele a zanahoria. El hinojo tiene hojas de hilo y huele a anís. La tapsia tiene hojas anchas y peludas.',
+rec:'No se toca sin guantes.',prep:'Se usó para emplastos que levantaban AMPOLLAS y como purga brutal. JAMÁS.',uses:'Ninguno en casa.',cult:'No.',
+cul:'De una sustancia suya, la tapsigargina, se han probado medicinas contra el cáncer en laboratorio y hospital. La planta no cura nada.',
+prec:'La savia de la raíz quema la piel.',
+prob:[],ci:{},tr:{porte:['hierba'],flor:['amarilla'],umb:['si'],hoja:['compuesta','dividida'],olor:['no'],cuad:['no'],def:['no'],hab:['seco','bosque']},
+peligro:{partes:'Toda; sobre todo la raíz.',sustancia:'Resina con tapsigargina, muy irritante.',sintomas:'En la piel: rojez, picor y AMPOLLAS. Por la boca: ardor, vómitos, cólicos y diarrea fuertes.',tiempo:'La piel, en horas; por la boca, de minutos a horas.',piel:'Quita la ropa y lava 15 minutos con agua y jabón. No revientes ampollas. Ojos: 15 minutos de agua y a urgencias.',auxilios:['Ha tragado raíz o savia: 91 562 04 20 YA.','Vómitos con sangre, ahogo o desmayo: 112.','No provoques el vómito.','Ampollas grandes o en la cara: urgencias.'],mascotas:'Tóxica para el ganado y los perros.',casa:'En el campo, pantalón largo si desbrozas.'}}
+);
+window.PACKS.push({n:137,fecha:'2026-12-24 09:21',titulo:'Tóxicas 17 (umbelíferas): perejil de perro, cañaheja y tapsia',ids:['julivert-gos','canyaferla','tapsia'],nota:'Regla de oro: ninguna umbelífera silvestre se come sin que la identifique un experto. Puede ser cicuta.'});
+
+/* ===== Pack 138 · TÓXICAS 18 (hígado): tussilag, llengua-bou, heliotropi ===== */
+window.NEWPL.push(
+{id:'tussilag',ca:'Tussílag (pota de cavall)',es:'Tusílago (uña de caballo)',sci:'Tussilago farfara',fam:'Compuestas',col:'#f6cc1a',risk:3,tags:['toxica'],parts:'Ninguna en casa',harv:[],flor:[2,3,4],
+hab:'Taludes de arcilla húmedos, orillas de arroyo y pistas de montaña.',
+keys:['Flor amarilla en FEBRERO, antes que las hojas','Tallo de la flor con ESCAMAS rojizas','Hojas después, grandes, con forma de casco de caballo','Hoja BLANCA y afelpada por debajo'],
+conf:'El DIENTE DE LEÓN tiene el tallo liso, hueco y con leche, y sus hojas salen a la vez que la flor. El tusílago, tallo con escamas y sin leche. Sus hojas también se confunden con las de Petasites y Adenostyles, todavía más tóxicas.',
+rec:'No se recoge.',prep:'Fue el gran remedio de la TOS. Hoy no se recomienda: daña el HÍGADO. Un niño que tomó una infusión durante más de un año enfermó gravemente del hígado; su madre creía que era tusílago. Para la tos, malva o tomillo.',uses:'Ninguno en casa.',cult:'No: invade con sus rizomas.',
+cul:'«Tussilago» quiere decir «que quita la tos». En Francia, su flor era el rótulo de las farmacias.',
+prec:'Ni una temporada corta, ni en jarabe casero, ni fumado. Embarazo, lactancia y niños: JAMÁS.',
+prob:[],ci:{},tr:{porte:['hierba','roseta'],flor:['amarilla'],umb:['no'],hoja:['lobulada','entera'],olor:['no'],cuad:['no'],def:['no'],hab:['humedo','ruderal']},
+peligro:{partes:'Flores, hojas y raíz.',sustancia:'Alcaloides pirrolizidínicos (senkirkina, senecionina).',sintomas:'Al principio NADA. Luego, cansancio, dolor bajo las costillas a la derecha, BARRIGA HINCHADA, piel amarilla, orina oscura.',tiempo:'Semanas o meses de tomarlo.',piel:'Lávate las manos.',auxilios:['Barriga hinchada, piel amarilla o vómitos con sangre: urgencias o 112.','Lo has tomado muchos días: deja de tomarlo y pide análisis del hígado.','Una sola taza, sin síntomas: 91 562 04 20.','Lleva el envase o la planta.'],mascotas:'Mala para el ganado si come mucha.',casa:'Tira las mezclas «para el pecho» antiguas si lo llevan.'}},
+{id:'llengua-bou',ca:'Llengua de bou',es:'Viborera',sci:'Echium vulgare',fam:'Boragináceas',col:'#4a6ad8',risk:2,tags:['toxica'],parts:'Ninguna',harv:[],flor:[5,6,7,8,9],
+hab:'Cunetas, taludes, pastos secos y bordes de camino de toda Cataluña.',
+keys:['Espiga alta con flores AZULES en EMBUDO, rosas al abrirse','Estambres rojizos que ASOMAN como lengua de víbora','Pelos duros que PINCHAN, con un punto oscuro en la base','Hojas estrechas, de roseta el primer año'],
+conf:'La BORRAJA tiene la flor en ESTRELLA de 5 puntas con un cono negro, y hojas anchas. La viborera, flor en embudo y hojas estrechas. No la pongas en la ensalada por borraja.',
+rec:'No se recoge.',prep:'Se vende o se cita como sustituto de la borraja: no lo es. Daña el hígado si se toma a menudo.',uses:'Buena para las abejas en el campo.',cult:'Como planta de abejas, lejos del huerto.',
+cul:'El fruto parece la cabeza de una víbora: por eso se creyó que curaba sus mordeduras. No las cura.',
+prec:'Los pelos se clavan e irritan la piel.',
+prob:[],ci:{},tr:{porte:['hierba','roseta'],flor:['lila','rosa'],umb:['no'],hoja:['entera','lineal'],olor:['no'],cuad:['no'],def:['pica'],hab:['ruderal','seco']},
+peligro:{partes:'Hojas, flores y semillas.',sustancia:'Alcaloides pirrolizidínicos.',sintomas:'Una vez, casi nunca nada. Tomada a menudo: cansancio, dolor a la derecha del vientre, barriga hinchada y piel amarilla.',tiempo:'Semanas o meses.',piel:'Quita los pelos con cinta adhesiva y lava.',auxilios:['La has tomado muchos días: déjala y pide análisis del hígado.','Barriga hinchada o piel amarilla: urgencias.','Se ha comido por error una vez: 91 562 04 20.','Hinchazón de la cara o ahogo: 112.'],mascotas:'Tóxica para caballos y ganado si comen mucha.',casa:'Mira la flor antes de recoger «borraja».'}},
+{id:'heliotropi',ca:'Heliotropi (herba berruguera)',es:'Heliotropo (verrucaria)',sci:'Heliotropium europaeum',fam:'Boragináceas',col:'#fbfbf4',risk:3,tags:['toxica'],parts:'Ninguna',harv:[],flor:[6,7,8,9,10],
+hab:'Mala hierba de verano en huertos, viñas, rastrojos y descampados.',
+keys:['Mata baja, gris verdosa y suave de pelos','Florecitas BLANCAS en dos filas','Espigas ENROLLADAS como cola de escorpión','Hojas ovaladas, de rabillo largo'],
+conf:'Crece entre las verduras del huerto de verano: se cuela al recoger BLEDO o espinaca. El bledo tiene espigas rectas y verdes, no enrolladas. El heliotropo de jardín, lila y perfumado, es pariente y también tóxico.',
+rec:'No se recoge.',prep:'Ni para verrugas, aunque se llame verrucaria. Por la boca, JAMÁS.',uses:'Ninguno.',cult:'Arráncalo antes de que dé semilla.',
+cul:'En Afganistán, el trigo mezclado con semillas de otro heliotropo enfermó del hígado a miles de personas.',
+prec:'Es de las plantas más dañinas para el HÍGADO. No avisa.',
+prob:[],ci:{},tr:{porte:['hierba'],flor:['blanca'],umb:['no'],hoja:['entera'],olor:['no'],cuad:['no'],def:['no'],hab:['cultivada','ruderal','seco']},
+peligro:{partes:'Toda; mucho, las semillas.',sustancia:'Alcaloides pirrolizidínicos (heliotrina, lasiocarpina).',sintomas:'Con mucha cantidad: vómitos, dolor de vientre y BARRIGA HINCHADA en días. Con poca y a menudo: cansancio, piel amarilla y daño del hígado que no se cura.',tiempo:'De días a meses.',piel:'Lávate las manos.',auxilios:['Barriga hinchada, piel amarilla o confusión: 112.','Se ha comido en un plato o en harina: 91 562 04 20 y análisis del hígado, aunque esté bien.','Avisa a todos los que comieron.','Guarda la planta.'],mascotas:'Mortal para ovejas y caballos en pastos secos; también para gallinas.',casa:'Revisa el manojo de verdura del huerto: hoja gris y peluda, fuera.'}}
+);
+window.PACKS.push({n:138,fecha:'2026-12-24 09:22',titulo:'Tóxicas 18 (hígado): tusílago, viborera y heliotropo',ids:['tussilag','llengua-bou','heliotropi'],nota:'Las tres dañan el hígado sin avisar. «Es natural y lo tomaba mi abuela» no las hace seguras.'});
+
+/* ===== Pack 139 · FRUTALES 7: papaia, litxi, guaiaba ===== */
+window.NEWPL.push(
+{id:'papaia',ca:'Papaia',es:'Papaya',sci:'Carica papaya',fam:'Caricáceas',col:'#f08a3a',risk:2,tags:['huerto','frutal','coc'],parts:'Fruto MADURO',harv:[8,9,10,11],flor:[4,5,6,7,8,9],
+hab:'Canarias y la costa de Málaga y Granada, casi siempre en invernadero. En Cataluña, solo en invernadero o galería.',
+keys:['Tronco recto SIN ramas, con cicatrices de hojas','Corona de hojas enormes de 7 dedos, con rabo hueco','Frutos pegados al tronco','Pulpa naranja con bolitas NEGRAS en el centro'],
+conf:'Verde por fuera puede estar maduro o no: el maduro cede al dedo y amarillea. El verde duro suelta LECHE blanca.',
+rec:'Cuando una cuarta parte de la piel está amarilla.',prep:'Pártela, quita las semillas y lávala. Con lima.',uses:'Fruta fresca, batidos. En Asia, la verde se cocina como verdura.',cult:'Ver la pestaña Huerto.',
+cul:'Su leche ablanda la carne: de ahí salen los «ablandadores» de cocina (papaína).',
+prec:'EMBARAZO: solo madura; la verde, no. ALERGIA AL LÁTEX: puede dar reacción. Los suplementos de papaya pueden chocar con anticoagulantes (Sintrom).',
+prob:[],ci:{emb:'p',antic:'p'},tr:{porte:['arbol','arbusto'],flor:['blanca','amarilla'],umb:['no'],hoja:['lobulada'],olor:['no'],cuad:['no'],def:['no'],hab:['cultivada']},
+huerto:{siembra:[3,4],trasplante:[5,6],cosecha:[8,9,10,11],sol:'Pleno sol, abrigada del viento.',suelo:'Muy drenado: con agua en la raíz muere en 2 días.',riego:'En verano, cada 2–3 días; en invierno, muy poco.',marco:'2 m. Maceta de 60 litros, con variedad enana.',necesita:'Calor: por debajo de 12 °C se para; a 0 °C muere.',
+pasos:['Siembra 3 semillas lavadas por maceta, en marzo, a 25 °C.','Trasplanta en mayo, sin romper el cepellón.','Quédate con la planta de flor alargada (tiene los dos sexos).','Abona cada 15 días en verano.','Aclara: un fruto por hoja.'],
+asociar:'nada en especial.',noasociar:'calabacín, pepino y melón: comparten virus.',rotacion:'Dura 2–4 años; después, planta otra en otro sitio.',
+plagas:['Araña roja: moja las hojas.','Hojas en mosaico: virus; arranca la planta.','Tronco blando abajo: exceso de agua.'],
+cosechar:'De agosto a noviembre del segundo año, con la piel empezando a amarillear.',conservar:'Madura en casa en 3–5 días; luego, 3 días en la nevera.',variedades:'Solo (pequeña y dulce), Intenzza, Red Lady.',toxico:'El fruto VERDE y la leche irritan la boca y la piel. Embarazo: nunca verde. Labios hinchados o ahogo: 112. Dudas: 91 562 04 20.',poda:'No se poda: quita hojas secas.',injerto:'No: de semilla.',polinizacion:'Hay plantas macho, hembra y con los dos sexos. Busca estas últimas: dan fruto solas.',anosfruto:'10–14 meses.'}},
+{id:'litxi',ca:'Litxi',es:'Lichi',sci:'Litchi chinensis',fam:'Sapindáceas',col:'#d84a5a',risk:2,tags:['huerto','frutal','coc'],parts:'Pulpa del fruto MADURO',harv:[8,9],flor:[3,4,5],
+hab:'Costa de Málaga y Granada y Canarias. En Cataluña no da fruto al aire libre.',
+keys:['Árbol siempre verde de copa redonda','Hojas de 4–8 folíolos brillantes, rojizas al nacer','Racimos de frutos ROJOS de cáscara rugosa','Pulpa BLANCA transparente y semilla marrón brillante'],
+conf:'El longan y el rambután son parientes comestibles. El fruto VERDE o la semilla no se comen.',
+rec:'Cuando está rojo del todo: no madura después.',prep:'Pela y quita la semilla.',uses:'Fruta fresca, macedonias, sorbetes.',cult:'Ver la pestaña Huerto.',
+cul:'Un emperador chino hacía traer lichis a caballo, sin parar, para su favorita.',
+prec:'NIÑOS: nunca en AYUNAS ni en gran cantidad, ni verdes. En la India, niños mal alimentados que cenaron solo lichis sufrieron bajadas de azúcar con convulsiones, y muchos murieron. La semilla atraganta. Con diabetes, cuenta su azúcar.',
+prob:[],ci:{nin:'p',diab:'p'},tr:{porte:['arbol'],flor:['verde','amarilla'],umb:['no'],hoja:['compuesta'],olor:['no'],cuad:['no'],def:['no'],hab:['cultivada']},
+huerto:{trasplante:[4,5],cosecha:[8,9],sol:'Pleno sol, sin viento.',suelo:'ÁCIDO, rico y drenado; no quiere cal.',riego:'En verano, cada 2–3 días, con agua sin mucha cal ni sal.',marco:'6 m. Maceta de 80 litros, sin esperar gran cosecha.',necesita:'Invierno fresco pero sin heladas: el joven muere a –1 o –2 °C.',
+pasos:['Compra planta de acodo, no de semilla.','Planta en abril con mucho compost y corteza.','Pon una pantalla contra el viento los 3 primeros años.','Acolcha con hojas.','En otoño riega poco: así florece.'],
+asociar:'nada en especial.',noasociar:'nada en especial.',rotacion:'Árbol de muchas décadas.',
+plagas:['Puntas secas: sal o cal en el agua.','Cochinilla: jabón potásico.','Pocas flores: invierno demasiado cálido.'],
+cosechar:'En agosto y septiembre, cortando el racimo entero.',conservar:'2–3 días en casa, 2 semanas en la nevera en bolsa. Se congela entero.',variedades:'Mauritius, Brewster, Early Large Red.',toxico:'Niño que ha comido lichis en ayunas o verdes y está muy dormido, confuso o convulsiona: 112. Dudas: 91 562 04 20.',poda:'Tras la cosecha, corta las puntas que dieron fruto.',injerto:'Mejor de acodo.',polinizacion:'Se poliniza con abejas; mejor con dos variedades.',anosfruto:'4–6 años.'}},
+{id:'guaiaba',ca:'Guaiaba',es:'Guayaba',sci:'Psidium guajava',fam:'Mirtáceas',col:'#f0a0a0',risk:1,tags:['huerto','frutal','coc'],parts:'Fruto',harv:[10,11,12],flor:[6,7,8],
+hab:'Costa de Málaga, Granada, Alicante y Canarias. En Cataluña, en rincones muy abrigados de la costa.',
+keys:['Arbolito de corteza que se pela en láminas, lisa y cobriza','Hojas opuestas con NERVIOS muy hundidos','Flores blancas con muchos estambres','Fruto amarillo, de olor fortísimo, con pulpa rosa o blanca y semillas duras'],
+conf:'La FEIJOA (guayabo del Brasil) tiene la hoja plateada por debajo, pétalos con rojo y fruto siempre verde.',
+rec:'Cuando huele y cede al dedo.',prep:'Con piel, lavada, o en dulce.',uses:'Fresca, zumo, dulce de guayaba.',cult:'Ver la pestaña Huerto.',
+cul:'Tiene más vitamina C que la naranja.',
+prec:'Las semillas son muy duras: cuidado con los dientes. La infusión de hojas se usa en América para la diarrea; aquí no la proponemos: con diarrea, lo primero es beber suero.',
+prob:[],ci:{},tr:{porte:['arbol','arbusto'],flor:['blanca'],umb:['no'],hoja:['entera'],olor:['no'],cuad:['no'],def:['no'],hab:['cultivada']},
+huerto:{siembra:[3,4],trasplante:[4,5],cosecha:[10,11,12],sol:'Pleno sol.',suelo:'Cualquiera drenado; la mucha cal amarillea las hojas.',riego:'En verano, 2 veces por semana.',marco:'3–4 m. Maceta de 50 litros.',necesita:'Poco frío: a –4 °C muere el árbol adulto; el joven, antes.',
+pasos:['Compra planta injertada o de esqueje.','Planta en abril, junto a una pared al sur.','Riega y abona cada mes de abril a septiembre.','Cubre con velo si se anuncia helada.','Aclara los frutos: quedarán más grandes.'],
+asociar:'nada en especial.',noasociar:'nada en especial.',rotacion:'Dura 15–20 años.',
+plagas:['Mosca de la fruta: mete los frutos en bolsas de papel y recoge los caídos.','Mosca blanca y cochinilla: jabón potásico.','Hojas amarillas con nervio verde: falta hierro.'],
+cosechar:'De octubre a diciembre, cuando huele.',conservar:'2–3 días en casa, 1 semana en la nevera.',variedades:'Paluma (rosa), Klom Sali (blanca).',toxico:'No es tóxica. Dudas: 91 562 04 20; urgencias: 112.',poda:'En marzo: da fruto en la madera nueva.',injerto:'De esqueje o injerto; de semilla varía.',polinizacion:'Se poliniza sola; las abejas ayudan.',anosfruto:'2–4 años.'}}
+);
+window.PACKS.push({n:139,fecha:'2026-12-24 09:23',titulo:'Frutales 7: papaya, lichi y guayaba',ids:['papaia','litxi','guaiaba'],nota:'Papaya: en el embarazo, solo madura. Lichi: los niños, nunca en ayunas. La guayaba es la más fácil en la costa.'});

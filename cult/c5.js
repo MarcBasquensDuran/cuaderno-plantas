@@ -329,3 +329,21 @@ A('ficus-interior','casa',2,'Arbolito de interior; muchos años','Mucha luz, sin
 ['Elige sitio y no lo muevas.','Lejos de radiadores y puertas.','Limpia el polvo con trapo húmedo cada 2 semanas.','Poda en marzo con guantes; seca la leche con papel.'],['Suelta hojas: cambio de sitio, frío o exceso de agua.','Hojas pegajosas: cochinilla; jabón potásico.'],['Si alguien en casa tiene asma, elige otra planta.'],'No se cosecha','No, con alergia al látex o a los higos.');
 A('cica','casa',2,'Más de 50 años; crece muy lento','Mucha luz o sol','Aguanta –5 °C ya adulta','Arenoso, muy drenado','Cada 10–15 días; en invierno, una vez al mes','Maceta honda de 30 cm; en tierra, 2 m',[],[4,5],[5,6],
 ['Solo si no hay perros ni niños pequeños.','Planta en primavera sin enterrar el tronco.','Riega poco y sin mojar el centro.','Quita las hojas secas con guantes gruesos.','Corta los conos de la hembra antes de que haya semillas.'],['Hojas amarillas: agua de más o falta de magnesio.','Costras blancas: cochinilla; aceite de parafina en invierno.'],['Saca una sola corona de hojas al año: no la muevas mientras se abre.'],'No se cosecha','UNA semilla puede matar a un perro.');
+A('herba-carmi','no',0,'Perenne invasora','—','—','—','—','—',[],[],[],
+['No se cultiva: es tóxica e invasora.','Si sale en casa, arráncala joven, con guantes y con toda la raíz.','Mete los racimos en una bolsa cerrada, a la basura; no al compost.'],[],['Los pájaros traen la semilla: revisa bajo los árboles en mayo.'],'','Muy tóxica: raíz, hojas y bayas.');
+A('cogombre-salvatge','no',0,'Perenne de solar','—','—','—','—','—',[],[],[],
+['No se cultiva: el jugo es muy irritante.','Arráncalo antes del fruto, con gafas y guantes.'],[],['Si buscas una trepadora que dé pepinillos, siembra pepino de huerta.'],'','Nunca en la nariz: ahoga.');
+A('ambrosia','no',0,'Hierba anual invasora','—','—','—','—','—',[],[],[],
+['No se cultiva: da alergia fuerte a mucha gente.','Arráncala en junio o julio, con guantes, antes de la flor.','En flor, no la toques: avisa al ayuntamiento.'],[],['Revisa bajo los comederos de pájaros: llega con el alpiste y las pipas.'],'','Polen de agosto a octubre: alergia y asma.');
+A('julivert-gos','no',0,'Mala hierba anual','—','—','—','—','—',[],[],[],
+['No se cultiva: se arranca.','Siembra el perejil en líneas: lo que salga fuera de la línea, fuera.'],[],['Con perejil RIZADO no hay confusión posible.'],'','Tóxico, y se confunde con la cicuta, que mata.');
+A('canyaferla','no',0,'Perenne silvestre','—','—','—','—','—',[],[],[],
+['No se cultiva donde haya ovejas, cabras, vacas o caballos.'],[],['Para un hinojo grande y seguro, siembra hinojo de huerta.'],'','Quita la coagulación de la sangre.');
+A('tapsia','no',0,'Perenne silvestre','—','—','—','—','—',[],[],[],
+['No se cultiva: la savia de la raíz hace ampollas.'],[],['Para umbelas amarillas en el jardín, eneldo.'],'','Tóxica. No la desentierres.');
+A('tussilag','no',0,'Perenne que invade','—','—','—','—','—',[],[],[],
+['No se cultiva: no se debe tomar e invade con sus rizomas.'],[],['Para la tos, planta malva o tomillo.'],'','Daña el hígado. Ni en jarabe ni en infusión.');
+A('llengua-bou','seca',1,'Vive 2 años y se resiembra','Sol','Aguanta –20 °C','Pobre y drenado','Al nacer, cada 5 días; luego, nada','40 cm. No en maceta',[9,10,3,4],[10,11],[],
+['Siembra en otoño, a voleo, en un rincón lejos del huerto.','Aclara a 40 cm.','El primer año hace roseta; el segundo, la espiga.','Corta las espigas pasadas si no quieres que se resiembre.'],['Se extiende: córtala antes de que grane.'],['Muy buena para abejas y abejorros.'],'No se cosecha','No se come ni se confunde con la borraja: daña el hígado. Guantes.');
+A('heliotropi','no',0,'Mala hierba anual de verano','—','—','—','—','—',[],[],[],
+['No se cultiva: se arranca del huerto antes de que dé semilla.'],[],['Acolcha los bancales en junio: así casi no nace.'],'','De las más dañinas para el hígado. Que no llegue a la cesta.');
