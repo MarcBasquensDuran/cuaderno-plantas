@@ -126,4 +126,16 @@ poncem|2|Sí: 60 litros|3–4 años|Dejarlo fuera con heladas: es el cítrico m�
 kiwi-mini|2|Sí: 60 litros con pérgola|3–4 años|Plantar solo hembras: sin un macho no hay fruto.
 macadamia|3|No|5–7 años|Abonarla como a los demás: el fósforo la quema.
 raim-america|1|Sí: 50 litros|2–3 años|No podarla: se hace una selva y da racimos pequeños.
+luffa|2|Difícil: 50 litros con malla|6–7 meses|Sembrarla tarde: no llega a secarse. Empieza en marzo, dentro de casa.
+carbassa-vi|2|Difícil: 60 litros con pérgola|6–7 meses|Cocinar una que amarga: el veneno no se va. Pruébala con la punta de la lengua.
+melo-amarg|2|Sí: 25 litros con malla|3 meses|Dejar frutos maduros al alcance de los niños.
+espinac-nz|1|Sí: 20 litros|2 meses|Sembrar sin remojar: no nace.
+mizuna|1|Sí, es lo mejor: 5–10 litros|5–6 semanas|Sembrarla en verano: se espiga y pica.
+espinac-malabar|1|Sí: 15 litros con cañas|2 meses|Sembrarla antes de mayo: con frío no crece.
+oca|2|Sí: 30 litros|8 meses|Cavar en septiembre: aún no hay tubérculos.
+yacon|2|Sí: 50 litros|7–8 meses|Plantar la raíz gorda: no brota. Se planta la corona.
+xufa|1|Sí, es lo mejor: 20 litros, con arena|5–6 meses|Plantarla en arcilla, o suelta en el bancal: se extiende.
+fesolet|1|Sí: 20 litros para 3 matas|3–4 meses|Abonarlo mucho: hojas y ninguna vaina.
+mungo|1|Sí; brotes, en un tarro|3 meses (brotes, 5 días)|Comer los brotes crudos.
+mongeta-pintada|2|Sí: 30 litros para 2 matas|3–4 meses|Ponerla donde pasa de 30 °C: caen las flores. Y nunca cruda.
 `.trim().split('\n').map(l=>l.split('|'));

@@ -41,3 +41,18 @@ Buscado y contrastado (24-12-2026):
 - Minikiwi: hace falta macho y hembra; cosecha de finales de agosto a octubre.
 - Uva americana: la norma europea limita qué variedades sirven para vino. No se ha comprobado el texto vigente.
 - Sin fuente propia: nashi, kumquat y uva fresa. Las fechas, marcos y temperaturas de los doce son orientativos.
+
+## Packs 144–147 (huerto 9 a 12)
+Buscado y contrastado (24-12-2026):
+- Calabaza vinatera: tres muertes estudiadas por un comité indio (ICMR) tras beber zumo muy amargo; cinco casos en 5 a 25 minutos tras comerla COCIDA, así que cocer no basta.
+- Lufa: se aplica la misma regla por ser de la familia; no se ha buscado un caso propio.
+- Melón amargo: posible abortivo, bajadas de azúcar, coma y convulsiones raras (LiverTox). Semillas con vicina (MSKCC).
+- Tetragonia y espinaca de Malabar: tienen oxalatos; las cifras cambian mucho de un estudio a otro y no se dan en la ficha.
+- Oca: un estudio vio que hervir baja los oxalatos solo un 1,4–7,4 %; otro, que pasan de la piel a la carne. El sol los baja.
+- Yacón: un caso de reacción alérgica grave. El daño del riñón en ratas por la infusión de hojas se escribe de memoria (estudio de 2011), sin haberlo vuelto a leer.
+- Chufa: suelos sueltos. El límite de 24 horas para la horchata casera es una norma prudente, no una cifra oficial encontrada.
+- Mungo: la Asociación Española de Pediatría incluye los brotes crudos entre lo que se evita en el embarazo. Alerta de la AESAN por Salmonella en brotes (30-04-2026).
+- Judía pinta: lo de 4 o 5 semillas y los 10 minutos hirviendo viene de la judía roja (Phaseolus vulgaris). Se aplica a esta por ser del mismo género. CORREGIDO: la FDA (citada por la Universidad de Kansas) recomienda 30 minutos hirviendo para ir sobre seguro. Se ponen 30 en la judía pinta y también en la mongetera, que decía «al menos 10».
+- Carilla: el aviso del regaliz americano (Abrus) es de conocimiento general, sin fuente enlazada.
+- Mizuna: sin fuente propia. El senecio en ensaladas se basa en la ficha de senecio.
+- Fechas, marcos y temperaturas: orientativos.
