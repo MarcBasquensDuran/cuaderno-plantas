@@ -7731,3 +7731,131 @@ prob:[],ci:{},tr:{porte:['hierba'],flor:['roja','blanca','rosa'],umb:['no'],hoja
 peligro:{partes:'Toda; sobre todo el bulbo.',sustancia:'Licorina y otros alcaloides del grupo del narciso.',sintomas:'Náuseas, VÓMITOS, saliva, dolor de vientre y diarrea; en gran cantidad, temblor y tensión baja.',tiempo:'De minutos a pocas horas.',piel:'La savia puede irritar.',auxilios:['Desmayo, temblor o convulsiones: 112.','Ha comido bulbo: 91 562 04 20.','Agua a sorbos; no provoques el vómito.','Guarda el bulbo o la etiqueta.'],mascotas:'Perros que roen el bulbo y gatos: vómitos, temblor. Veterinario.',casa:'Deja el bulbo etiquetado y lejos de la despensa.'}}
 );
 window.PACKS.push({n:131,fecha:'2026-12-23 22:25',titulo:'Tóxicas 11 (Navidad): muérdago, rosa de Navidad y amarilis',ids:['vesc','hellebor-nadal','amaryllis'],nota:'La flor de Pascua, con peor fama, solo irrita un poco. Estas tres sí merecen un estante alto. 91 562 04 20.'});
+
+/* ===== Pack 132 · TÓXICAS 12 (setos): troana, evonim, sanguinyol ===== */
+window.NEWPL.push(
+{id:'troana',ca:'Troana (olivereta)',es:'Aligustre',sci:'Ligustrum vulgare',fam:'Oleáceas',col:'#f6f4e6',risk:2,tags:['toxica'],parts:'Ninguna: bayas y hojas son tóxicas',harv:[],flor:[5,6,7],
+hab:'Setos de jardín, orillas de bosque y riberas frescas.',
+keys:['Arbusto de seto con hojas lisas OPUESTAS, sin dientes','Racimitos de flores BLANCAS de 4 puntas, de olor empalagoso','Racimos de bayas NEGRAS y brillantes, del tamaño de un guisante','Las bayas aguantan todo el invierno'],
+conf:'El MIRTO (murta) tiene bayas negro azuladas con una CORONITA en la punta, sueltas y no en racimo, y su hoja huele al romperla. El aligustre no huele y sus bayas van en racimo.',
+rec:'No se recoge.',prep:'No tiene ningún uso en casa.',uses:'Seto. Sus varas flexibles sirvieron para cestos.',cult:'Aguanta todo. Si hay niños pequeños, recórtalo tras la flor: así no da bayas.',
+cul:'Es la planta de seto más común de Europa: por eso sale tanto en las llamadas por niños que comen bayas.',
+prec:'Una o dos bayas suelen dar poco o nada; un puñado, vómitos y diarrea.',
+prob:[],ci:{},tr:{porte:['arbusto'],flor:['blanca'],umb:['no'],hoja:['entera'],olor:['no'],cuad:['no'],def:['no'],hab:['cultivada','bosque']},
+peligro:{partes:'Bayas y hojas.',sustancia:'Glucósidos amargos e irritantes.',sintomas:'Dolor de vientre, náuseas, VÓMITOS y diarrea. Con muchas bayas, puede deshidratar a un niño.',tiempo:'En pocas horas.',piel:'Hojas y bayas pueden irritar la piel y los ojos: agua y jabón; en los ojos, 15 minutos de agua. El olor de la flor molesta a algunos asmáticos.',auxilios:['Niño que ha comido bayas: 91 562 04 20, aunque esté bien.','Vómitos que no paran, mucho sueño o debilidad: 112.','No provoques el vómito. Agua a sorbos.','Guarda una ramita con bayas.'],mascotas:'Tóxico para perros, caballos y ganado. No eches restos de poda al prado.',casa:'En patios de colegio, seto recortado en verano, antes de que cuaje la baya.'}},
+{id:'evonim',ca:'Evònim (barret de capellà)',es:'Bonetero',sci:'Euonymus europaeus',fam:'Celastráceas',col:'#e0508a',risk:3,tags:['toxica'],parts:'Ninguna: toda la planta es tóxica; las semillas, lo peor',harv:[],flor:[4,5,6],
+hab:'Orillas de bosque húmedo y setos de montaña media; también en jardines.',
+keys:['Fruto ROSA fuerte con 4 gajos, como un bonete de cura','Al abrirse asoman semillas NARANJAS','Ramitas verdes, casi CUADRADAS','Hojas opuestas con dientecitos, rojas en otoño'],
+conf:'Ningún fruto comestible de aquí es rosa y se abre en 4 con semillas naranjas. El ESCARAMUJO es rojo, entero, y su rama pincha.',
+rec:'No se recoge, ni para centros de mesa.',prep:'El polvo de sus frutos se usó contra los piojos. No lo hagas.',uses:'Su madera dura se usó para husos; el carbón, para dibujar.',cult:'En jardín sin niños pequeños.',
+cul:'El nombre viene del bonete, el gorro de cuatro picos de los curas. Los petirrojos comen el fruto sin problema.',
+prec:'Los síntomas TARDAN: estar bien al principio no quiere decir que no haya peligro.',
+prob:[],ci:{},tr:{porte:['arbusto','arbol'],flor:['verde','blanca'],umb:['no'],hoja:['entera'],olor:['no'],cuad:['si'],def:['no'],hab:['bosque','humedo','cultivada']},
+peligro:{partes:'Toda; sobre todo las semillas.',sustancia:'Sustancias parecidas a la digital (evonósido) y alcaloides.',sintomas:'Vómitos, cólicos y diarrea fuerte, a veces con sangre; fiebre, PULSO raro, debilidad. En casos graves, convulsiones y daño del hígado y del riñón.',tiempo:'TARDA: de 8 a 16 horas.',piel:'Lávate las manos.',auxilios:['Ha comido frutos o semillas: 91 562 04 20 YA, sin esperar a los síntomas.','Pulso raro, desmayo o convulsiones: 112.','No provoques el vómito.','Cuenta cuántos frutos faltan y guarda una rama.'],mascotas:'Tóxico para perros, caballos, ovejas y cabras.',casa:'No lo plantes en patios de colegio: el rosa y el naranja llaman a los niños.'}},
+{id:'sanguinyol',ca:'Sanguinyol',es:'Cornejo rojo (sanguiñuelo)',sci:'Cornus sanguinea',fam:'Cornáceas',col:'#faf6ea',risk:1,tags:['toxica'],parts:'Ninguna para comer',harv:[],flor:[5,6],
+hab:'Riberas, setos y orillas de bosque de toda Cataluña.',
+keys:['Ramas ROJAS en invierno, sobre todo por el lado del sol','Hojas opuestas cuyos nervios se CURVAN hacia la punta','Al partir la hoja despacio, quedan hilitos blancos entre los trozos','Ramilletes planos: flores blancas y luego bolitas NEGRAS'],
+conf:'El ENDRINO tiene bolas azuladas sueltas, no en ramillete, y ESPINAS. El cornejo macho (Cornus mas) da fruto rojo alargado, comestible, y florece amarillo en febrero.',
+rec:'Varas de invierno, si quieres, para cestos.',prep:'El fruto no se come crudo: amarga y revuelve el estómago.',uses:'Mimbres y mangos; del hueso se sacó aceite para lámparas.',cult:'Muy fácil. Corta a ras cada 2–3 años: las varas nuevas son las más rojas.',
+cul:'Ötzi, el hombre de hielo, llevaba astas de flecha de viburno y de cornejo.',
+prec:'Los pelillos de la hoja pueden dar picor y ronchas.',
+prob:[],ci:{},tr:{porte:['arbusto'],flor:['blanca'],umb:['no'],hoja:['entera'],olor:['no'],cuad:['no'],def:['no'],hab:['humedo','bosque']},
+peligro:{partes:'Corteza, raíz y hojas, poco tóxicas; el fruto crudo sienta mal.',sustancia:'Taninos y sustancias amargas; pelillos duros en la hoja.',sintomas:'Náuseas, vómitos o diarrea leves. En la piel, picor y ronchas.',tiempo:'En pocas horas; la piel, al rato.',piel:'Agua y jabón. Guantes y manga larga para podar.',auxilios:['Niño que ha comido un puñado: 91 562 04 20.','No provoques el vómito. Agua a sorbos.','Vómitos que no paran o ronchas con ahogo: 112.','Guarda una ramita: hay bolitas negras mucho peores (belladona, yezgo).'],mascotas:'Poco tóxico; puede dar vómitos.',casa:'De los setos de esta lista, el menos peligroso.'}}
+);
+window.PACKS.push({n:132,fecha:'2026-12-24 09:00',titulo:'Tóxicas 12 (setos): aligustre, bonetero y cornejo rojo',ids:['troana','evonim','sanguinyol'],nota:'Regla de los setos: ninguna baya de seto se prueba. Con el bonetero, llama ya: los síntomas tardan hasta 16 horas. 91 562 04 20.'});
+
+/* ===== Pack 133 · TÓXICAS 13 (montaña): neret, dafne, actea ===== */
+window.NEWPL.push(
+{id:'neret',ca:'Neret',es:'Rododendro del Pirineo',sci:'Rhododendron ferrugineum',fam:'Ericáceas',col:'#e0406a',risk:2,tags:['toxica'],parts:'Ninguna: toda la planta es tóxica',harv:[],flor:[6,7,8],
+hab:'Laderas del Pirineo entre 1.500 y 2.500 m, a menudo en umbría con nieve larga.',
+keys:['Mata que cubre laderas enteras de ROSA fuerte en junio y julio','Hojas duras, brillantes por arriba','Por debajo, color ÓXIDO','Campanitas en ramillete en la punta'],
+conf:'La GAYUBA se arrastra por el suelo, tiene la hoja verde por los dos lados y bolitas rojas. El neret, el envés oxidado.',
+rec:'No se recoge.',prep:'Se usó para el reuma en infusión y en pomada: NO se hace, porque baja el pulso y la tensión.',uses:'Ninguno en casa.',cult:'No: fuera de la alta montaña muere.',
+cul:'La «miel loca» que tumbó a los soldados de Jenofonte venía de otros rododendros, los del mar Negro.',
+prec:'La miel de alta montaña puede llevar algo de su veneno, normalmente muy poco. La peligrosa es la «miel loca» de Turquía: no la compres.',
+prob:[],ci:{},tr:{porte:['arbusto'],flor:['rosa','roja'],umb:['no'],hoja:['entera'],olor:['no'],cuad:['no'],def:['no'],hab:['bosque','humedo']},
+peligro:{partes:'Hojas, flores y néctar.',sustancia:'Grayanotoxinas.',sintomas:'Saliva, vómitos, mareo, sudor, hormigueo en la boca, PULSO LENTO y tensión baja; en casos graves, desmayo.',tiempo:'De minutos a 2–3 horas.',piel:'Lávate las manos.',auxilios:['Mareo fuerte, pulso lento o desmayo: 112. Túmbalo con las piernas en alto.','Ha chupado flores o masticado hojas: 91 562 04 20.','No provoques el vómito.','En la montaña, llama antes de quedarte sin cobertura.'],mascotas:'Tóxico para perros, y muy tóxico para cabras y ovejas.',casa:'Las azaleas y rododendros de maceta llevan el mismo tipo de veneno.'}},
+{id:'dafne',ca:'Tintorell (herba fics)',es:'Mezereón (dafne)',sci:'Daphne mezereum',fam:'Timeleáceas',col:'#d868a8',risk:3,tags:['toxica'],parts:'Ninguna: toda la planta es MORTAL',harv:[],flor:[2,3,4,5],
+hab:'Bosques frescos y claros del Pirineo. Rara. A veces en jardines.',
+keys:['Flores ROSAS pegadas a la rama DESNUDA, antes que las hojas','Perfume muy dulce','Bayas ROJO vivo pegadas a la rama, en verano','Mata de menos de 1 metro con corteza muy flexible'],
+conf:'Las GROSELLAS cuelgan en racimos con rabito, en la punta llevan un resto seco de la flor, y su hoja es lobulada. Las bayas del mezereón salen PEGADAS a la rama, sin rabito.',
+rec:'NO se toca ni se corta para el jarrón.',prep:'JAMÁS. Se usó para levantar ampollas a propósito.',uses:'Ninguno.',cult:'No: quítala si hay niños.',
+cul:'«Dafne» es la ninfa griega que se convirtió en laurel. Su pariente de tierra baja es el torvisco, igual de dañino.',
+prec:'Las bayas parecen grosellas. Los libros citan unas 10–12 como mortales para un adulto; para un niño, bastarían menos.',
+prob:[],ci:{},tr:{porte:['arbusto'],flor:['rosa','lila'],umb:['no'],hoja:['entera'],olor:['si'],cuad:['no'],def:['no'],hab:['bosque']},
+peligro:{partes:'Toda; sobre todo las semillas de la baya y la corteza.',sustancia:'Mezereína y dafnetoxina, muy irritantes.',sintomas:'QUEMAZÓN en la boca y la garganta, labios hinchados, mucha saliva, no poder tragar; vómitos y diarrea con SANGRE; dolor de cabeza, convulsiones, desmayo.',tiempo:'La boca arde en minutos; el resto, en horas.',piel:'Hace AMPOLLAS. Quita la ropa y lava 15 minutos. Ojos: 15 minutos de agua y a urgencias.',auxilios:['Ha tragado UNA sola baya, hoja o corteza: 112 YA.','Saca los restos; que se enjuague la boca y escupa.','NO provoques el vómito: volvería a quemar.','Guarda una rama. Dudas: 91 562 04 20.'],mascotas:'Mortal para perros, cerdos y caballos.',casa:'No la compres para el jardín, aunque huela tan bien.'}},
+{id:'actea',ca:'Herba de Sant Cristòfol',es:'Hierba de San Cristóbal (cristobalina)',sci:'Actaea spicata',fam:'Ranunculáceas',col:'#fbfaf2',risk:2,tags:['toxica'],parts:'Ninguna: bayas y raíz, lo peor',harv:[],flor:[5,6,7],
+hab:'Hayedos y barrancos umbríos de montaña, con cal. Poco común.',
+keys:['Una sola espiga corta y ESPONJOSA de flores blancas','Hojas grandes, divididas varias veces, con dientes de sierra','Racimo de bayas NEGRAS y brillantes, ovaladas','Huele mal al frotarla'],
+conf:'El ARÁNDANO es una mata baja y leñosa con bayas azuladas SUELTAS, cada una con un redondel en la punta. La hoja de la hierba de San Cristóbal recuerda a la de una umbelífera o a la barba de cabra.',
+rec:'No se recoge.',prep:'Con su raíz se adulteró el eléboro. No tiene ningún uso en casa.',uses:'Antes, tinta negra con el jugo de las bayas.',cult:'No.',
+cul:'San Cristóbal era el patrón de los buscadores de tesoros: usaban la planta para conjurar a los espíritus que los guardaban.',
+prec:'Los pájaros comen las bayas sin daño: eso no quiere decir que se puedan comer.',
+prob:[],ci:{},tr:{porte:['hierba'],flor:['blanca'],umb:['no'],hoja:['compuesta','dividida'],olor:['si'],cuad:['no'],def:['no'],hab:['bosque','humedo']},
+peligro:{partes:'Bayas y raíz; en realidad, toda.',sustancia:'Irritantes poco estudiados (se cita la protoanemonina).',sintomas:'Ardor de boca, saliva, vómitos, cólicos y diarrea; en cantidad, mareo, confusión, pulso rápido y falta de aire.',tiempo:'De minutos a pocas horas.',piel:'La savia puede hacer rojez y ampollas: agua y jabón.',auxilios:['Confusión, ahogo o desmayo: 112.','Ha comido bayas: 91 562 04 20 ya.','Enjuaga la boca. No provoques el vómito.','Guarda la planta: hay otras bayas negras de bosque que matan (belladona).'],mascotas:'Tóxica.',casa:'En el monte, enseña a los niños: baya negra en RACIMO, no se toca.'}}
+);
+window.PACKS.push({n:133,fecha:'2026-12-24 09:01',titulo:'Tóxicas 13 (montaña): neret, mezereón y hierba de San Cristóbal',ids:['neret','dafne','actea'],nota:'La bonita y peligrosa es el mezereón: bayas rojas pegadas a la rama. Una sola tragada, 112.'});
+
+/* ===== Pack 134 · TÓXICAS 14 (interior): monstera, sansevieria, kalanchoe ===== */
+window.NEWPL.push(
+{id:'monstera',ca:'Monstera',es:'Costilla de Adán',sci:'Monstera deliciosa',fam:'Aráceas',col:'#3f7a3a',risk:1,tags:['toxica'],parts:'Ninguna en casa',harv:[],flor:[],
+hab:'Selvas de México y Centroamérica. Aquí, planta de interior; en patios sin heladas de la costa, llega a dar fruto.',
+keys:['Hojas ENORMES con cortes y AGUJEROS','Trepadora de tallo grueso','Raíces aéreas largas y marrones','Las hojas jóvenes son enteras, de corazón'],
+conf:'Se confunde con filodendros de hoja cortada, sin agujeros junto al nervio y con los mismos cristales: trátalos igual.',
+rec:'Guantes para podar.',prep:'Su fruto se come en los trópicos SOLO del todo maduro, cuando las escamas se caen solas. Verde, quema la boca. En casa, no lo pruebes.',uses:'Ornamental.',cult:'Luz indirecta, tutor de musgo y poco riego.',
+cul:'Los agujeros dejan pasar el viento y la luz a las hojas de abajo. Matisse la pintó muchas veces.',
+prec:'Masticar una hoja duele mucho enseguida: por eso casi nadie traga cantidad.',
+prob:[],ci:{},tr:{porte:['hierba'],flor:['ninguna'],umb:['no'],hoja:['lobulada'],olor:['no'],cuad:['no'],def:['no'],hab:['cultivada']},
+peligro:{partes:'Hojas, tallos, raíces y fruto verde.',sustancia:'Agujas microscópicas de oxalato de calcio.',sintomas:'Dolor y ardor de boca, saliva, labios y lengua hinchados, voz ronca; a veces, vómitos.',tiempo:'En segundos o minutos. Suele mejorar en unas horas.',piel:'Agua y jabón. Ojos: 15 minutos de agua; si sigue doliendo, urgencias.',auxilios:['Le cuesta respirar o tragar, o se le hincha la garganta: 112.','Saca los restos y enjuaga; sorbos de agua fría o de leche.','No provoques el vómito.','Dudas: 91 562 04 20.'],mascotas:'Perros y gatos: saliva, se tocan la boca, vómitos. Veterinario si no se pasa pronto.',casa:'Recoge los trozos de poda enseguida.'}},
+{id:'sansevieria',ca:'Sansevièria (llengua de sogra)',es:'Lengua de suegra (sansevieria)',sci:'Dracaena trifasciata',fam:'Asparagáceas',col:'#7a9a5a',risk:1,tags:['toxica'],parts:'Ninguna: es ornamental',harv:[],flor:[],
+hab:'África occidental. Aquí, la planta de interior que menos agua pide.',
+keys:['Hojas tiesas como ESPADAS, de pie','Rayas verde claro y oscuro, de lado a lado','A menudo, borde AMARILLO','Sale de la tierra sin tallo'],
+conf:'El ALOE tiene hojas en roseta, gordas, con GEL dentro y pinchitos en el borde. No uses la sansevieria para quemaduras ni para beber: no es aloe.',
+rec:'No se recoge.',prep:'Ninguno en casa.',uses:'Ornamental. En África, fibra para cuerdas.',cult:'Un riego cada 2–4 semanas; se pudre por exceso de agua.',
+cul:'Se hizo famosa por «limpiar el aire»: en una casa de verdad no se nota; ventilar funciona mejor.',
+prec:'Poco tóxica para personas; más molesta para perros y gatos.',
+prob:[],ci:{},tr:{porte:['hierba','roseta'],flor:['ninguna'],umb:['no'],hoja:['lineal','entera'],olor:['no'],cuad:['no'],def:['no'],hab:['cultivada']},
+peligro:{partes:'Toda.',sustancia:'Saponinas.',sintomas:'Boca irritada, saliva, náuseas, vómitos y diarrea, casi siempre leves.',tiempo:'En pocas horas.',piel:'La savia irrita a algunas personas: agua y jabón.',auxilios:['Enjuaga la boca y da agua a sorbos.','No provoques el vómito.','Ha tragado un trozo grande, o es un niño pequeño: 91 562 04 20.','Vómitos que no paran o ahogo: 112.'],mascotas:'Perros y gatos: vómitos, a veces con sangre, saliva y desgana. Veterinario.',casa:'La maceta alta vuelca: pon peso abajo.'}},
+{id:'kalanchoe',ca:'Kalanxoe',es:'Kalanchoe',sci:'Kalanchoe blossfeldiana (y otros)',fam:'Crasuláceas',col:'#e8482a',risk:3,tags:['toxica'],parts:'Ninguna: las flores, lo peor',harv:[],flor:[12,1,2,3,4,5],
+hab:'Maceta de regalo en invierno. Alguna especie se ha escapado en la costa.',
+keys:['Hojas GORDAS, brillantes, con el borde ondulado','Ramilletes de florecitas rojas, naranjas, amarillas, rosas o blancas','Cada flor, 4 pétalos','El «aranto», otro kalanchoe, lleva hijitos en el borde de la hoja'],
+conf:'Se confunde con crasas de borde liso que no dan problemas. Ninguna crasa de maceta se come.',
+rec:'No se recoge.',prep:'En internet se vende el «aranto» en jugo o infusión contra el CÁNCER: no lo cura y puede dañar el CORAZÓN. No lo tomes.',uses:'Ornamental.',cult:'Sol de invierno y poca agua.',
+cul:'Viene de Madagascar. Es una de las macetas con flor más vendidas de Europa.',
+prec:'No dejes nunca un tratamiento por el aranto. Peligro doble con medicinas para el corazón (digoxina) o diuréticos.',
+prob:[],ci:{},tr:{porte:['hierba'],flor:['roja','naranja','amarilla','rosa','blanca'],umb:['no'],hoja:['entera'],olor:['no'],cuad:['no'],def:['no'],hab:['cultivada']},
+peligro:{partes:'Toda; más, las flores.',sustancia:'Bufadienólidos, parecidos a la digital.',sintomas:'Náuseas, vómitos y diarrea; en cantidad, PULSO lento o irregular, debilidad y desmayo.',tiempo:'En pocas horas; el corazón puede tardar más.',piel:'Lávate las manos tras podar.',auxilios:['Pulso raro, desmayo o mucha debilidad: 112.','Ha tomado jugo o infusión: 112 o urgencias, aunque se encuentre bien.','Ha mordido una hoja o flores: 91 562 04 20.','No provoques el vómito. Guarda la planta o el envase.'],mascotas:'Perros, gatos y pájaros: vómitos, diarrea y, a veces, corazón irregular. Veterinario ENSEGUIDA.',casa:'Con gato, conejo o pájaro suelto, mejor otra maceta.'}}
+);
+window.PACKS.push({n:134,fecha:'2026-12-24 09:02',titulo:'Tóxicas 14 (interior): costilla de Adán, sansevieria y kalanchoe',ids:['monstera','sansevieria','kalanchoe'],nota:'De las tres, vigila el kalanchoe: afecta al corazón. El «aranto» de internet no cura el cáncer.'});
+
+/* ===== Pack 135 · TÓXICAS 15 (interior): espatifil, ficus-interior, cica ===== */
+window.NEWPL.push(
+{id:'espatifil',ca:'Espatifil·le (lliri de la pau)',es:'Espatifilo (lirio de la paz)',sci:'Spathiphyllum wallisii',fam:'Aráceas',col:'#ffffff',risk:1,tags:['toxica'],parts:'Ninguna: es ornamental',harv:[],flor:[3,4,5,6,7,8,9],
+hab:'Selvas de América. Aquí, interior con poca luz.',
+keys:['«Flor» BLANCA: una sola hoja en forma de cuchara','En el centro, una mazorca clara con granitos','Hojas verde oscuro, brillantes y en punta','Cae mustio cuando tiene sed y se levanta al regar'],
+conf:'No es un lirio de verdad: los LILIUM, de 6 pétalos, matan a los gatos por el riñón. El espatifilo solo les irrita la boca. La CALA, parecida y más grande, irrita igual.',
+rec:'No se recoge.',prep:'Ninguno.',uses:'Ornamental.',cult:'Riega cuando empiece a caer. Sin sol directo.',
+cul:'Regalo típico de duelo y de paz por su color blanco.',
+prec:'Escozor de boca enseguida, raras veces grave.',
+prob:[],ci:{},tr:{porte:['hierba'],flor:['blanca'],umb:['no'],hoja:['entera'],olor:['no'],cuad:['no'],def:['no'],hab:['cultivada']},
+peligro:{partes:'Hojas, tallos y flor.',sustancia:'Agujas de oxalato de calcio.',sintomas:'Ardor y dolor de boca, saliva, labios y lengua hinchados; a veces, vómitos.',tiempo:'En minutos. Suele mejorar en unas horas.',piel:'Agua y jabón. Ojos: 15 minutos de agua.',auxilios:['Le cuesta respirar o tragar: 112.','Saca los restos y enjuaga; sorbos de agua fría o de leche.','No provoques el vómito.','Dudas: 91 562 04 20.'],mascotas:'Gatos y perros: saliva y vómitos. Si lo que ha mordido puede ser un LILIUM, veterinario ya.',casa:'Mira la etiqueta: «lirio de la paz» no es «lirio».'}},
+{id:'ficus-interior',ca:'Ficus',es:'Ficus de interior (ficus llorón)',sci:'Ficus benjamina',fam:'Moráceas',col:'#5f9a4a',risk:2,tags:['toxica'],parts:'Ninguna: es ornamental',harv:[],flor:[],
+hab:'Asia tropical. Aquí, salones y oficinas; en la costa, también en la calle.',
+keys:['Arbolito de ramas COLGANTES','Hojas finas y brillantes con la punta larga','Al cortar, gotea LECHE blanca','Suelta hojas cuando lo cambias de sitio'],
+conf:'El LAUREL tiene la hoja dura, aromática y sin leche. No uses hojas de ficus en la cocina.',
+rec:'Guantes para podar.',prep:'Ninguno.',uses:'Ornamental.',cult:'Mucha luz, siempre en el mismo sitio. Quita el polvo con un trapo HÚMEDO.',
+cul:'Es pariente de la higuera. En los trópicos es un árbol gigante.',
+prec:'Da ALERGIA: su látex pasa al polvo de las hojas. Si tienes estornudos o asma todo el año en casa, sospecha de él.',
+prob:[],ci:{},tr:{porte:['arbol','arbusto'],flor:['ninguna'],umb:['no'],hoja:['entera'],olor:['no'],cuad:['no'],def:['no'],hab:['cultivada']},
+peligro:{partes:'Leche blanca, hojas y el polvo que se posa en ellas.',sustancia:'Látex con proteínas que dan alergia.',sintomas:'Estornudos, ojos rojos, tos y ASMA; en la piel, ronchas. Al masticar hojas, boca irritada y vómitos. Muy rara vez, una reacción alérgica grave.',tiempo:'La alergia, en minutos u horas; en casa, dura mientras esté la planta.',piel:'La leche irrita: agua y jabón. Ojos: 15 minutos de agua.',auxilios:['Ahogo, cara hinchada o mareo con ronchas: 112. Usa la adrenalina si la tienes recetada.','Asma: usa tu inhalador y sal de la habitación.','Niño que ha masticado hojas: enjuaga y 91 562 04 20.','Alergia que se repite: saca la planta y cuéntalo al médico.'],mascotas:'Perros y gatos: saliva, vómitos y piel irritada.',casa:'No lo tengas en casa si eres alérgico al LÁTEX (guantes, globos) o a los HIGOS: pueden dar reacción cruzada. Nunca en el dormitorio de un asmático.'}},
+{id:'cica',ca:'Cica',es:'Cica (falsa palmera)',sci:'Cycas revoluta',fam:'Cicadáceas',col:'#e07a2a',risk:3,tags:['toxica'],parts:'Ninguna: toda la planta es muy tóxica; las semillas, lo peor',harv:[],flor:[5,6,7,8],
+hab:'Jardines, rotondas, patios y macetas de interior.',
+keys:['Parece una palmera BAJA de tronco gordo','Hojas rígidas de pluma, con hojitas estrechas que PINCHAN','La hembra hace en el centro un nido peludo','Semillas NARANJAS grandes como nueces'],
+conf:'La PALMERA datilera es alta, y sus dátiles cuelgan en racimos. Las semillas de la cica salen del centro de la planta: NO son dátiles.',
+rec:'No se recoge.',prep:'En Asia se sacaba harina («sagú») tras muchos lavados, con muertes. JAMÁS en casa.',uses:'Ornamental.',cult:'Fuera del alcance de perros y niños; guantes.',
+cul:'No es una palmera: su grupo es más antiguo que las flores y convivió con los dinosaurios.',
+prec:'Es de lo más peligroso que hay para un PERRO: en un estudio murió la mitad de los 34 intoxicados.',
+prob:[],ci:{},tr:{porte:['arbusto','roseta'],flor:['ninguna'],umb:['no'],hoja:['compuesta'],olor:['no'],cuad:['no'],def:['pica'],hab:['cultivada']},
+peligro:{partes:'Toda; sobre todo las semillas.',sustancia:'Cicasina, que destruye el hígado, y otros venenos de los nervios.',sintomas:'VÓMITOS muy fuertes, dolor de vientre, diarrea, mareo y debilidad; después, daño del HÍGADO (piel amarilla) y convulsiones.',tiempo:'De minutos a horas; el hígado, a los 2–3 días.',piel:'Las puntas pinchan: lava la herida y quita la punta.',auxilios:['Ha comido semilla o cogollo: 112 o urgencias YA, aunque esté bien.','Convulsiones o desmayo: 112.','No provoques el vómito.','Mejorar de los vómitos NO es estar curado: el hígado falla después. 91 562 04 20.'],mascotas:'PERRO que muerde una cica: veterinario de urgencias YA, sin esperar síntomas. UNA semilla puede matarlo.',casa:'Con perro, no la tengas. Si ya está, corta los conos de la hembra antes de que haya semillas.'}}
+);
+window.PACKS.push({n:135,fecha:'2026-12-24 09:03',titulo:'Tóxicas 15 (interior): espatifilo, ficus y cica',ids:['espatifil','ficus-interior','cica'],nota:'Si tienes perro, la cica fuera: una semilla puede matarlo. Si eres alérgico al látex, el ficus fuera.'});
